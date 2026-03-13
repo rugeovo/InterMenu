@@ -1,0 +1,33 @@
+package github.rugeovo.intermenu.config
+
+import taboolib.module.configuration.Config
+import taboolib.module.configuration.Configuration
+
+/**
+ * 插件配置管理
+ */
+object Config {
+
+    @Config("config.yml", autoReload = true)
+    lateinit var config: Configuration
+        private set
+
+
+    /**
+     * 任务最小周期（单位：tick）
+     */
+    val taskMinPeriod: Long
+        get() = config.getLong("task.min_period", 5L)
+
+    /**
+     * 菜单文件夹名称
+     */
+    val menuFolder: String
+        get() = config.getString("menu.folder", "menus") ?: "menus"
+
+    /**
+     * 默认材质类型
+     */
+    val menuDefaultMaterial: String
+        get() = config.getString("menu.default_material", "STONE") ?: "STONE"
+}

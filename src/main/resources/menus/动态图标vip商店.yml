@@ -1,0 +1,57 @@
+﻿# 用 icons -> 子图标（优先级 + condition）展示 VIP/等级/权限不同图标
+title: "动态图标vip商店"
+layout:
+  - "#########"
+  - "#       #"
+  - "#   A   #"
+  - "#       #"
+  - "#       #"
+  - "#########"
+icons:
+  "#":
+    display:
+      name: " "
+      material: "black_stained_glass_pane"
+  "A":
+    display:
+      name: "&{#E3F2FD}VIP &{#90A4AE}(一个月)"
+      material: "diamond"
+      lore:
+        - ""
+        - "&{#C5D1DE}商品信息"
+        - "&{#90CAF9} ✦ &{#EAF2F8}商品 &{#B0BEC5}» &{#E3F2FD}VIP &{#90A4AE}(一个月)"
+        - "&{#FFB74D} ✦ &{#ECEFF1}售价 &{#B0BEC5}» &{#FFE0B2}20 点券"
+        - ""
+        - "&{#C5D1DE}操作方式"
+        - "&{#81C784} ▸ &{#ECEFF1}点击购买 &{#B0BEC5}x1"
+    actions:
+      # 该脚本中使用变量列表，若你不知道什么是papi 占位符
+      # 请前往官网学习: https://wiki.placeholderapi.com/
+      # %playerpoints_points%: 显示当前账号点券余额
+      # %player_name%: 显示当前玩家
+      all: |-
+        if check papi %playerpoints_points% >= 20 then {
+          command papi "points task %player_name% 20" as console
+          command papi "lp user %player_name% permission settemp group.vip true 30d" as console
+          tell color "&{#A5D6A7}✔ &{#ECEFF1}购买成功 &{#90CAF9}VIP &{#B0BEC5}(一个月) &{#FFE082}-20点券"
+          menu refresh
+        } else {
+          tell papi "&{#EF9A9A}✖ &{#ECEFF1}购买失败 &{#90CAF9}VIP &{#B0BEC5}(一个月) &{#FFCDD2}余额不足"
+          menu close
+        } 
+    icons:
+      # 0 代表优先级,数值越大则优先显示
+      0:
+        condition: "perm group.vip"
+        display:
+          name: "&{#EF9A9A}✖ &{#ECEFF1}已拥有VIP"
+          lore:
+            - ""
+            - "&{#C5D1DE}状态提示:"
+            - ""
+            - "&{#FFCDD2}你已经购买了 &{#90CAF9}VIP"
+            - "&{#81C784} ▸ &{#B0BEC5}无需重复购买"
+          material: "barrier"
+        actions:
+          all: |-
+            tell 111

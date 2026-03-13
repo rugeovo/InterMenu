@@ -1,0 +1,43 @@
+prefix: "&3[InterMenu]"
+
+# 插件生命周期
+plugin:
+  starting: "{prefix} InterMenu 正在启动..."
+  enabled: "{prefix} InterMenu 启动完成！"
+  disabled: "{prefix} InterMenu 已关闭"
+  reload_success: "{prefix} &a重载完成！已重新加载 {count} 个菜单配置"
+
+# 命令相关
+command:
+  conflict: "{prefix} 命令冲突: /{command} 已绑定到菜单 {existingMenuId}，跳过绑定到菜单 {menuId}"
+
+# 任务相关
+task:
+  period_adjusted: "{prefix} 任务周期 {period} ticks 小于最小值 {minPeriod} ticks，已自动调整为 {minPeriod} ticks 以防止性能问题"
+
+# 图标相关
+icon:
+  condition_failed: "{prefix} 子图标条件评估失败: {condition}，错误: {error}"
+
+# JavaScript 相关
+javascript:
+  compile_failed: "{prefix} JavaScript 编译失败"
+
+# 错误信息
+error:
+  javascript_execution: "{prefix} JavaScript 执行失败"
+  task_execution: "{prefix} 定时任务执行失败"
+
+# 文件监听
+fileWatcher:
+  load_failed: "{prefix} &c文件 {file} 加载失败: {error}"
+  remove_rename: "{prefix} 文件 {file} 已被删除或重命名，已经从菜单列表中删除，若为重命名则需要手动重载菜单配置！"
+  reload_success: "{prefix} 文件 {file} 发生变动已自动重载!"
+  reload_failed: "{prefix} 文件 {file} 出现了异常: {error}"
+
+# 函数监听
+functionWatcher:
+  load_failed: "{prefix} &c函数文件 {file} 加载失败: {error}"
+  remove_rename: "{prefix} 函数文件 {file} 已被删除或重命名，已从函数列表中移除！"
+  reload_success: "{prefix} 函数文件 {file} 发生变动已自动重载!"
+  reload_failed: "{prefix} 函数文件 {file} 出现了异常: {error}"

@@ -1,0 +1,47 @@
+﻿# 展示 title/layout/icons/display 的最小用法
+# 附 actions 的 left/right/shift 等点击类型
+title: "基础静态菜单"
+layout:
+  - "#########"
+  - "#       #"
+  - "#   A   #"
+  - "#       #"
+  - "#       #"
+  - "#########"
+icons:
+  "#":
+    display:
+      name: " "
+      material: "black_stained_glass_pane"
+
+  "A":
+    display:
+      name: "&e点击类型"
+      material: "diamond"
+      lore:
+        - ""
+        - "&{#C5D1DE}操作提示"
+        - ""
+        - " &{#9AD0EC}✦ &{#EAF2F8}单击 &{#B0BEC5}» &{#FFF1B8}hello world"
+        - " &{#9AD0EC}✦ &{#EAF2F8}左键 &{#B0BEC5}» &{#A5D6A7}left"
+        - " &{#9AD0EC}✦ &{#EAF2F8}右键 &{#B0BEC5}» &{#FFCC80}right"
+        - ""
+        - " &{#9AD0EC}✦ &{#EAF2F8}Shift+左键 &{#B0BEC5}» &{#CE93D8}shift_left"
+        - " &{#9AD0EC}✦ &{#EAF2F8}Shift+右键 &{#B0BEC5}» &{#F48FB1}shift_right"
+        - ""
+        - " &{#9AD0EC}✦ &{#EAF2F8}中键 &{#B0BEC5}» &{#B0BEC5}middle"
+    actions:
+      all: |-
+        tell color "&{#FFF1B8}hello world"
+      left: |-
+        tell color "&{#A5D6A7}left"
+      right: |-
+        tell color "&{#FFCC80}right"
+      shift_left: |-
+        tell color "&{#CE93D8}shift_left"
+      shift_right: |-
+        tell color "&{#F48FB1}shift_right"
+      middle: |-
+        tell color "&{#B0BEC5}middle"
+        
+

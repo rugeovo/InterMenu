@@ -1,0 +1,14 @@
+# 任务配置
+task:
+  # 最小任务周期（单位：tick，1秒=20tick）
+  # 防止高频任务占用 CPU，根据服务器性能调整
+  min_period: 5
+# 菜单配置
+menu:
+  # 菜单配置文件夹名称
+  folder: "menus"
+  # 未指定材质时的默认材质
+  default_material: "STONE"
+
+
+

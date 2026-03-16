@@ -1,4 +1,4 @@
-﻿---
+---
 title: Introduction
 id: intro
 order: 0
@@ -6,27 +6,27 @@ order: 0
 
 # Introduction
 
-**InterMenu** is a powerful and highly customizable Minecraft menu plugin. It is designed for modern servers, combining intuitive YAML configuration with strong scripting (Kether & JavaScript), letting you build anything from simple teleport menus to complex dynamic interactive UIs.
+**InterMenu** is a powerful and highly customizable Minecraft menu plugin. Designed for modern servers, it combines intuitive YAML configuration with a robust scripting engine (Kether & JavaScript), letting you create anything from simple teleport menus to complex dynamic interactive GUIs.
 
 ## Core Features
 
-*   **Fast building**: Use the intuitive ASCII layout (`layout`) to design menus quickly.
-*   **Multi-state icons**: A single icon can have multiple states (sub-icons). The plugin switches display and actions dynamically based on conditions (permissions, variables, etc.).
-*   **Script-driven**:
-    *   **Kether**: Built-in Kether scripts for conditions and basic actions.
-    *   **JavaScript**: A full JS environment (`menu-js`) with access to the Bukkit API for advanced logic.
-*   **Rich item support**:
-    *   Supports item attributes across versions 1.7 to 1.21.x.
-    *   Built-in support for **ItemsAdder**, **Oraxen**, **MMOItems**, **MythicMobs**, **CraftEngine** for direct item library references.
-    *   Supports 1.21+ new features: `itemModel`, `tooltipStyle`, `hideTooltip`, etc.
-*   **Flexible bindings**: Open menus via commands or specific items (right click).
-*   **High performance**: Async refresh tasks and a built-in file watcher for hot reload.
-*   **Placeholder support**: Deep PlaceholderAPI integration and built-in placeholders like `{node:path}` for config reads.
+*   **Rapid Building**: Design menu layouts quickly using intuitive ASCII-art `layout` definitions.
+*   **Multi-State Icons**: A single icon can have multiple states (sub-icons) that switch dynamically based on conditions (permissions, variables, etc.).
+*   **Script-Driven**:
+    *   **Kether**: Built-in Kether script support for conditions and basic actions.
+    *   **JavaScript**: A full JS environment (`menu-js`) with access to the Bukkit API for unlimited complex logic.
+*   **Rich Item Support**:
+    *   Supports item attributes across all versions from 1.7 to 1.21.x.
+    *   Built-in support for **ItemsAdder**, **Oraxen**, **MMOItems**, **MythicMobs**, and **CraftEngine** — reference external item libraries directly.
+    *   Supports 1.21+ features: `itemModel`, `tooltipStyle`, `hideTooltip`, and more.
+*   **Flexible Bindings**: Open menus via commands or specific items (right-click).
+*   **High Performance**: Supports async task-based menu refresh and a built-in file watcher for hot-reload.
+*   **Placeholder Support**: Deep PlaceholderAPI integration, plus built-in `{node:path}` placeholders for reading config values.
 
-## Why choose InterMenu?
+## Why Choose InterMenu?
 
-Compared to other menu plugins, InterMenu stands out because:
+Compared to other menu plugins, InterMenu's advantages are:
 
-1.  **Logic and display are separated**: With sub-icons, you do not need complex logic to swap displays at the same slot. Just define states.
-2.  **Developer-friendly**: The `menu-js` environment lets server owners/developers write real code to control menus without being limited to simple config options.
-3.  **Up to date**: Follows the latest Minecraft features (such as component-based data) so your menus render perfectly on new clients.
+1.  **Separation of Logic and Display**: Through the sub-icon system, you don't need complex branching logic to switch displays at the same position — just define different states.
+2.  **Developer-Friendly**: The `menu-js` environment lets server owners and developers who know programming write code to control menus directly, no longer limited by simple config options.
+3.  **Keeping Up-to-Date**: Tracks the latest Minecraft version features (e.g., component-based data) to ensure your menus render perfectly on the latest clients.

@@ -1,4 +1,4 @@
-﻿---
+---
 title: API
 id: api
 order: 10
@@ -6,11 +6,11 @@ order: 10
 
 # Developer API
 
-InterMenu provides a flexible API so developers can extend its features, especially for custom item library integration and placeholder extensions.
+InterMenu provides a flexible API that allows developers to extend its functionality, particularly for custom item library integration and placeholder extensions.
 
-## Dependency
+## Dependency Setup
 
-The plugin is not published to Maven Central, so you need to add the plugin jar as a local dependency.
+Since the plugin has not been published to the Maven Central Repository, you need to import the plugin jar as a local dependency.
 
 ```kotlin
 // build.gradle.kts
@@ -19,26 +19,26 @@ dependencies {
 }
 ```
 
-## Core classes
+## Core Classes
 
-### 1. Register custom item libraries (ItemBaseProviders)
+### 1. Registering a Custom Item Library (ItemBaseProviders)
 
-`github.rugeovo.intermenu.metrics.ItemBaseProviders` is the core singleton that manages all item sources. InterMenu natively supports ItemsAdder, Oraxen, MMOItems, etc. You can use this API to register your own item provider.
+`github.rugeovo.intermenu.metrics.ItemBaseProviders` is the core singleton that manages all item sources. InterMenu natively supports ItemsAdder, Oraxen, MMOItems, and others. You can also register your own item provider through this API.
 
-#### Method details
+#### Method Description
 
 *   **`registerProvider(prefix: String, provider: (String, Player?) -> ItemStack?)`**
-    *   Register a new item provider.
-    *   `prefix`: the item ID prefix. For example, if you register `myplugin`, then the menu config uses `itembase: "myplugin:item_id"`.
-    *   `provider`: a lambda that takes the item ID (without prefix) and an optional Player, and returns an `ItemStack`. Return `null` if not found.
+    *   Registers a new item provider.
+    *   `prefix`: The prefix for item IDs. For example, registering `myplugin` means users reference items in the menu config as `itembase: "myplugin:item_id"`.
+    *   `provider`: A lambda function that receives the item ID (with the prefix stripped) and an optional `Player` object, and returns the built `ItemStack`. Returns `null` if retrieval fails.
 
 *   **`setFallbackProvider(provider: (String, Player?) -> ItemStack?)`**
-    *   Set the fallback provider. If `itembase` has no matching prefix (e.g., no colon or unknown prefix), this provider is used.
-    *   Usually for legacy IDs or simple custom formats.
+    *   Sets the fallback provider. When the ID in `itembase` does not match any registered prefix (e.g., no colon, or prefix not registered), this provider is called.
+    *   Typically used for backward compatibility or handling simple custom IDs.
 
-#### Example code
+#### Example Code
 
-Suppose you have a plugin named `SuperItems` and want users to reference items in InterMenu as `super:sword_of_god`.
+Suppose you've developed a plugin called `SuperItems` and want users to reference your items in InterMenu via `super:sword_of_god`.
 
 ```kotlin
 import github.rugeovo.intermenu.metrics.ItemBaseProviders
@@ -47,42 +47,42 @@ import org.bukkit.plugin.java.JavaPlugin
 class SuperItemsPlugin : JavaPlugin() {
 
     override fun onEnable() {
-        // Register provider
+        // Register the provider
         // Prefix: "super"
         ItemBaseProviders.registerProvider("super") { id, player ->
-            // id will be "sword_of_god" (prefix removed)
-            // player may be null (depends on context)
-            
-            // Call your plugin logic to build the item
-            val myItem = MyItemManager.getItem(id) 
-            
-            // Return Bukkit ItemStack
+            // The id parameter will be "sword_of_god" (prefix stripped)
+            // The player parameter may be null (depends on the calling context)
+
+            // Call your plugin's method to retrieve the item
+            val myItem = MyItemManager.getItem(id)
+
+            // Return the Bukkit ItemStack
             return@registerProvider myItem?.toItemStack()
         }
-        
+
         logger.info("InterMenu item support registered successfully!")
     }
 }
 ```
 
-### 2. Register custom placeholder methods (PlaceholderMethods)
+### 2. Registering Custom Placeholder Methods (PlaceholderMethods)
 
-`github.rugeovo.intermenu.menu.PlaceholderMethods` lets you register custom placeholders like `{node:...}`.
+`github.rugeovo.intermenu.menu.PlaceholderMethods` allows registering custom parameterized placeholders similar to `{node:...}`.
 
-#### Method details
+#### Method Description
 
 *   **`register(name: String, method: PlaceholderMethod)`**
-    *   Register a new placeholder method.
-    *   `name`: method name (without braces). Example: `calc` -> `{calc:1+1}`.
-    *   `method`: an object implementing `PlaceholderMethod` that processes the input and returns a string.
+    *   Registers a new placeholder method.
+    *   `name`: The method name (without braces). For example, registering `calc` means users write `{calc:1+1}` in configs.
+    *   `method`: An object implementing the `PlaceholderMethod` interface, responsible for processing the incoming arguments and returning a result string.
 
-#### Example code
+#### Example Code
 
 ```kotlin
 import github.rugeovo.intermenu.menu.PlaceholderMethod
 import github.rugeovo.intermenu.menu.PlaceholderMethods
 
-// Define logic
+// Define the processing logic
 object ReverseMethod : PlaceholderMethod {
     override fun execute(args: String): String? {
         // Reverse the input string
@@ -94,8 +94,8 @@ object ReverseMethod : PlaceholderMethod {
 PlaceholderMethods.register("reverse", ReverseMethod)
 ```
 
-**User configuration example:**
+**User config in a menu:**
 
 ```yaml
-title: "Test: {reverse:abc}"  # Result: "cba"
+title: "Test: {reverse:abc}"  # Displays as "cba"
 ```

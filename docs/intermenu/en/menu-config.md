@@ -1,4 +1,4 @@
-﻿---
+---
 title: Menu Configuration
 id: menu-config
 order: 6
@@ -6,9 +6,9 @@ order: 6
 
 # Menu Configuration Guide
 
-Each `.yml` file represents a single menu. The structure is clear and consists of the following parts:
+Each `.yml` file represents an independent menu. The file structure is clean and divided into the following sections:
 
-## 1. Basic info
+## 1. Basic Info
 
 ```yaml
 title: "Main Menu &8Main Menu" # Menu title, supports color codes
@@ -16,11 +16,11 @@ title: "Main Menu &8Main Menu" # Menu title, supports color codes
 
 ## 2. Layout
 
-Use ASCII art to define the menu layout.
-*   Each line represents one row (up to 6 rows).
-*   Each line must contain 9 characters (9 slots).
-*   Spaces mean empty slots.
-*   Other characters map to keys under `icons`.
+Defines the menu's appearance using ASCII art.
+*   Each line represents one row of the menu (up to 6 rows).
+*   Each line must contain exactly 9 characters (corresponding to 9 slots).
+*   A space means that position is empty.
+*   Other characters correspond to keys under the `icons` node.
 
 ```yaml
 layout:
@@ -31,45 +31,45 @@ layout:
 
 ## 3. Bindings
 
-Define how to open this menu.
+Defines how to open this menu.
 
 ```yaml
 bindings:
-  # Command bindings: players can open via /menu or /caidan
+  # Command binding: players type /menu or /caidan to open it
   commands:
     - "menu"
     - "caidan"
-  
-  # Item bindings: players can right click this item to open
+
+  # Item binding: players right-click this item to open it
   items:
     - display:
         material: "COMPASS"
         name: "&6Quick Menu"
         lore:
-          - "&7Right click to open"
+          - "&7Right-click to open"
 ```
 
 **Notes**:
-*   Command binding changes require a server restart (hot reload does not re-register commands).
-*   If multiple menus bind the same command, conflicts are logged and later bindings are skipped.
-*   Item binding uses similarity checks; material and metadata must match exactly.
+*   Command binding changes require a server restart to take effect (hot-reload does not re-register commands).
+*   If multiple menus are bound to the same command, a conflict is logged and subsequent bindings are skipped.
+*   Item binding uses a "similarity" check — material and metadata must match exactly.
 
-## 4. Global events
+## 4. Global Events
 
-Define lifecycle callbacks for the menu. You can use Kether scripts or `menu-js` for JavaScript.
+Defines callback scripts for the menu lifecycle. You can use Kether scripts here, or use `menu-js` to execute JavaScript.
 
 ```yaml
 events:
-  # When the menu opens
+  # Executes when the menu is opened
   open: |-
     tell inline "Welcome back, &e{{ player name }}"
-  
-  # When the menu closes
+
+  # Executes when the menu is closed
   close: |-
     tell "Goodbye!"
-    # You can handle item returns here; see the Scripting & Advanced Usage chapter
-  
-  # When any slot is clicked
+    # You can handle item return logic here; see the [Scripting & Advanced Usage] chapter
+
+  # Executes when any position is clicked
   click: |
     menu-js """
       var slot = clickEvent.getSlot();
@@ -77,56 +77,56 @@ events:
     """
 ```
 
-*   `events.click` only triggers on normal clicks; other complex actions are cancelled.
+*   `events.click` only fires on normal clicks; other complex operations are cancelled.
 
-## 5. Scheduled task
+## 5. Scheduled Task (Task)
 
-Define a looping task for dynamic menu refresh.
+Defines a repeating task for dynamically refreshing the menu.
 
 ```yaml
 task:
-  period: 20 # Period in ticks, 20 ticks = 1 second. Min value is controlled by config.yml.
+  period: 20 # Period in ticks, 20 ticks = 1 second. Minimum value is controlled by config.yml.
   script: |-
-    # Refresh icon A every second (e.g., countdown)
-    # Note: Kether menu update refreshes the entire menu
+    # Refresh icon A every second (e.g., to display a countdown)
+    # Note: the Kether 'menu update' command refreshes the entire menu
     menu update
 ```
 
-## 6. Icon definitions
+## 6. Icon Definitions (Icons)
 
-This is the core of menu configuration. It defines each character's item and behavior.
+This is the core of the menu config, defining the item and behavior for each character.
 
-### Basic icon
+### Basic Icon
 ```yaml
 icons:
   '#':
     display:
       material: "STONE"
-      name: "I am a stone"
+      name: "I am Stone"
     actions:
       all: |-
-        tell "You clicked a stone"
+        tell "You clicked the stone"
 ```
 
-### Multi-state icons (Sub-icons)
+### Multi-State Icons (Sub-icons)
 
-This is one of InterMenu's strongest features. You can define multiple "sub-states" for the same icon, and the plugin automatically chooses which one to display based on conditions.
+This is one of InterMenu's most powerful features. You can define multiple "sub-states" for the same icon, and the plugin automatically selects which one to display based on conditions.
 
 **Structure**:
-1.  **Default state**: `display` and `actions` directly under `icons.<Key>`.
-2.  **Sub-state list**: under `icons.<Key>.icons`, using **priority numbers** as keys.
+1.  **Default State**: The `display` and `actions` written directly under `icons.<Key>`.
+2.  **Sub-State List**: Written under `icons.<Key>.icons`, keyed by **priority numbers**.
 
-**Logic**: the plugin checks sub-icons from **highest priority** (largest number) to lowest.
-*   If the condition is true, it uses that sub-icon's `display` and `actions`.
-*   Otherwise, it checks the next one.
-*   If none match, it uses the default state.
+**Logic**: The plugin checks sub-icons starting from the **highest priority** (largest number).
+*   If the condition is met (`true`) → use that sub-icon's `display` and `actions`.
+*   If the condition is not met → check the next lower priority sub-icon.
+*   If no sub-icons are satisfied → use the default state.
 
-**Example**: a button that changes based on permission.
+**Example**: A button that changes based on permissions.
 
 ```yaml
 icons:
   'V':
-    # --- Default state (no permission) ---
+    # --- Default State (shown when no permission) ---
     display:
       material: "BARRIER"
       name: "&cVIP Not Unlocked"
@@ -135,32 +135,32 @@ icons:
     actions:
       all: |-
         tell "&cPlease visit the website to purchase"
-    
-    # --- Sub-state list ---
+
+    # --- Sub-State List ---
     icons:
-      # Priority 100: has vip permission and no day permission
+      # Priority 100: has vip permission but not day permission
       100:
         condition: all [ perm server.vip not perm day ]
         display:
           material: "EMERALD"
-          name: "&aVIP Daily Reward"
+          name: "&aVIP Daily Gift"
           lore:
             - "&7Click to claim"
         actions:
           all: |-
             command papi "give %player_name% diamond 1" as console
             command papi "lp user %player_name% permission settemp day true 1d" as console
-            tell color "&aClaimed!"
-            # Refresh the menu to update icon state
+            tell color "&aClaimed successfully!"
+            # Refresh the menu to update the icon state
             menu refresh
-      
+
       # Priority 50: has vip permission
       50:
         condition: perm server.vip
         display:
           material: "MINECART"
-          name: "&7VIP Reward (claimed today)"
+          name: "&7VIP Gift (Already Claimed Today)"
         actions:
           all: |-
-            tell "&cAlready claimed today. Come back tomorrow."
+            tell "&cAlready claimed today, come back tomorrow"
 ```

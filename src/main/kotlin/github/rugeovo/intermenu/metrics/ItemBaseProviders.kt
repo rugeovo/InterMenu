@@ -8,6 +8,7 @@ import net.Indyuce.mmoitems.MMOItems
 import net.momirealms.craftengine.core.plugin.CraftEngine
 import net.momirealms.craftengine.core.util.Key
 import org.bukkit.Bukkit
+import org.bukkit.Material
 import org.bukkit.entity.Player
 import org.bukkit.inventory.ItemStack
 import taboolib.common.platform.function.warning
@@ -41,6 +42,9 @@ object ItemBaseProviders {
      * 注册内置提供者
      */
     private fun registerBuiltinProviders() {
+        // 原版 Minecraft 物品支持
+        registerMinecraft()
+
         // ItemsAdder 支持
         if (hasPlugin("ItemsAdder")) {
             registerItemsAdder()
@@ -66,6 +70,16 @@ object ItemBaseProviders {
         }
 
     }
+    /**
+     * 注册原版 Minecraft 物品提供者
+     * 格式：minecraft:stone, minecraft:black_stained_glass_pane
+     */
+    private fun registerMinecraft() {
+        providers["minecraft"] = { identifier, _ ->
+            runCatching { ItemStack(Material.valueOf(identifier.uppercase())) }.getOrNull()
+        }
+    }
+
     /**
      * 注册 CraftEngine 提供者
      * 格式：itembase: "craftengine:namespace:item_id"

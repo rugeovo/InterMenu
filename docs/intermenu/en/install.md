@@ -1,4 +1,4 @@
-﻿---
+---
 title: Installation & Quick Start
 id: install
 order: 1
@@ -6,33 +6,33 @@ order: 1
 
 # Installation & Quick Start
 
-This chapter shows how to install InterMenu and create your first menu.
+This chapter guides you through installing the InterMenu plugin and creating your first menu.
 
 ## Requirements
 
-*   **Server software**: Spigot, Paper, Purpur, and other mainstream servers.
-*   **Minecraft version**: 1.16+ (1.21+ recommended for best experience).
-*   **Java version**: Java 8+ (Java 21 recommended).
-*   **Required plugins**: **None** (built on TabooLib with all needed dependencies included).
+*   **Server Software**: Spigot, Paper, Purpur, or other mainstream server implementations.
+*   **Game Version**: 1.16+ (1.21+ recommended for the best experience).
+*   **Java Version**: Java 8+ (Java 21 recommended).
+*   **Dependencies**: **None** (the plugin is built on TabooLib, which bundles all required dependencies).
 
-## Optional dependencies (install as needed)
+## Optional Dependencies (install as needed)
 
-*   **PlaceholderAPI**: For parsing `%player_name%` and other placeholders.
+*   **PlaceholderAPI**: For parsing placeholders like `%player_name%`.
 *   **ItemsAdder / MMOItems / MythicMobs / Oraxen / CraftEngine**: For `itembase` item library references.
 
-## Installation steps
+## Installation Steps
 
-1.  **Download**: Get the `InterMenu.jar` file.
-2.  **Install**: Place the jar in your server's `plugins` folder.
+1.  **Download**: Obtain the `InterMenu.jar` file.
+2.  **Install**: Place the jar into your server's `plugins` folder.
 3.  **Start**: Start or restart the server.
-4.  **Verify**: If the console shows `InterMenu startup complete!`, the install is successful.
+4.  **Verify**: If you see `InterMenu started successfully!` in the console, the installation succeeded.
 
-## Quick start: your first menu
+## Quick Start: Your First Menu
 
-After the plugin starts, a sample menu file is generated in `plugins/InterMenu/menus/`. Let's create a simple `hello.yml`:
+After the plugin starts, it will automatically generate example menu files under `plugins/InterMenu/menus/`. Let's create a simple `hello.yml`:
 
-1.  Create `hello.yml` under `plugins/InterMenu/menus/`.
-2.  Add the following:
+1.  Create a new file `hello.yml` under `plugins/InterMenu/menus/`.
+2.  Write the following content:
 
 ```yaml
 title: "My First Menu"
@@ -57,8 +57,8 @@ icons:
         tell "Hello, InterMenu!"
         menu close
 ```
-3.  For new menu files (yml), run `/intermenu reload` to reload.
-4.  In-game, run `/intermenu open hello` (or `/im open hello`).
-5.  You should see a menu with a diamond icon. Click it and you will receive "Hello, InterMenu!" and the menu will close.
+3.  For newly added menu files (.yml), use `/intermenu reload` to load them.
+4.  In-game, type `/intermenu open hello` (or `/im open hello`).
+5.  You should see a menu with a diamond icon. Click the diamond — you will receive the message "Hello, InterMenu!" and the menu will close.
 
-Congrats! You have successfully created and run your first InterMenu menu.
+Congratulations! You have successfully created and run your first InterMenu menu.

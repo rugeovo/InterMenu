@@ -1,7 +1,9 @@
 package github.rugeovo.intermenu.javascript
 
+import org.openjdk.nashorn.api.scripting.AbstractJSObject
 import taboolib.library.configuration.ConfigurationSection
 import taboolib.module.configuration.Configuration
+import taboolib.module.configuration.util.getMap
 
 /**
  * ConfigurationJS
@@ -9,6 +11,17 @@ import taboolib.module.configuration.Configuration
  * 封装了 Configuration 对象
  */
 class ConfigurationJS(private val configuration: Configuration) {
+
+    private fun toJS(value: Any?): Any? = when (value) {
+        is Map<*, *> -> object : AbstractJSObject() {
+            val map = value.entries.associate { (k, v) -> k.toString() to toJS(v) }
+            override fun getMember(name: String): Any? = map[name]
+            override fun hasMember(name: String): Boolean = map.containsKey(name)
+            override fun keySet(): Set<String> = map.keys
+        }
+        is List<*>   -> value.map { toJS(it) }.toTypedArray()
+        else         -> value
+    }
 
     /**
      * 获取指定路径下的所有键
@@ -24,8 +37,8 @@ class ConfigurationJS(private val configuration: Configuration) {
      * }
      * ```
      */
-    fun getKeys(deep: Boolean): Set<String> {
-        return configuration.getKeys(deep)
+    fun getKeys(deep: Boolean): Array<String> {
+        return configuration.getKeys(deep).toTypedArray()
     }
 
     /**
@@ -297,8 +310,8 @@ class ConfigurationJS(private val configuration: Configuration) {
      * var list = config.getList("items");
      * ```
      */
-    fun getList(path: String): List<*>? {
-        return configuration.getList(path)
+    fun getList(path: String): Array<Any?>? {
+        return configuration.getList(path)?.map { toJS(it) }?.toTypedArray()
     }
 
     /**
@@ -313,8 +326,8 @@ class ConfigurationJS(private val configuration: Configuration) {
      * var list = config.getList("items", []);
      * ```
      */
-    fun getList(path: String, def: List<*>?): List<*>? {
-        return configuration.getList(path, def)
+    fun getList(path: String, def: List<*>?): Array<Any?>? {
+        return configuration.getList(path, def)?.map { toJS(it) }?.toTypedArray()
     }
 
     /**
@@ -348,8 +361,8 @@ class ConfigurationJS(private val configuration: Configuration) {
      * }
      * ```
      */
-    fun getStringList(path: String): List<String> {
-        return configuration.getStringList(path)
+    fun getStringList(path: String): Array<String> {
+        return configuration.getStringList(path).toTypedArray()
     }
 
     /**
@@ -363,8 +376,8 @@ class ConfigurationJS(private val configuration: Configuration) {
      * var numbers = config.getIntegerList("numbers");
      * ```
      */
-    fun getIntegerList(path: String): List<Int> {
-        return configuration.getIntegerList(path)
+    fun getIntegerList(path: String): Array<Int> {
+        return configuration.getIntegerList(path).toTypedArray()
     }
 
     /**
@@ -378,8 +391,8 @@ class ConfigurationJS(private val configuration: Configuration) {
      * var flags = config.getBooleanList("flags");
      * ```
      */
-    fun getBooleanList(path: String): List<Boolean> {
-        return configuration.getBooleanList(path)
+    fun getBooleanList(path: String): Array<Boolean> {
+        return configuration.getBooleanList(path).toTypedArray()
     }
 
     /**
@@ -393,8 +406,8 @@ class ConfigurationJS(private val configuration: Configuration) {
      * var prices = config.getDoubleList("prices");
      * ```
      */
-    fun getDoubleList(path: String): List<Double> {
-        return configuration.getDoubleList(path)
+    fun getDoubleList(path: String): Array<Double> {
+        return configuration.getDoubleList(path).toTypedArray()
     }
 
     /**
@@ -408,8 +421,8 @@ class ConfigurationJS(private val configuration: Configuration) {
      * var multipliers = config.getFloatList("multipliers");
      * ```
      */
-    fun getFloatList(path: String): List<Float> {
-        return configuration.getFloatList(path)
+    fun getFloatList(path: String): Array<Float> {
+        return configuration.getFloatList(path).toTypedArray()
     }
 
     /**
@@ -423,9 +436,29 @@ class ConfigurationJS(private val configuration: Configuration) {
      * var sections = config.getMapList("sections");
      * ```
      */
-    fun getMapList(path: String): List<Map<*, *>> {
-        return configuration.getMapList(path)
+    fun getMapList(path: String): Array<Any?> {
+        return configuration.getMapList(path).map { toJS(it) }.toTypedArray()
     }
+
+    /**
+     * 获取指定路径的 Map，并转换为 JS 可直接访问的对象
+     *
+     * 返回值在 JS 中可像普通对象一样通过属性名访问，无需调用 get()。
+     *
+     * @param path 配置路径
+     * @return JS 可直接访问的对象
+     *
+     * 使用示例：
+     * ```javascript
+     * var data = config.getMap("display");
+     * player.sendMessage("名称: " + data.name);
+     * player.sendMessage("类型: " + data.type);
+     * ```
+     */
+    fun getMap(path: String): AbstractJSObject {
+        return toJS(configuration.getMap<String, Any>(path)) as AbstractJSObject
+    }
+
 
     /**
      * 获取指定路径的配置部分 (ConfigurationSection)

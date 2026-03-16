@@ -1,0 +1,12 @@
+# 铁砧输入界面配置
+# 通过 menu-input 指令触发此界面
+
+# 窗口标题
+# 支持 & 颜色符（如 &e、&l）和 PlaceholderAPI（如 %player_name%）
+title: "&e请输入内容"
+
+# 左槽输入物品
+# 物品的显示名称由 menu-input 指令中的 default 参数决定
+input-item:
+  # 物品材质
+  material: PAPER

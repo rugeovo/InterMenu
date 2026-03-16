@@ -1,143 +1,164 @@
-﻿---
+---
 title: JSHelper (menu)
 id: scripting-jshelper
 order: 0
 ---
 
-# JSHelper (menu object)
+# JSHelper (menu Object)
 
-`JSHelper` is the `menu` object injected into the JavaScript environment. It provides core functions to control the current menu, update icons, and run Kether scripts.
+`JSHelper` is the `menu` object injected into the JavaScript environment. It provides core functionality for operating the current menu, updating icons, executing Kether scripts, and more.
 
-Below is the full source code with comments for reference:
+Below is the complete source code with comments for reference:
 
 ```kotlin
+package github.rugeovo.intermenu.javascript
+
+/**
+ * JavaScript Helper Utility
+ * Provides convenient methods for calling Kotlin function-type parameters from JavaScript
+ */
 class JSHelper(private val chest: Chest, private val chestMenu: ChestMenu) {
 
     /**
-     * Set items for all slots of a character (pass ItemStack directly)
+     * Sets the items for all slots mapped to a character (accepts an ItemStack directly)
      *
-     * @param char character (string uses the first char)
-     * @param item item
+     * @param char The character (only the first character of the string is used)
+     * @param item The item
      *
-     * Example:
+     * Usage example:
      * ```javascript
      * var Material = Java.type('org.bukkit.Material');
      * var ItemStack = Java.type('org.bukkit.inventory.ItemStack');
      * var item = new ItemStack(Material.DIAMOND);
-     * JSHelper.setSlotItem("a", item);
+     * menu.setCharItem("a", item);
      * ```
      */
-    fun setCharItem(char: String,item: ItemStack) {
-        val inventory = chestMenu.inventory ?: return
-        chest.getSlots(char[0]).forEach { slot ->
-            inventory.setItem(slot, item)
-        }
-    }
-
+    fun setCharItem(char: String, item: ItemStack)
 
     /**
-     * Set a slot item (pass ItemStack directly)
+     * Gets all items in the slots mapped to a given character (excludes empty slots)
      *
-     * @param slot slot index
-     * @param item item
+     * @param char Selector character, e.g., "@" or another identifier
+     * @return Array of ItemStack objects in those slots
      *
-     * Example:
+     * Usage example:
      * ```javascript
-     * var Material = Java.type('org.bukkit.Material');
-     * var ItemStack = Java.type('org.bukkit.inventory.ItemStack');
-     * var item = new ItemStack(Material.DIAMOND);
-     * JSHelper.setSlotItem(0, item);
-     * ```
-     */
-    fun setSlotItem(slot: Int, item: ItemStack) {
-        val inventory = chestMenu.inventory ?: return
-        inventory.setItem(slot, item)
-    }
-
-    /**
-     * Get the character mapped to a slot
-     *
-     * @param slot slot index
-     * @return the layout character for this slot
-     *
-     * Example:
-     * ```javascript
-     * var char = menu.getChar(0);
-     * player.sendMessage("The char in slot 0 is: " + char);
-     * ```
-     */
-    fun getChar(slot: Int): Char {
-        return  chest.getSlot(slot)
-    }
-
-    /**
-     * Get all slot indices for a character in the layout
-     *
-     * @param char character (string uses the first char)
-     * @return slot index list
-     *
-     * Example:
-     * ```javascript
-     * var slots = menu.getSlots("A");
-     * player.sendMessage("Number of slots for char A: " + slots.size());
-     *
-     * // Iterate all slots
-     * for (var i = 0; i < slots.size(); i++) {
-     *     player.sendMessage("Slot " + slots.get(i));
+     * var items = menu.getCharItems("A");
+     * for (var i = 0; i < items.length; i++) {
+     *     player.sendMessage("Item: " + items[i].getType().name());
      * }
      * ```
      */
-    fun getSlots(char: String): List<Int> {
-        return chest.getSlots(char[0])
-    }
+    fun getCharItems(char: String): Array<ItemStack>
 
     /**
-     * Get the first slot index for a character in the layout
+     * Sets the item in a specific slot (accepts an ItemStack directly)
      *
-     * @param char character (string uses the first char)
-     * @return first slot index, or -1 if not found
+     * @param slot The slot index
+     * @param item The item
      *
-     * Example:
+     * Usage example:
+     * ```javascript
+     * var Material = Java.type('org.bukkit.Material');
+     * var ItemStack = Java.type('org.bukkit.inventory.ItemStack');
+     * var item = new ItemStack(Material.DIAMOND);
+     * menu.setSlotItem(0, item);
+     * ```
+     */
+    fun setSlotItem(slot: Int, item: ItemStack)
+
+    /**
+     * Gets the item in a specific slot
+     *
+     * @param slot The slot index
+     * @return The ItemStack in that slot, or null if the slot is empty
+     *
+     * Usage example:
+     * ```javascript
+     * var item = menu.getSlotItem(13);
+     * if (item != null) {
+     *     player.sendMessage("Item in slot 13: " + item.getType().name());
+     * }
+     * ```
+     */
+    fun getSlotItem(slot: Int): ItemStack?
+
+    /**
+     * Gets the character mapped to a specific slot in the layout
+     *
+     * @param slot The slot index
+     * @return The character corresponding to that slot in the layout
+     *
+     * Usage example:
+     * ```javascript
+     * var char = menu.getChar(0);
+     * player.sendMessage("Character at slot 0: " + char);
+     * ```
+     */
+    fun getChar(slot: Int): Char
+
+    /**
+     * Gets all slot indices mapped to a given character in the layout
+     *
+     * @param char The character (only the first character of the string is used)
+     * @return Array of slot indices
+     *
+     * Usage example:
+     * ```javascript
+     * var slots = menu.getSlots("A");
+     * player.sendMessage("Number of slots for 'A': " + slots.length);
+     *
+     * // Iterate over all slots
+     * for (var i = 0; i < slots.length; i++) {
+     *     player.sendMessage("Slot: " + slots[i]);
+     * }
+     * ```
+     */
+    fun getSlots(char: String): Array<Int>
+
+    /**
+     * Gets the first slot index mapped to a given character in the layout
+     *
+     * @param char The character (only the first character of the string is used)
+     * @return The first slot index, or -1 if not found
+     *
+     * Usage example:
      * ```javascript
      * var firstSlot = menu.getFirstSlot("A");
      * if (firstSlot !== -1) {
-     *     player.sendMessage("The first slot for char A is: " + firstSlot);
+     *     player.sendMessage("First slot of 'A': " + firstSlot);
      * } else {
-     *     player.sendMessage("Char A not found");
+     *     player.sendMessage("Character 'A' not found");
      * }
      * ```
      */
-    fun getFirstSlot(char: String): Int {
-        return chest.getFirstSlot(char[0])
-    }
+    fun getFirstSlot(char: String): Int
 
     /**
-     * Update menu title
+     * Updates the menu title
      *
-     * Note: updating the title rebuilds the entire menu
+     * Note: Updating the title will rebuild the entire menu.
      *
-     * @param title new title (supports color codes)
+     * @param title The new title (supports color codes)
      *
-     * Example:
+     * Usage example:
      * ```javascript
      * menu.updateTitle("&a&lNew Title");
-     * player.sendMessage("&aMenu title updated");
+     * player.sendMessage("§aMenu title updated");
      * ```
      */
-    fun updateTitle(title: String) {
-        chest.updateTitle(title)
-    }
-
+    fun updateTitle(title: String)
 
     /**
-     * Update the display of a specific icon (use cached state)
+     * Updates the item display of a specific icon (using the current cached state)
      *
-     * This only refreshes the visual display and does not re-evaluate sub-icon conditions.
-     * Use refresh() if you need to re-evaluate conditions.
+     * This method only updates the visual display and does not re-evaluate sub-icon conditions.
+     * To re-evaluate conditions, use refresh() instead.
      *
-     * @param char icon character (string uses the first char), null means update all icons
+     * @param char The icon character (only the first character of the string is used);
+     *             null means update all icons
      *
-     * Example:
+     * Usage example:
      * ```javascript
      * // Update a single icon
      * menu.update("a");
@@ -146,37 +167,35 @@ class JSHelper(private val chest: Chest, private val chestMenu: ChestMenu) {
      * menu.update(null);
      * ```
      */
-    fun update(char: String?) {
-        chestMenu.update(char)
-    }
+    fun update(char: String?)
 
     /**
-     * Update the display of a specific slot only (use cached state)
+     * Updates the item display of a specific slot only (using the current cached state)
      *
-     * Unlike update(char), this only refreshes one slot and does not affect
-     * other slots with the same character.
+     * Unlike update(char), this method refreshes only this one slot and does not
+     * affect other slots sharing the same char.
      *
-     * @param slot slot index
+     * @param slot The slot index
      *
-     * Example:
+     * Usage example:
      * ```javascript
-     * // Only refresh the item in slot 0
+     * // Only refresh the item at slot 0
      * menu.update(0);
      * ```
      */
-    fun update(slot: Int) {
-        chestMenu.update(slot)
-    }
+    fun update(slot: Int)
 
     /**
-     * Re-evaluate icon conditions and update display and actions
+     * Re-evaluates icon conditions and updates both display and actions
      *
-     * This re-evaluates sub-icon conditions and updates display and actions accordingly.
-     * If you only need display updates without condition checks, use update().
+     * This method re-evaluates sub-icon conditions and updates the item display and
+     * click actions based on the results.
+     * If you only need to refresh the display without re-evaluating conditions, use update() instead.
      *
-     * @param char icon character (string uses the first char), null means refresh all icons
+     * @param char The icon character (only the first character of the string is used);
+     *             null means refresh all icons
      *
-     * Example:
+     * Usage example:
      * ```javascript
      * // Refresh a single icon (re-evaluate conditions)
      * menu.refresh("a");
@@ -185,188 +204,221 @@ class JSHelper(private val chest: Chest, private val chestMenu: ChestMenu) {
      * menu.refresh(null);
      * ```
      */
-    fun refresh(char: String?) {
-        chestMenu.refresh(char)
-    }
+    fun refresh(char: String?)
 
     /**
-     * Re-evaluate icon conditions and only update a specific slot
+     * Re-evaluates icon conditions and updates the display of a specific slot only
      *
-     * Unlike refresh(char), this only refreshes one slot and does not affect
-     * other slots with the same character.
+     * Unlike refresh(char), this method only refreshes this one slot and does not
+     * affect other slots sharing the same char.
      *
-     * @param slot slot index
+     * @param slot The slot index
      *
-     * Example:
+     * Usage example:
      * ```javascript
      * // Only refresh slot 13 (re-evaluate conditions)
      * menu.refresh(13);
      * ```
      */
-    fun refresh(slot: Int) {
-        chestMenu.refresh(slot)
-    }
-
+    fun refresh(slot: Int)
 
     /**
-     * Run a Kether script in JS
-     */
-    fun runKether(script: String,value: Map<String, Any>?): Any? {
-        return KetherShell.eval(
-            script,
-            options = ScriptOptions(
-                sender = adaptCommandSender(chestMenu.player),
-                context = {
-                    value?.forEach {
-                        set(it.key, it.value)
-                    }
-                }
-            )
-        ).join()
-    }
-
-    /**
-     * Run Kether scripts in JS
-     */
-    fun runKether(scripts: List<String>,value: Map<String, Any>?): Any? {
-        return KetherShell.eval(
-            scripts,
-            options = ScriptOptions(
-                sender = adaptCommandSender(chestMenu.player),
-                context = {
-                    value?.forEach {
-                        set(it.key, it.value)
-                    }
-                }
-            )
-        ).join()
-    }
-
-    /**
-     * Build an ItemStack using the same rules as menu items
-     */
-    fun getItemStack(path: String): ItemStack {
-        val display = getMenu(chestMenu.menu.menuId)?.getConfigurationSection(path)?.toMap() ?: emptyMap()
-        return createMenuItem(chestMenu.player, Material.STONE,display)
-    }
-
-    /**
-     * Get a single ItemStack from a list config by index
+     * Executes a Kether script from JS, with additional injected variables
      *
-     * Example:
+     * @param script The Kether script string
+     * @param value  Map of extra variables to inject; accessible by name in the script
+     * @return The script execution result, may be null
+     *
+     * Usage example:
+     * ```javascript
+     * var result = menu.runKether("tell color &aHello!");
+     *
+     * // Inject custom variables
+     * var result = menu.runKether(
+     *     "papi %player_name%",
+     *     { myVar: "hello" }
+     * );
+     * ```
+     */
+    fun runKether(script: String, value: Map<String, Any> = mapOf()): Any?
+
+    /**
+     * Executes a Kether script from JS (no extra variables)
+     *
+     * @param script The Kether script string
+     * @return The script execution result, may be null
+     *
+     * Usage example:
+     * ```javascript
+     * menu.runKether("tell color &aOperation successful!");
+     * var name = menu.runKether("papi %player_name%");
+     * ```
+     */
+    fun runKether(script: String): Any?
+
+    /**
+     * Executes a multi-line Kether script from JS (array form), with additional injected variables
+     *
+     * Each array element corresponds to one line of Kether statements, executed in order.
+     *
+     * @param scripts Array of script lines
+     * @param value   Map of extra variables to inject
+     * @return The script execution result, may be null
+     *
+     * Usage example:
+     * ```javascript
+     * menu.runKether(
+     *     ["tell color &aLine one", "tell color &bLine two"],
+     *     { myVar: "hello" }
+     * );
+     * ```
+     */
+    fun runKether(scripts: Array<*>, value: Map<String, Any> = mapOf()): Any?
+
+    /**
+     * Gets an ItemStack from the specified path in the menu config,
+     * built using the same rules as menu items
+     *
+     * @param path Config path (e.g., "items.sword")
+     * @return The built ItemStack
+     *
+     * Usage example:
+     * ```javascript
+     * var item = menu.getItemStack("items.sword");
+     * menu.setSlotItem(13, item);
+     * ```
+     */
+    fun getItemStack(path: String): ItemStack
+
+    /**
+     * Gets a single ItemStack from a list-type config entry by index
+     *
+     * @param path  The path of the list in the config
+     * @param index The list index (starting from 0)
+     *
+     * Usage example:
      * ```javascript
      * var item = menu.getItemStack("items", 0);
      * ```
-     *
-     * @param path  list path in config
-     * @param index list index (starts at 0)
      */
-    fun getItemStack(path: String, index: Int): ItemStack {
-        val config = getMenu(chestMenu.menu.menuId) ?: return ItemStack(Material.AIR)
-        val list = config.getList(path) ?: return ItemStack(Material.AIR)
-        val entry = list.getOrNull(index) as? Map<*, *> ?: return ItemStack(Material.AIR)
-        @Suppress("UNCHECKED_CAST")
-        val display = entry["display"] as? Map<String, Any> ?: emptyMap()
-        return createMenuItem(chestMenu.player, Material.STONE, display)
-    }
+    fun getItemStack(path: String, index: Int): ItemStack
 
     /**
-     * Get all ItemStacks from a list config
+     * Gets all ItemStacks from a list-type config entry
      *
-     * Example:
+     * @param path The path of the list in the config
+     *
+     * Usage example:
      * ```javascript
      * var items = menu.getItemStacks("items");
-     * for (var i = 0; i < items.size(); i++) {
-     *     player.sendMessage(items.get(i).getType().name());
+     * for (var i = 0; i < items.length; i++) {
+     *     player.sendMessage(items[i].getType().name());
      * }
      * ```
-     *
-     * @param path list path in config
      */
-    fun getItemStacks(path: String): List<ItemStack> {
-        val config = getMenu(chestMenu.menu.menuId) ?: return emptyList()
-        val list = config.getList(path) ?: return emptyList()
-        return list.mapNotNull { entry ->
-            val map = entry as? Map<*, *> ?: return@mapNotNull null
-            @Suppress("UNCHECKED_CAST")
-            val display = map["display"] as? Map<String, Any> ?: emptyMap()
-            createMenuItem(chestMenu.player, Material.STONE, display)
-        }
-    }
+    fun getItemStacks(path: String): Array<ItemStack>
 
     /**
-     * Get an item stack directly from item base
+     * Gets an ItemStack from the item base library with a specified amount
+     *
+     * @param dataBase The item ID in the item base library
+     * @param amount   The item amount
+     * @return The corresponding ItemStack, or null if not found
+     *
+     * Usage example:
+     * ```javascript
+     * var item = menu.getItemFromBase("diamond_sword", 1);
+     * if (item != null) {
+     *     menu.setSlotItem(13, item);
+     * }
+     * ```
      */
-    fun getItemFromBase(dataBase: String) : ItemStack?{
-        return ItemsUtility.getItemFromBase(dataBase)
-    }
+    fun getItemFromBase(dataBase: String, amount: Int): ItemStack?
 
     /**
-     * Store a menu instance variable, supports any type (number, string, array, etc.)
+     * Gets an ItemStack from the item base library (keeps original amount)
      *
-     * Example:
+     * @param dataBase The item ID in the item base library
+     * @return The corresponding ItemStack, or null if not found
+     *
+     * Usage example:
+     * ```javascript
+     * var item = menu.getItemFromBase("diamond_sword");
+     * if (item != null) {
+     *     menu.setSlotItem(0, item);
+     * }
+     * ```
+     */
+    fun getItemFromBase(dataBase: String): ItemStack?
+
+    /**
+     * Opens the menu with the specified ID
+     *
+     * Usage example:
+     * ```javascript
+     * menu.open("shop")
+     * ```
+     */
+    fun open(menuId: String)
+
+    /**
+     * Opens the menu with the specified ID and pre-sets variables
+     *
+     * vars accepts a JS object literal; Nashorn's ScriptObjectMirror implements
+     * the Map interface and can be converted directly.
+     *
+     * Usage example:
+     * ```javascript
+     * menu.open("shop", { category: "weapon", page: 1 })
+     * menu.open("preview", { target: menu.getVar("selected") })
+     * ```
+     */
+    fun open(menuId: String, vars: Map<*, *>)
+
+    /**
+     * Stores a menu instance variable; supports any type (number, string, array, etc.)
+     *
+     * Usage example:
      * ```javascript
      * menu.setVar("score", 100);
      * menu.setVar("items", [1, 2, 3]);
      * menu.setVar("isWin", false);
      * ```
      */
-    fun setVar(key: String, value: Any?) {
-        chestMenu.vars[key] = value
-    }
+    fun setVar(key: String, value: Any?)
 
     /**
-     * Read a menu instance variable
+     * Reads a menu instance variable
      *
-     * Example:
+     * Usage example:
      * ```javascript
      * var score = menu.getVar("score");
      * var items = menu.getVar("items");
      * player.sendMessage("Score: " + score);
      * ```
      */
-    fun getVar(key: String): Any? {
-        return chestMenu.vars[key]
-    }
+    fun getVar(key: String): Any?
 
     /**
-     * Remove a menu instance variable
+     * Removes a menu instance variable
      *
-     * Example:
+     * Usage example:
      * ```javascript
      * menu.removeVar("score");
      * ```
      */
-    fun removeVar(key: String) {
-        chestMenu.vars.remove(key)
-    }
+    fun removeVar(key: String)
 
     /**
-     * Check whether a menu instance variable exists
+     * Checks whether a menu instance variable exists
      *
-     * Example:
+     * Usage example:
      * ```javascript
      * if (menu.hasVar("score")) {
      *     player.sendMessage("score = " + menu.getVar("score"));
      * }
      * ```
      */
-    fun hasVar(key: String): Boolean {
-        return chestMenu.vars.containsKey(key)
-    }
-
+    fun hasVar(key: String): Boolean
 }
-```
-
-## Supplement: new methods (available in newer versions)
-
-*   `update(slot: Int)`: only update a specific slot display.
-*   `refresh(slot: Int)`: only refresh a specific slot and re-evaluate conditions.
-*   `setVar(key, value)` / `getVar(key)` / `removeVar(key)` / `hasVar(key)`: read/write menu instance variables.
-
-Example:
-
-```javascript
-menu.setVar("score", 100);
-menu.update(13);
 ```

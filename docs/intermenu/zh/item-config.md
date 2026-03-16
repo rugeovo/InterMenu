@@ -94,10 +94,16 @@ InterMenu 内置了对多种热门物品库插件的支持。您可以在 `icons
 
 **支持的物品库清单**：
 
+- [x] **Minecraft (原版材质)**
+  - 格式: `minecraft:item_id` (例如 `minecraft:stone`)
 - [x] **ItemsAdder**
   - 格式: `itemsadder:namespace:id`
 - [x] **Oraxen**
   - 格式: `oraxen:item_id`
+- [x] **MythicMobs**
+  - 格式: `mythicmobs:id`
+- [x] **CraftEngine**
+  - 格式: `craftengine:namespace:id`
 - [x] **MMOItems**
   - 格式: `mmoitems:TYPE:ID`
 - [x] **MythicMobs**

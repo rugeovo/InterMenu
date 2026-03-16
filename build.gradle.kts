@@ -74,6 +74,7 @@ dependencies {
     compileOnly("io.th0rgal:oraxen:1.207.0")
 
 
+    compileOnly("org.openjdk.nashorn:nashorn-core:15.4")
     compileOnly(kotlin("stdlib"))
     compileOnly(fileTree("libs"))
 }

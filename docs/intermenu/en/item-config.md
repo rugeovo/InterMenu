@@ -1,83 +1,83 @@
-﻿---
+---
 title: Item Configuration
 id: item-config
 order: 7
 ---
 
-# Item and Icon Configuration
+# Item & Icon Configuration
 
-Under the `icons` node, you can define each icon's appearance, behavior, and multi-state logic in detail.
+Under the `icons` node, you can define in detail the appearance, behavior, and multi-state logic of each icon.
 
-## Basic structure
+## Basic Structure
 
-A minimal icon config:
+The simplest icon configuration:
 
 ```yaml
 icons:
-  'A': # Matches the character 'A' in layout
+  'A': # Corresponds to the character 'A' in the layout
     display:
       material: "DIAMOND"
       name: "&bDiamond"
 ```
 
-## Display properties
+## Display Properties (Display)
 
-The `display` node supports a wide range of item properties:
+The `display` node supports an extensive range of item attribute configurations:
 
-### Basic properties
-*   `material`: material name (e.g., `DIAMOND_SWORD`).
-*   `name`: display name.
-*   `lore`: lore list (List<String>).
-*   `amount`: amount (default 1).
-*   `damage`: durability damage (Int).
-*   `unbreakable`: unbreakable flag (Boolean).
+### Basic Properties
+*   `material`: Material name (e.g., `DIAMOND_SWORD`).
+*   `name`: Display name.
+*   `lore`: Description list (`List<String>`).
+*   `amount`: Quantity (default 1).
+*   `damage`: Durability damage (`Int`).
+*   `unbreakable`: Whether the item is unbreakable (`Boolean`).
 
-### Advanced appearance
-*   `customModelData`: custom model data for resource packs.
-    *   **Basic usage (1.13 - 1.21.3)**: use an integer ID directly.
+### Advanced Appearance
+*   `customModelData`: Custom model data for resource pack textures.
+    *   **Basic usage (1.13 – 1.21.3)**: Enter an integer ID directly.
         ```yaml
         customModelData: 1001
         ```
-    *   **Advanced usage (1.21.4+)**: use the `CustomModelData` component structure, supporting colors, floats, booleans, and string lists.
+    *   **Advanced usage (1.21.4+)**: Use the `CustomModelData` component structure, supporting color, float, boolean, and string lists.
         ```yaml
         customModelData:
-          colors: [16711680, 65280] # RGB integer list
-          floats: [0.5, 1.2]        # float list
-          flags: [true, false]      # boolean list
-          strings: ["sword_v2"]     # string list
+          colors: [16711680, 65280] # List of RGB integer values
+          floats: [0.5, 1.2]        # List of floats
+          flags: [true, false]      # List of booleans
+          strings: ["sword_v2"]     # List of strings
         ```
-*   `itemModel` **(1.21.4+)**: custom item model, using a namespaced key to reference a model file in a resource pack.
+*   `itemModel` **(1.21.4+)**: Custom item model, referencing a model file in the resource pack using a namespaced key.
     *   Format: `namespace:path`, referencing `/assets/<namespace>/items/<path>.json`.
-    *   **Note**: this replaces the old integer `customModelData` for more powerful modeling.
+    *   **Note**: This replaces the legacy `customModelData` integer approach and provides a more powerful model system.
         ```yaml
         itemModel: "minecraft:diamond_sword"
         # Or use a custom resource pack
         itemModel: "mypack:custom_sword"
         ```
-*   `shiny`: enchanted glint (Boolean).
-*   `color`: leather armor color (hex string, e.g., `#FF0000`).
-*   `itemFlags`: hidden attributes (List<String>), e.g. `[HIDE_ATTRIBUTES, HIDE_ENCHANTS]`.
-*   `enchants`: enchantments (Map) in the format `enchant: level`, e.g. `sharpness: 5`.
-*   `hideTooltip` **(1.20.5+)**: fully hide item tooltip (Boolean).
-    *   When enabled, hovering shows no item info (name, lore, enchants, etc.).
+*   `shiny`: Whether the item has an enchantment glow (`Boolean`).
+*   `color`: Leather armor color (Hex string, e.g., `#FF0000`).
+*   `itemFlags`: Hidden attributes (`List<String>`), e.g., `[HIDE_ATTRIBUTES, HIDE_ENCHANTS]`.
+*   `enchants`: Enchantments (`Map`), format: `enchantment_name: level`, e.g., `sharpness: 5`.
+*   `hideTooltip` **(1.20.5+)**: Completely hides the item's tooltip (`Boolean`).
+    *   When enabled, no item information (name, lore, enchantments, etc.) is shown on hover.
         ```yaml
         hideTooltip: true
         ```
-*   `tooltipStyle` **(1.21.2+)**: custom tooltip style.
-    *   Format: `namespace:style_id`, referencing a style defined in a resource pack.
+*   `tooltipStyle` **(1.21.2+)**: Customizes the display style of the item tooltip.
+    *   Format: `namespace:style_id`, referencing a style defined in the resource pack.
         ```yaml
         tooltipStyle: "minecraft:default"
         # Or use a custom style
         tooltipStyle: "mypack:custom_style"
         ```
-*   `texture`: skull texture config
+*   `texture`: Skull texture configuration.
     *   `value`: Base64 texture string.
-    *   `name`: player name (when using player heads).
+    *   `name`: Player name (if using a player head).
 
-### Text placeholders (name / lore)
-*   `@icon@`: current icon character.
-*   `{node:path}`: read a value from the current menu config path.
-*   `{kether:script}`: run Kether and insert its result (supports `menu-get` for menu variables).
+### Text Placeholders (name / lore)
+*   `@icon@`: The current icon character.
+*   `{node:path}`: Reads the value at the specified path in the current menu config.
+*   `{kether:script}`: Executes a Kether script and inserts the result (supports `menu-get` to read menu variables).
 
 Example:
 
@@ -88,24 +88,26 @@ display:
     - "Lucky number: {kether:menu-get luckyNum}"
 ```
 
-### Cross-plugin item libraries (ItemBase)
+### Cross-Plugin Item Library (ItemBase)
 
-InterMenu has built-in support for popular item library plugins. Use the `itembase` attribute to reference their items directly without manual material or model setup.
+InterMenu has built-in support for several popular item library plugins. You can use the `itembase` attribute in `icons` config to directly reference items from these plugins, without manually configuring materials or model data.
 
-**Supported item libraries**:
+**Supported Item Libraries**:
 
+- [x] **Minecraft (Vanilla)**
+  - Format: `minecraft:item_id` (e.g., `minecraft:stone`)
 - [x] **ItemsAdder**
   - Format: `itemsadder:namespace:id`
 - [x] **Oraxen**
   - Format: `oraxen:item_id`
+- [x] **MythicMobs**
+  - Format: `mythicmobs:id`
+- [x] **CraftEngine**
+  - Format: `craftengine:namespace:id`
 - [x] **MMOItems**
   - Format: `mmoitems:TYPE:ID`
-- [x] **MythicMobs**
-  - Format: `mythicmobs:ID`
-- [x] **CraftEngine**
-  - Format: `craftengine:namespace:item_id`
 
-**Example usage**:
+**Usage Example**:
 
 ```yaml
 icons:
@@ -115,7 +117,7 @@ icons:
       itembase: "itemsadder:iasurvival:ruby_sword"
       name: "&cRuby Sword"
       lore:
-        - "&7Overrides the base item description"
+        - "&7Overrides the original item's lore"
     actions:
       all: |-
         menu close
@@ -127,12 +129,12 @@ icons:
 ```
 
 **Notes**:
-1.  The corresponding plugin must be installed and running.
-2.  If the referenced item does not exist, the icon may fail to load or display incorrectly.
-3.  `itembase` has higher priority than `material`; when `itembase` is set, `material` is ignored.
-4.  An `itembase` without a prefix uses a fallback provider, which requires another plugin or custom registration.
+1.  The corresponding plugin must be installed and running properly.
+2.  If the referenced item does not exist, the icon may fail to load or display abnormally.
+3.  The `itembase` attribute takes priority over `material`; if `itembase` is set, `material` is ignored.
+4.  An `itembase` without a prefix goes through the "fallback provider" and requires another plugin or custom development to register.
 
-### Keys that are currently unused (reserved)
+### Currently Non-Functional Keys (Reserved)
 
 - `attributeModifiers`
 - `potionEffects`
@@ -142,27 +144,27 @@ icons:
 - `maxStackSize`
 - `rarity`
 
-These keys are placeholders in the current version and will be ignored.
+These keys are placeholder implementations in the current version and are ignored when configured.
 
-## Action configuration (Actions)
+## Action Configuration (Actions)
 
-The `actions` node defines the Kether scripts to run when an icon is clicked.
+The `actions` node defines the Kether script to execute when an icon is clicked.
 
-| Key | Trigger |
+| Key | Trigger Condition |
 | :--- | :--- |
-| `all` | Any click (most common) |
+| `all` | Any click type (most commonly used) |
 | `left` | Left click |
 | `right` | Right click |
-| `shift_left` | Shift + left click |
-| `shift_right` | Shift + right click |
-| `middle` | Middle click |
+| `shift_left` | Shift + Left click |
+| `shift_right` | Shift + Right click |
+| `middle` | Middle mouse button |
 
 **Example**:
 ```yaml
 actions:
   left: |-
-    tell "You left clicked"
+    tell "You left-clicked"
   right: |-
-    tell "You right clicked"
+    tell "You right-clicked"
     menu close
 ```

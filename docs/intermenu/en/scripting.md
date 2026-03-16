@@ -6,35 +6,35 @@ order: 8
 
 # Scripting & Advanced Usage
 
-InterMenu supports standard Kether scripts and also provides a powerful JavaScript execution environment (`menu-js`), letting you write menu logic like a real plugin.
+InterMenu not only supports standard Kether scripts but also introduces a powerful JavaScript execution environment (`menu-js`), letting you write menu logic just like writing a plugin.
 
 ## 1. Placeholders
 
-InterMenu provides built-in placeholders for dynamic data in configs.
+InterMenu provides several built-in placeholders for dynamically fetching data in configurations.
 
-### Config node placeholders
+### Config Node Placeholder
 *   **Syntax**: `{node:path.to.value}`
-*   **Description**: reads a value from the current menu config path.
+*   **Description**: Reads the value at the specified path in the current menu config file.
 *   **Examples**:
-    *   `{node:title}` - get the menu title.
-    *   `{node:icons.A.display.name}` - get the display name of icon A.
+    *   `{node:title}` — Gets the menu title.
+    *   `{node:icons.A.display.name}` — Gets the display name of icon A.
 *   **Syntax**: `@icon@`
-*   **Description**: reads the node name of the current config item.
-  *   **Example**:
-      ```yaml
-      icons:
-        "A":
-          display:
-            material: "stone"
-            lore:
-              - "@icon@" # resolves to A
-      ```
-        *   Nested support: `{node:icons.@icon@.display.lore}`
+*   **Description**: Reads the node of the current config item.
+    *   **Example**:
+        ```yaml
+        icons:
+          "A":
+            display:
+              material: "stone"
+              lore:
+                - "@icon@" # Resolves to "A"
+        ```
+        *   Supports nesting: `{node:icons.@icon@.display.lore}`
 
-### Kether placeholders
+### Kether Placeholder
 *   **Syntax**: `{kether:script}`
-*   **Description**: runs Kether inside config text and inserts the result.
-    *   The menu instance is injected automatically, so you can use `menu-get` to read menu variables.
+*   **Description**: Executes Kether within config text and inserts the result into the string.
+    *   The menu instance is now automatically injected, so you can use `menu-get` to read menu variables directly.
 *   **Example**:
     ```yaml
     icons:
@@ -46,35 +46,35 @@ InterMenu provides built-in placeholders for dynamic data in configs.
     ```
 ---
 
-## 2. Basic Kether commands
+## 2. Basic Kether Commands
 
-Provides the most common menu control commands for simple logic.
+Provides the most fundamental menu control commands, suitable for simple logic.
 
 *   **Open menu**: `menu open <menu_id>`
-    *   **Open menu with preset variables**: `menu open <menu_id> with <key> <value>` (supports repeating `with`, value supports any kether expression)
-    *   *Example*: 
+    *   **Open with variables**: `menu open <menu_id> with <key> <value>` (can be repeated; values support any Kether expression)
+    *   *Examples*:
         *   `menu open shop with category "weapon"`
         *   `menu open shop with category "weapon" with page 1`
         *   `menu open preview with target (menu-get selected)`
 *   **Close menu**: `menu close`
 *   **Get title**: `menu title`
 
-### Update vs refresh (Kether)
+### Refresh & Update (Kether)
 
-In Kether, `update` and `refresh` can operate on the **entire menu** or a **specific icon**.
+In Kether, `update` and `refresh` operations can target the entire menu or a single icon.
 
-*   **`menu update [icon_id]`**: updates a specific icon or all icons' **display** (does not re-evaluate conditions). High performance, good for countdown numbers.
+*   **`menu update [icon_id]`**: Updates the **display** of a specific icon or all icons (without re-evaluating conditions). High performance; ideal for countdown number changes.
     *   *Example (update all)*: `menu update`
-    *   *Example (update specific)*: `menu update a`
-*   **`menu refresh [icon_id]`**: re-evaluates conditions and updates display for a specific icon or all icons. Use for state changes (e.g., locked/unlocked).
+    *   *Example (update single)*: `menu update a`
+*   **`menu refresh [icon_id]`**: Refreshes a specific icon or all icons, **re-evaluating conditions** and updating the display. Suitable for state switches (e.g., locked/unlocked).
     *   *Example (refresh all)*: `menu refresh`
-    *   *Example (refresh specific)*: `menu refresh a`
+    *   *Example (refresh single)*: `menu refresh a`
 
 ---
 
-## 3. JavaScript environment (menu-js)
+## 3. JavaScript Environment (menu-js)
 
-For complex logic, we recommend `menu-js`. It lets you write JavaScript and access rich Java object APIs.
+For complex logic, we recommend using `menu-js`. It lets you write JavaScript directly and access a rich set of Java object APIs.
 
 ### Usage
 
@@ -89,40 +89,40 @@ actions:
     """
 ```
 
-### Injected global variables
+### Globally Injected Variables
 
-In any `menu-js` script, you can use these variables:
+In any `menu-js` script, the following variables are available:
 
-| Name | Type | Description |
+| Variable | Type | Description |
 | :--- | :--- | :--- |
-| `player` | `org.bukkit.entity.Player` | current player |
-| `inventory` | `org.bukkit.inventory.Inventory` | current menu inventory |
-| `menu` | `JSHelper` | menu helper for display and logic |
-| `config` | `ConfigurationJS` | config accessor for menu config |
-| *Kether vars* | *Any* | all current Kether variables are injected |
+| `player` | `org.bukkit.entity.Player` | The current player object |
+| `inventory` | `org.bukkit.inventory.Inventory` | The current menu's Inventory object |
+| `menu` | `JSHelper` | Menu helper class for manipulating menu display and logic |
+| `config` | `ConfigurationJS` | Config file access class for reading menu configuration |
+| *Kether variables* | *Any* | All current Kether variables are also automatically injected into JS |
 
-### API references and source
+### API Reference & Source Code
 
-To help users find all available methods, we provide the full injected object source code (with comments):
+For the convenience of menu developers, we provide the complete source code of injected objects (with detailed comments):
 
-*   **[JSHelper (menu)](./scripting-jshelper.md)**: includes `menu.update()`, `menu.refresh()`, `menu.runKether()` and more.
-*   **[ConfigurationJS (config)](./scripting-configuration.md)**: includes `config.getString()`, `config.getInt()` and more.
+*   **[JSHelper (menu)](./scripting-jshelper.md)**: Contains core methods like `menu.update()`, `menu.refresh()`, `menu.runKether()`, etc.
+*   **[ConfigurationJS (config)](./scripting-configuration.md)**: Contains config-reading methods like `config.getString()`, `config.getInt()`, etc.
 
-> Please use the navigation on the left to see the details.
+> Click the sub-pages in the left sidebar to view detailed code.
 
 ---
 
-## 4. Event and variable injection
+## 4. Events & Variable Injection
 
-For specific callbacks, the system injects **event objects** automatically.
+In specific event callbacks, the system automatically injects **event objects**.
 
-### Click event
+### Click Event
 
-*   **Injected at**: `icons.<id>.actions` and `events.click`
-*   **Variable name**: `clickEvent`
+*   **Injection Location**: `icons.<id>.actions` and `events.click`
+*   **Variable Name**: `clickEvent`
 *   **Type**: `org.bukkit.event.inventory.InventoryClickEvent`
 
-**JS example**:
+**JS Usage Example**:
 
 ```javascript
 menu-js """
@@ -130,27 +130,25 @@ menu-js """
   var action = clickEvent.getAction();
 
   if (action.toString() == "PICKUP_ALL") {
-      player.sendMessage("You picked up the item");
+      player.sendMessage("You picked up an item");
   }
 """
 ```
 
-### Close event
+### Close Event
 
-*   **Injected at**: `events.close`
-*   **Variable name**: `closeEvent`
-*   **Type**: (access InventoryCloseEvent directly, implementation may vary; usually only the logic matters)
+*   **Injection Location**: `events.close`
+*   **Variable Name**: `closeEvent`
+*   **Type**: (Accesses `InventoryCloseEvent` directly; see implementation for specifics — usually only the logic matters)
 
-**JS example**:
-
-**`returnItems` method** (only exists on the CloseEventJS wrapper class):
-If your menu is a functional UI like an anvil, you can return items on close.
+**`returnItems` Method** (only available in the `CloseEventJS` wrapper class):
+If your menu is a functional menu similar to an anvil, you can return items when it closes.
 
 ```yaml
 events:
   close: |
     menu-js """
-      // Assume 10 and 11 are input slots
+      // Assume slots 10 and 11 are input slots
       var slots = [10, 11];
       closeEvent.returnItems(slots)
     """

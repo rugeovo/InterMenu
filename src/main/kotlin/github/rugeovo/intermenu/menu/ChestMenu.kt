@@ -1,5 +1,6 @@
 package github.rugeovo.intermenu.menu
 
+import github.rugeovo.intermenu.config.AnvilConfig
 import github.rugeovo.intermenu.config.Config.menuDefaultMaterial
 import github.rugeovo.intermenu.config.Lang.send
 import github.rugeovo.intermenu.javascript.CloseEventJS
@@ -25,6 +26,7 @@ import taboolib.module.kether.KetherShell
 import taboolib.module.kether.ScriptOptions
 import taboolib.module.ui.buildMenu
 import taboolib.module.ui.openMenu
+import taboolib.module.ui.type.Anvil
 import taboolib.module.ui.type.Chest
 import taboolib.platform.compat.replacePlaceholder
 import java.util.concurrent.ConcurrentHashMap
@@ -33,6 +35,9 @@ import java.util.concurrent.locks.ReentrantLock
 class ChestMenu(val player: Player, val menu: Menu) {
 
     private var chestBuilder: Chest? = null
+
+    /** 为 openAnvilInput 设置：跳过 onClose 里的 vars.clear() 和 close 脚本 */
+    private var suppressVarClear = false
     var inventory: Inventory? = null
 
     /** 定时任务引用，用于在菜单关闭时取消任务 */
@@ -83,7 +88,10 @@ class ChestMenu(val player: Player, val menu: Menu) {
      * 构建菜单库存界面
      */
     private fun buildMenuInventory(): Inventory {
-        return buildMenu<Chest>(menu.title.colored().replacePlaceholder(player)) {
+        val processedTitle = PlaceholderContext.with(emptyMap(), menu.config, player, this) {
+            PlaceholderContext.replace(menu.title.replacePlaceholder(player))
+        }.colored()
+        return buildMenu<Chest>(processedTitle) {
             chestBuilder = this
             holder { menu -> CustomMenuHolder(menu, this@ChestMenu) }
 
@@ -148,11 +156,14 @@ class ChestMenu(val player: Player, val menu: Menu) {
      */
     private fun Chest.attachCloseHandler() {
         onClose { event ->
-            menu.events.close?.let { script -> executeKether(script, closeEvent = event) }
+            if (!suppressVarClear) {
+                menu.events.close?.let { script -> executeKether(script, closeEvent = event) }
+                vars.clear()
+            }
+            suppressVarClear = false
             stopTask()
             iconLocks.clear()
             inventory = null
-            vars.clear()
         }
     }
 
@@ -421,6 +432,59 @@ class ChestMenu(val player: Player, val menu: Menu) {
                 }
             )
         )
+    }
+
+    /**
+     * 打开铁砧输入界面，让玩家输入一段文字，结果存入菜单变量后重新打开菜单。
+     *
+     * 用法（Kether）：
+     * ```yaml
+     * menu-input itemName
+     * menu-input itemName default "默认名称"
+     * ```
+     */
+    internal fun openAnvilInput(varName: String, defaultText: String): java.util.concurrent.CompletableFuture<Unit> {
+        if (inventory == null) return java.util.concurrent.CompletableFuture.completedFuture(Unit)
+
+        val future = java.util.concurrent.CompletableFuture<Unit>()
+        var confirmed = false
+
+        suppressVarClear = true
+
+        val title = AnvilConfig.title.replacePlaceholder(player).colored()
+
+        val anvilInv = buildMenu<Anvil>(title) {
+            val itemConfig = AnvilConfig.inputItemSection.toMutableMap()
+            val displayName = defaultText.ifBlank { itemConfig["name"]?.toString() ?: " " }
+            itemConfig["name"] = displayName
+            set(0, createMenuItem(player, Material.STONE, itemConfig))
+
+            var latestText = defaultText
+
+            onRename { _, text, _ -> latestText = text }
+
+            onClick { event ->
+                val clickEvent = event.clickEvent()
+                if (clickEvent.rawSlot == 2) {
+                    confirmed = true
+                    clickEvent.isCancelled = true
+                    vars[varName] = latestText
+                    player.closeInventory()
+                    future.complete(Unit)
+                } else {
+                    event.isCancelled = true
+                }
+            }
+
+            onClose {
+                if (!confirmed) {
+                    future.complete(Unit)
+                }
+            }
+        }
+
+        player.openMenu(anvilInv)
+        return future
     }
 
     /**

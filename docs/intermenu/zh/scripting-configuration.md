@@ -434,6 +434,7 @@ class ConfigurationJS(private val configuration: Configuration) {
     fun getMapList(path: String): List<Map<*, *>> {
         return configuration.getMapList(path)
     }
+    
 
     /**
      * 获取指定路径的配置部分 (ConfigurationSection)

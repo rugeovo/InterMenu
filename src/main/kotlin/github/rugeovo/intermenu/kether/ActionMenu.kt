@@ -4,6 +4,7 @@ import github.rugeovo.intermenu.menu.ChestMenu
 import github.rugeovo.intermenu.menu.CustomMenuHolder
 import github.rugeovo.intermenu.menu.MenuConfig
 import org.bukkit.entity.Player
+import taboolib.common.platform.function.submit
 import taboolib.library.kether.ParsedAction
 import taboolib.module.kether.*
 import java.util.concurrent.CompletableFuture
@@ -38,6 +39,10 @@ import java.util.concurrent.CompletableFuture
  *
  * # 刷新所有图标
  * menu refresh
+ *
+ * # 传入本菜单的所有变量重新打开菜单
+ * # 常常用在 menu-input 之后
+ * menu reopen
  * ```
  */
 class ActionMenu(
@@ -58,7 +63,7 @@ class ActionMenu(
                         CompletableFuture.completedFuture(mutableMapOf())
                     for ((key, action) in withVars) {
                         futureMap = futureMap.thenCompose { map ->
-                            (frame.run(action) as CompletableFuture<Any?>).thenApply { v ->
+                            frame.run(action).thenApply { v ->
                                 map[key] = v; map
                             }
                         }
@@ -66,6 +71,13 @@ class ActionMenu(
                     futureMap.thenApply { resolved -> handleOpen(player, resolved) as Any? }
                 }
                 "close" -> CompletableFuture.completedFuture(handleClose(player))
+                "reopen" -> {
+                    val chestMenu = frame.deepVars()["__chestMenu__"] as? ChestMenu
+                        ?: return CompletableFuture.completedFuture(null)
+                    val currentVars = chestMenu.vars.toMap()
+                    submit { ChestMenu(player, chestMenu.menu).openChestMenu(currentVars) }
+                    CompletableFuture.completedFuture(null)
+                }
                 "update", "refresh" -> CompletableFuture.completedFuture(handleMenuOperation(player))
                 else -> CompletableFuture.completedFuture(handleQuery(player))
             }

@@ -1,4 +1,4 @@
-﻿---
+---
 title: Global Configuration
 id: global-config
 order: 5
@@ -6,41 +6,43 @@ order: 5
 
 # Global Configuration (config.yml)
 
-`config.yml` is located at `plugins/InterMenu/` and controls overall plugin behavior.
+The `config.yml` file is located under `plugins/InterMenu/` and controls the plugin's overall behavior.
 
-> `config.yml` and `lang.yml` support auto reload. If changes do not apply, run `/im reload`.
+> `config.yml` and `lang.yml` support auto-reload; if it does not take effect, run `/im reload`.
 
-## Configuration details
+## Configuration Reference
 
 ```yaml
-# Task scheduling
+# Task scheduler settings
 task:
-  # Minimum task period (ticks, 20 ticks = 1 second)
-  # Scheduled menu tasks (task.period) cannot be lower than this.
-  # This protects the server from extremely frequent refreshes.
-  # Default: 5 (0.25 seconds)
+  # Minimum task period (unit: ticks, 20 ticks = 1 second)
+  # Scheduled tasks (task.period) in menus cannot be lower than this value.
+  # This is a protection mechanism to prevent malicious or incorrect configurations
+  # from causing high-frequency refreshes that consume excessive server CPU.
+  # Default: 5 (i.e., 0.25 seconds)
   min_period: 5
 
-# Menu system
+# Menu system settings
 menu:
-  # Folder name for menu files
-  # Default: plugins/InterMenu/menus/
-  # You can create subfolders here; the plugin will scan them automatically.
+  # The directory name where menu files are stored.
+  # Defaults to plugins/InterMenu/menus/
+  # You can create subdirectories under this folder to organize menu files;
+  # the plugin will scan them automatically.
   folder: "menus"
 
-  # Default material
-  # Used when an icon has no material specified.
+  # Default material.
+  # When an icon config does not specify a material, this is used as a placeholder.
   # Default: "STONE"
   default_material: "STONE"
 ```
 
-## Language file (lang.yml)
+## Language File (lang.yml)
 
-`lang.yml` contains all plugin messages. You can customize it to fit your server style. It supports `&` color codes and hex colors (e.g., `&#FFFFFF`).
+`lang.yml` contains all plugin notification messages. You can modify them to match your server's style. Supports `&` color codes and Hex colors (e.g., `&#FFFFFF`).
 
-Common keys to edit:
-*   `prefix`: message prefix.
-*   `command.conflict`: command conflict message.
-*   `error.*`: error messages.
+Common items to modify:
+*   `prefix`: Plugin message prefix.
+*   `command.conflict`: Command conflict notification.
+*   `error.*`: Various error messages.
 
-After editing, run `/im reload` to apply changes.
+After editing, run `/im reload` for changes to take effect.

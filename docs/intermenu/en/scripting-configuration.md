@@ -1,447 +1,413 @@
-﻿---
+---
 title: ConfigurationJS (config)
 id: scripting-configuration
 order: 1
 ---
 
-# ConfigurationJS (config object)
+# ConfigurationJS (config Object)
 
-`ConfigurationJS` wraps TabooLib's `Configuration` object and provides convenient methods for reading and checking config content in JavaScript.
+`ConfigurationJS` wraps TabooLib's `Configuration` object and provides convenient methods for reading and checking config file contents from JavaScript.
 
-Below is the full source code with comments for reference:
+Below is the complete source code with comments for reference:
 
 ```kotlin
 /**
  * ConfigurationJS
- * Provides convenient access to config data in JavaScript
- * Wraps the Configuration object
+ * Provides convenient methods for operating config files from JavaScript.
+ * Wraps the Configuration object.
  */
 class ConfigurationJS(private val configuration: Configuration) {
 
     /**
-     * Get all keys under a path
+     * Gets all keys under the specified path
      *
-     * @param deep whether to traverse deeply
-     * @return set of keys
+     * @param deep Whether to traverse deeply
+     * @return Array of all keys
      *
-     * Example:
+     * Usage example:
      * ```javascript
-     * var keys = config.getKeys(false);
-     * for (var key in keys) {
-     *     player.sendMessage("Key: " + key);
+     * var keys = config.getKeys(false).toArray();
+     * for (var i = 0; i < keys.length; i++) {
+     *     player.sendMessage("Key: " + keys[i]);
      * }
      * ```
      */
-    fun getKeys(deep: Boolean): Set<String> {
-        return configuration.getKeys(deep)
-    }
+    fun getKeys(deep: Boolean): Array<String>
 
     /**
-     * Check whether a path exists
+     * Checks whether the specified path exists
      *
-     * @param path config path
-     * @return true if exists, otherwise false
+     * @param path The config path
+     * @return true if it exists, false otherwise
      *
-     * Example:
+     * Usage example:
      * ```javascript
      * if (config.isSet("some.path")) {
      *     player.sendMessage("Path exists");
      * }
      * ```
      */
-    fun isSet(path: String): Boolean {
-        return configuration.isSet(path)
-    }
+    fun isSet(path: String): Boolean
 
     /**
-     * Get a string value at a path
+     * Gets the string value at the specified path
      *
-     * @param path config path
-     * @return string value or null if missing
+     * @param path The config path
+     * @return The string value, or null if not found
      *
-     * Example:
+     * Usage example:
      * ```javascript
      * var name = config.getString("display.name");
      * player.sendMessage("Name: " + name);
      * ```
      */
-    fun getString(path: String): String? {
-        return configuration.getString(path)
-    }
+    fun getString(path: String): String?
 
     /**
-     * Get a string value at a path, or default if missing
+     * Gets the string value at the specified path, or returns a default if not found
      *
-     * @param path config path
-     * @param def default value
-     * @return string value or default
+     * @param path The config path
+     * @param def  The default value
+     * @return The string value or the default
      *
-     * Example:
+     * Usage example:
      * ```javascript
      * var name = config.getString("display.name", "Default Name");
      * ```
      */
-    fun getString(path: String, def: String?): String? {
-        return configuration.getString(path, def)
-    }
+    fun getString(path: String, def: String?): String?
 
     /**
-     * Check whether a path is a string
+     * Checks whether the value at the specified path is a string
      *
-     * @param path config path
-     * @return true if string
+     * @param path The config path
+     * @return true if it is a string
      *
-     * Example:
+     * Usage example:
      * ```javascript
      * if (config.isString("display.name")) {
      *     // ...
      * }
      * ```
      */
-    fun isString(path: String): Boolean {
-        return configuration.isString(path)
-    }
+    fun isString(path: String): Boolean
 
     /**
-     * Get an int value at a path
+     * Gets the integer value at the specified path
      *
-     * @param path config path
-     * @return int value, or 0 if missing
+     * @param path The config path
+     * @return The integer value, or 0 if not found
      *
-     * Example:
+     * Usage example:
      * ```javascript
      * var amount = config.getInt("amount");
      * ```
      */
-    fun getInt(path: String): Int {
-        return configuration.getInt(path)
-    }
+    fun getInt(path: String): Int
 
     /**
-     * Get an int value at a path, or default if missing
+     * Gets the integer value at the specified path, or returns a default if not found
      *
-     * @param path config path
-     * @param def default value
-     * @return int value or default
+     * @param path The config path
+     * @param def  The default value
+     * @return The integer value or the default
      *
-     * Example:
+     * Usage example:
      * ```javascript
      * var amount = config.getInt("amount", 64);
      * ```
      */
-    fun getInt(path: String, def: Int): Int {
-        return configuration.getInt(path, def)
-    }
+    fun getInt(path: String, def: Int): Int
 
     /**
-     * Check whether a path is an int
+     * Checks whether the value at the specified path is an integer
      *
-     * @param path config path
-     * @return true if int
+     * @param path The config path
+     * @return true if it is an integer
      *
-     * Example:
+     * Usage example:
      * ```javascript
      * if (config.isInt("amount")) {
      *     // ...
      * }
      * ```
      */
-    fun isInt(path: String): Boolean {
-        return configuration.isInt(path)
-    }
+    fun isInt(path: String): Boolean
 
     /**
-     * Get a boolean value at a path
+     * Gets the boolean value at the specified path
      *
-     * @param path config path
-     * @return boolean value, or false if missing
+     * @param path The config path
+     * @return The boolean value, or false if not found
      *
-     * Example:
+     * Usage example:
      * ```javascript
      * var enabled = config.getBoolean("enabled");
      * ```
      */
-    fun getBoolean(path: String): Boolean {
-        return configuration.getBoolean(path)
-    }
+    fun getBoolean(path: String): Boolean
 
     /**
-     * Get a boolean value at a path, or default if missing
+     * Gets the boolean value at the specified path, or returns a default if not found
      *
-     * @param path config path
-     * @param def default value
-     * @return boolean value or default
+     * @param path The config path
+     * @param def  The default value
+     * @return The boolean value or the default
      *
-     * Example:
+     * Usage example:
      * ```javascript
      * var enabled = config.getBoolean("enabled", true);
      * ```
      */
-    fun getBoolean(path: String, def: Boolean): Boolean {
-        return configuration.getBoolean(path, def)
-    }
+    fun getBoolean(path: String, def: Boolean): Boolean
 
     /**
-     * Check whether a path is a boolean
+     * Checks whether the value at the specified path is a boolean
      *
-     * @param path config path
-     * @return true if boolean
+     * @param path The config path
+     * @return true if it is a boolean
      *
-     * Example:
+     * Usage example:
      * ```javascript
      * if (config.isBoolean("enabled")) {
      *     // ...
      * }
      * ```
      */
-    fun isBoolean(path: String): Boolean {
-        return configuration.isBoolean(path)
-    }
+    fun isBoolean(path: String): Boolean
 
     /**
-     * Get a double value at a path
+     * Gets the double value at the specified path
      *
-     * @param path config path
-     * @return double value, or 0.0 if missing
+     * @param path The config path
+     * @return The double value, or 0.0 if not found
      *
-     * Example:
+     * Usage example:
      * ```javascript
      * var price = config.getDouble("price");
      * ```
      */
-    fun getDouble(path: String): Double {
-        return configuration.getDouble(path)
-    }
+    fun getDouble(path: String): Double
 
     /**
-     * Get a double value at a path, or default if missing
+     * Gets the double value at the specified path, or returns a default if not found
      *
-     * @param path config path
-     * @param def default value
-     * @return double value or default
+     * @param path The config path
+     * @param def  The default value
+     * @return The double value or the default
      *
-     * Example:
+     * Usage example:
      * ```javascript
      * var price = config.getDouble("price", 99.9);
      * ```
      */
-    fun getDouble(path: String, def: Double): Double {
-        return configuration.getDouble(path, def)
-    }
+    fun getDouble(path: String, def: Double): Double
 
     /**
-     * Check whether a path is a double
+     * Checks whether the value at the specified path is a double
      *
-     * @param path config path
-     * @return true if double
+     * @param path The config path
+     * @return true if it is a double
      *
-     * Example:
+     * Usage example:
      * ```javascript
      * if (config.isDouble("price")) {
      *     // ...
      * }
      * ```
      */
-    fun isDouble(path: String): Boolean {
-        return configuration.isDouble(path)
-    }
+    fun isDouble(path: String): Boolean
 
     /**
-     * Get a long value at a path
+     * Gets the long value at the specified path
      *
-     * @param path config path
-     * @return long value, or 0 if missing
+     * @param path The config path
+     * @return The long value, or 0 if not found
      *
-     * Example:
+     * Usage example:
      * ```javascript
      * var timestamp = config.getLong("timestamp");
      * ```
      */
-    fun getLong(path: String): Long {
-        return configuration.getLong(path)
-    }
+    fun getLong(path: String): Long
 
     /**
-     * Get a long value at a path, or default if missing
+     * Gets the long value at the specified path, or returns a default if not found
      *
-     * @param path config path
-     * @param def default value
-     * @return long value or default
+     * @param path The config path
+     * @param def  The default value
+     * @return The long value or the default
      *
-     * Example:
+     * Usage example:
      * ```javascript
-     * var timestamp = config.getLong("timestamp", 100000L);
+     * var timestamp = config.getLong("timestamp", 100000);
      * ```
      */
-    fun getLong(path: String, def: Long): Long {
-        return configuration.getLong(path, def)
-    }
+    fun getLong(path: String, def: Long): Long
 
     /**
-     * Check whether a path is a long
+     * Checks whether the value at the specified path is a long
      *
-     * @param path config path
-     * @return true if long
+     * @param path The config path
+     * @return true if it is a long
      *
-     * Example:
+     * Usage example:
      * ```javascript
      * if (config.isLong("timestamp")) {
      *     // ...
      * }
      * ```
      */
-    fun isLong(path: String): Boolean {
-        return configuration.isLong(path)
-    }
+    fun isLong(path: String): Boolean
 
     /**
-     * Get a list at a path
+     * Gets the list at the specified path
      *
-     * @param path config path
-     * @return list or null if missing
+     * @param path The config path
+     * @return The list as an Array, or null if not found
      *
-     * Example:
+     * Usage example:
      * ```javascript
      * var list = config.getList("items");
      * ```
      */
-    fun getList(path: String): List<*>? {
-        return configuration.getList(path)
-    }
+    fun getList(path: String): Array<Any?>?
 
     /**
-     * Get a list at a path, or default if missing
+     * Gets the list at the specified path, or returns a default if not found
      *
-     * @param path config path
-     * @param def default value
-     * @return list or default
+     * @param path The config path
+     * @param def  The default value
+     * @return The list as an Array or the default
      *
-     * Example:
+     * Usage example:
      * ```javascript
      * var list = config.getList("items", []);
      * ```
      */
-    fun getList(path: String, def: List<*>?): List<*>? {
-        return configuration.getList(path, def)
-    }
+    fun getList(path: String, def: List<*>?): Array<Any?>?
 
     /**
-     * Check whether a path is a list
+     * Checks whether the value at the specified path is a list
      *
-     * @param path config path
-     * @return true if list
+     * @param path The config path
+     * @return true if it is a list
      *
-     * Example:
+     * Usage example:
      * ```javascript
      * if (config.isList("items")) {
      *     // ...
      * }
      * ```
      */
-    fun isList(path: String): Boolean {
-        return configuration.isList(path)
-    }
+    fun isList(path: String): Boolean
 
     /**
-     * Get a string list at a path
+     * Gets the string list at the specified path
      *
-     * @param path config path
-     * @return string list
+     * @param path The config path
+     * @return Array of strings
      *
-     * Example:
+     * Usage example:
      * ```javascript
      * var messages = config.getStringList("messages");
-     * for (var i = 0; i < messages.size(); i++) {
-     *     player.sendMessage(messages.get(i));
+     * for (var i = 0; i < messages.length; i++) {
+     *     player.sendMessage(messages[i]);
      * }
      * ```
      */
-    fun getStringList(path: String): List<String> {
-        return configuration.getStringList(path)
-    }
+    fun getStringList(path: String): Array<String>
 
     /**
-     * Get an integer list at a path
+     * Gets the integer list at the specified path
      *
-     * @param path config path
-     * @return integer list
+     * @param path The config path
+     * @return Array of integers
      *
-     * Example:
+     * Usage example:
      * ```javascript
      * var numbers = config.getIntegerList("numbers");
      * ```
      */
-    fun getIntegerList(path: String): List<Int> {
-        return configuration.getIntegerList(path)
-    }
+    fun getIntegerList(path: String): Array<Int>
 
     /**
-     * Get a boolean list at a path
+     * Gets the boolean list at the specified path
      *
-     * @param path config path
-     * @return boolean list
+     * @param path The config path
+     * @return Array of booleans
      *
-     * Example:
+     * Usage example:
      * ```javascript
      * var flags = config.getBooleanList("flags");
      * ```
      */
-    fun getBooleanList(path: String): List<Boolean> {
-        return configuration.getBooleanList(path)
-    }
+    fun getBooleanList(path: String): Array<Boolean>
 
     /**
-     * Get a double list at a path
+     * Gets the double list at the specified path
      *
-     * @param path config path
-     * @return double list
+     * @param path The config path
+     * @return Array of doubles
      *
-     * Example:
+     * Usage example:
      * ```javascript
      * var prices = config.getDoubleList("prices");
      * ```
      */
-    fun getDoubleList(path: String): List<Double> {
-        return configuration.getDoubleList(path)
-    }
+    fun getDoubleList(path: String): Array<Double>
 
     /**
-     * Get a float list at a path
+     * Gets the float list at the specified path
      *
-     * @param path config path
-     * @return float list
+     * @param path The config path
+     * @return Array of floats
      *
-     * Example:
+     * Usage example:
      * ```javascript
      * var multipliers = config.getFloatList("multipliers");
      * ```
      */
-    fun getFloatList(path: String): List<Float> {
-        return configuration.getFloatList(path)
-    }
+    fun getFloatList(path: String): Array<Float>
 
     /**
-     * Get a map list at a path
+     * Gets the Map list at the specified path
      *
-     * @param path config path
-     * @return map list
+     * @param path The config path
+     * @return Array of JS-accessible objects
      *
-     * Example:
+     * Usage example:
      * ```javascript
      * var sections = config.getMapList("sections");
      * ```
      */
-    fun getMapList(path: String): List<Map<*, *>> {
-        return configuration.getMapList(path)
-    }
+    fun getMapList(path: String): Array<Any?>
 
     /**
-     * Get a configuration section at a path
+     * Gets the Map at the specified path and converts it to a JS-accessible object
      *
-     * @param path config path
-     * @return configuration section or null if missing
+     * The returned value can be accessed in JS like a plain object using property names,
+     * without calling get().
      *
-     * Example:
+     * @param path The config path
+     * @return A JS-accessible object
+     *
+     * Usage example:
+     * ```javascript
+     * var data = config.getMap("display");
+     * player.sendMessage("Name: " + data.name);
+     * player.sendMessage("Type: " + data.type);
+     * ```
+     */
+    fun getMap(path: String): AbstractJSObject
+
+    /**
+     * Gets the ConfigurationSection at the specified path
+     *
+     * @param path The config path
+     * @return The ConfigurationSection object, or null if not found
+     *
+     * Usage example:
      * ```javascript
      * var section = config.getConfigurationSection("display");
      * if (section != null) {
@@ -449,8 +415,6 @@ class ConfigurationJS(private val configuration: Configuration) {
      * }
      * ```
      */
-    fun getConfigurationSection(path: String): ConfigurationSection? {
-        return configuration.getConfigurationSection(path)
-    }
+    fun getConfigurationSection(path: String): ConfigurationSection?
 }
 ```

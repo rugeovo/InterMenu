@@ -1,27 +1,27 @@
-﻿---
+---
 title: FAQ
 id: faq
 order: 9
 ---
 
-# FAQ
+# Frequently Asked Questions (FAQ)
 
-## Q: Why did my menu not change after editing the config?
+## Q: I modified the config file, but the menu didn't change. Why?
 A:
-1. Check that the file was saved.
-2. The plugin auto reloads menu files (`.yml`). `config.yml` and `lang.yml` also support auto reload; if changes do not apply, run `/im reload`.
-3. If you renamed a file, run `/im reload` to clear caches.
+1. Check that you saved the file.
+2. The plugin automatically reloads menu files (`.yml`). `config.yml` and `lang.yml` also support auto-reload; if it didn't take effect, run `/im reload`.
+3. If you renamed a file, it is recommended to manually run `/im reload` to ensure the cache is cleared.
 
-## Q: Why does clicking an icon do nothing?
+## Q: Why is nothing happening when I click an icon?
 A:
-1. Check that `actions` are configured correctly.
-2. Make sure you did not add logic in `events.click` that blocks the action.
-3. Check console errors. Script syntax errors will stop actions from executing.
+1. Check that `actions` is configured correctly.
+2. Make sure you haven't written blocking logic in `events.click`.
+3. Check the console for errors — a script syntax error will stop the action from executing.
 
-## Q: How do I make a display-only menu that players cannot take items from?
+## Q: How do I make a display-only menu that players can't take items from?
 A:
-InterMenu does **not** block all clicks by default (players can still click their own inventory items).
-*   To block all click actions, add `clickEvent.setCancelled(true)` in `events.click`.
+InterMenu **does not block** click events by default (e.g., players can click items in their own inventory).
+*   To block all click behavior, add `clickEvent.setCancelled(true)` in `events.click`:
     ```YAML
     events:
       click: |-
@@ -29,18 +29,18 @@ InterMenu does **not** block all clicks by default (players can still click thei
           clickEvent.setCancelled(true)
         """
     ```
-*   **Note**: items configured under `icons` are **blocked by default** (players cannot take them) without extra config.
+*   **Note**: Items configured under the `icons` node are **blocked by default** — players cannot take them, no extra configuration needed.
 
-## Q: When should I use `menu update` vs `menu refresh`?
+## Q: When should I use `menu update` vs. `menu refresh`?
 A:
-*   If you only need **text/number changes** (no material changes), use `update`.
-*   If conditions might change (permissions, state switches), use `refresh`.
+*   If there is no **fundamental change** in the icon's appearance (e.g., switching from red wool to green wool) — only text or number changes — use `update`.
+*   If there is a change in conditional logic (e.g., permission granted, state toggled), you must use `refresh`.
 
-## Q: Does it support variables? PAPI variables?
+## Q: Does it support variables? PlaceholderAPI variables?
 A:
 *   InterMenu fully supports Kether variables.
-*   In `display` name and lore, PAPI variables (PlaceholderAPI) are supported.
-*   In Kether scripts, use `papi "player_name"` to get PAPI variables.
+*   In `display` name and lore, PlaceholderAPI (PAPI) variables are supported.
+*   In Kether scripts, use `papi "player_name"` to retrieve PAPI variables.
 
-## Q: I got "JavaScript execution failed" or "Kether error". Why?
-A: This usually means your script is wrong. Check the script section of `menu.yml` for indentation and syntax. The console error usually points to the exact line.
+## Q: I'm getting "JavaScript execution failed" or "Kether error". What do I do?
+A: This is usually a script error. Check the script section in your `menu.yml`, paying attention to indentation and syntax. The detailed error message in the console usually points to the specific line number.

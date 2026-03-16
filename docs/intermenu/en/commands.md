@@ -1,4 +1,4 @@
-﻿---
+---
 title: Commands
 id: commands
 order: 3
@@ -6,41 +6,42 @@ order: 3
 
 # Command List
 
-The main InterMenu command is `/intermenu`, with the alias `/im`.
+The main command for InterMenu is `/intermenu`, with the alias `/im`.
 
-All commands support tab completion.
+All commands support Tab completion.
 
-> **Permission note**: you must grant `intermenu.user` first, otherwise sub-command permissions will not take effect.
+> **Permission Note**: Players must have `intermenu.user` first before sub-command permissions take effect.
 
-## Basic commands
+## Basic Commands
 
-### Open menu
-Open a specified menu.
-*   **Syntax**: `/intermenu open <menu> [player]`
-*   **Parameters**:
-    *   `<menu>`: menu file name (without `.yml`).
-    *   `[player]`: (optional) target player. If omitted, the menu opens for the command sender.
+### Open Menu
+Opens the specified menu.
+*   **Syntax**: `/intermenu open <menu> [player] [with <key> <value> ...]`
+*   **Arguments**:
+    *   `<menu>`: The menu file name (without `.yml`).
+    *   `[player]`: (Optional) Target player. If omitted, opens the menu for the player running the command.
+    *   `[with <key> <value> ...]`: (Optional) Use the `with` keyword to pass initial instance variables to the menu.
 *   **Permission**: `intermenu.open`
 *   **Examples**:
-    *   `/im open main` - open the main menu.
-    *   `/im open shop Notch` - open the shop menu for player Notch.
+    *   `/im open main` — Opens the main menu.
+    *   `/im open shop Notch` — Opens the shop menu for player Notch.
+    *   `/im open shop with category weapon` — Opens the shop menu and passes the initial variable `category=weapon`.
 
-### Get bound item
-Get the bound item for a menu (used to right click and open the menu).
+### Get Bound Item
+Retrieves the item bound to a menu (used to open the menu on right-click).
 *   **Syntax**: `/intermenu item <menu> <id> [player]`
-*   **Parameters**:
-    *   `<menu>`: menu file name.
-    *   `<id>`: bound item index (starts at 0). Matches the order in `bindings.items`.
-    *   `[player]`: (optional) target player. If omitted, the item is given to the command sender.
+*   **Arguments**:
+    *   `<menu>`: The menu file name.
+    *   `<id>`: The index ID of the bound item (starting from 0), corresponding to the order in the `bindings.items` list in the config.
+    *   `[player]`: (Optional) Target player. If omitted, gives the item to the player running the command.
 *   **Permission**: `intermenu.item`
-*   **Example**: `/im item profile 0` - get the first bound item for the profile menu.
+*   **Example**: `/im item profile 0` — Gets the first bound item of the profile menu.
 
-### Reload plugin
-Reload all config files and menu files.
+### Reload Plugin
+Reloads all configuration files and menu files.
 *   **Syntax**: `/intermenu reload`
 *   **Permission**: `intermenu.reload`
-*   **Notes**: menu hot reload is supported, but after editing `config.yml` or `lang.yml` you should run this command.
+*   **Note**: Although the plugin supports hot-reloading menus, `config.yml` or `lang.yml` changes require this command to take effect.
 
-## Command alias
-
+## Command Aliases
 For convenience, you can use `/im` instead of `/intermenu`.

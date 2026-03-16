@@ -41,6 +41,32 @@ class JSHelper(private val chest: Chest, private val chestMenu: ChestMenu) {
         }
     }
 
+    /**
+     * 根据选择器字符获取对应槽位中的所有物品（不包含空槽位）
+     *
+     * @param char 选择器字符，如 "@" 或其他标识符
+     * @return 包含所有槽位中 ItemStack 的数组
+     *
+     * 使用示例：
+     * ```javascript
+     * var items = menu.getCharItems("A");
+     * for (var i = 0; i < items.length; i++) {
+     *     player.sendMessage("物品: " + items[i].getType().name());
+     * }
+     * ```
+     */
+    fun getCharItems(char: String): Array<ItemStack> {
+        val inventory = chestMenu.inventory
+        val items = mutableListOf<ItemStack>()
+
+        chest.getSlots(char[0]).forEach { slot ->
+            val item = inventory?.getItem(slot)
+            if (item != null && !item.type.isAir) {
+                items.add(item)
+            }
+        }
+        return items.toTypedArray()
+    }
 
     /**
      * 设置槽位物品（直接传入 ItemStack）
@@ -59,6 +85,25 @@ class JSHelper(private val chest: Chest, private val chestMenu: ChestMenu) {
     fun setSlotItem(slot: Int, item: ItemStack) {
         val inventory = chestMenu.inventory ?: return
         inventory.setItem(slot, item)
+    }
+
+    /**
+     * 获取指定槽位中的物品
+     *
+     * @param slot 槽位索引
+     * @return 该槽位的 ItemStack，槽位为空时返回 null
+     *
+     * 使用示例：
+     * ```javascript
+     * var item = menu.getSlotItem(13);
+     * if (item != null) {
+     *     player.sendMessage("槽位 13 的物品: " + item.getType().name());
+     * }
+     * ```
+     */
+    fun getSlotItem(slot: Int) : ItemStack? {
+        val inventory = chestMenu.inventory
+        return inventory?.getItem(slot)
     }
 
     /**
@@ -94,8 +139,8 @@ class JSHelper(private val chest: Chest, private val chestMenu: ChestMenu) {
      * }
      * ```
      */
-    fun getSlots(char: String): List<Int> {
-        return chest.getSlots(char[0])
+    fun getSlots(char: String): Array<Int> {
+        return chest.getSlots(char[0]).toTypedArray()
     }
 
     /**
@@ -214,16 +259,31 @@ class JSHelper(private val chest: Chest, private val chestMenu: ChestMenu) {
 
 
     /**
-     * 在 js 中执行 kether 脚本
+     * 在 JS 中执行 Kether 脚本，并传入额外变量
+     *
+     * @param script Kether 脚本字符串
+     * @param value  额外注入的变量 Map，可在脚本中通过变量名直接访问
+     * @return 脚本执行结果，可能为 null
+     *
+     * 使用示例：
+     * ```javascript
+     * var result = menu.runKether("tell color &a你好！");
+     *
+     * // 注入自定义变量
+     * var result = menu.runKether(
+     *     "papi %player_name%",
+     *     { myVar: "hello" }
+     * );
+     * ```
      */
-    fun runKether(script: String,value: Map<String, Any>?): Any? {
+    fun runKether(script: String,value: Map<String, Any> = mapOf()): Any? {
         return KetherShell.eval(
             script,
             options = ScriptOptions(
                 sender = adaptCommandSender(chestMenu.player),
                 context = {
                     set("__chestMenu__", chestMenu)
-                    value?.forEach {
+                    value.forEach {
                         set(it.key, it.value)
                     }
                 }
@@ -232,16 +292,54 @@ class JSHelper(private val chest: Chest, private val chestMenu: ChestMenu) {
     }
 
     /**
-     * 在 js 中执行 kether 脚本
+     * 在 JS 中执行 Kether 脚本（无额外变量）
+     *
+     * @param script Kether 脚本字符串
+     * @return 脚本执行结果，可能为 null
+     *
+     * 使用示例：
+     * ```javascript
+     * menu.runKether("tell color &a操作成功！");
+     * var name = menu.runKether("papi %player_name%");
+     * ```
      */
-    fun runKether(scripts: List<String>,value: Map<String, Any>?): Any? {
+    fun runKether(script: String): Any? {
         return KetherShell.eval(
-            scripts,
+            script,
             options = ScriptOptions(
                 sender = adaptCommandSender(chestMenu.player),
                 context = {
                     set("__chestMenu__", chestMenu)
-                    value?.forEach {
+                }
+            )
+        ).join()
+    }
+
+    /**
+     * 在 JS 中执行多行 Kether 脚本（数组形式），并传入额外变量
+     *
+     * 每个数组元素对应一行 Kether 语句，顺序执行。
+     *
+     * @param scripts 脚本行数组
+     * @param value   额外注入的变量 Map
+     * @return 脚本执行结果，可能为 null
+     *
+     * 使用示例：
+     * ```javascript
+     * menu.runKether(
+     *     ["tell color &a第一行", "tell color &b第二行"],
+     *     { myVar: "hello" }
+     * );
+     * ```
+     */
+    fun runKether(scripts: Array<*>, value: Map<String, Any> = mapOf()): Any? {
+        return KetherShell.eval(
+            scripts.filterIsInstance<String>(),
+            options = ScriptOptions(
+                sender = adaptCommandSender(chestMenu.player),
+                context = {
+                    set("__chestMenu__", chestMenu)
+                    value.forEach {
                         set(it.key, it.value)
                     }
                 }
@@ -250,7 +348,16 @@ class JSHelper(private val chest: Chest, private val chestMenu: ChestMenu) {
     }
 
     /**
-     * 可以获取物品 itemstack 与菜单物品构建规则一致
+     * 从菜单配置中获取指定路径的 ItemStack，与菜单物品构建规则一致
+     *
+     * @param path 配置路径（如 `"items.sword"`）
+     * @return 构建完成的 ItemStack
+     *
+     * 使用示例：
+     * ```javascript
+     * var item = menu.getItemStack("items.sword");
+     * menu.setSlotItem(13, item);
+     * ```
      */
     fun getItemStack(path: String): ItemStack {
         val display = getMenu(chestMenu.menu.menuId)?.getConfigurationSection(path)?.toMap() ?: emptyMap()
@@ -294,9 +401,9 @@ class JSHelper(private val chest: Chest, private val chestMenu: ChestMenu) {
      *
      * @param path 列表在配置中的路径
      */
-    fun getItemStacks(path: String): List<ItemStack> {
-        val config = getMenu(chestMenu.menu.menuId) ?: return emptyList()
-        val list = config.getList(path) ?: return emptyList()
+    fun getItemStacks(path: String): Array<ItemStack> {
+        val config = getMenu(chestMenu.menu.menuId) ?: return emptyArray()
+        val list = config.getList(path) ?: return emptyArray()
         return PlaceholderContext.with(emptyMap(), chestMenu.menu.config, chestMenu.player, chestMenu) {
             list.mapNotNull { entry ->
                 val map = entry as? Map<*, *> ?: return@mapNotNull null
@@ -304,11 +411,41 @@ class JSHelper(private val chest: Chest, private val chestMenu: ChestMenu) {
                 val display = map["display"] as? Map<String, Any> ?: emptyMap()
                 createMenuItem(chestMenu.player, Material.STONE, display)
             }
-        }
+        }.toTypedArray()
     }
 
     /**
-     * 直接从物品库中 获取物品的 itemStack
+     * 从物品库中获取 ItemStack 并指定数量
+     *
+     * @param dataBase 物品库中的物品 ID
+     * @param amount   物品数量
+     * @return 对应的 ItemStack，不存在时返回 null
+     *
+     * 使用示例：
+     * ```javascript
+     * var item = menu.getItemFromBase("diamond_sword", 1);
+     * if (item != null) {
+     *     menu.setSlotItem(13, item);
+     * }
+     * ```
+     */
+    fun getItemFromBase(dataBase: String, amount: Int) : ItemStack?{
+        return ItemsUtility.getItemFromBase(dataBase)?.apply { this.amount = amount }
+    }
+
+    /**
+     * 从物品库中获取 ItemStack（数量保持原始值）
+     *
+     * @param dataBase 物品库中的物品 ID
+     * @return 对应的 ItemStack，不存在时返回 null
+     *
+     * 使用示例：
+     * ```javascript
+     * var item = menu.getItemFromBase("diamond_sword");
+     * if (item != null) {
+     *     menu.setSlotItem(0, item);
+     * }
+     * ```
      */
     fun getItemFromBase(dataBase: String) : ItemStack?{
         return ItemsUtility.getItemFromBase(dataBase)

@@ -1,0 +1,39 @@
+functions: |-
+  function findIndex(array, target, property) {
+      // 参数说明：
+      // array: 要查找的数组或类数组对象
+      // target: 要查找的目标值，或者查找函数
+      // property: 可选，如果要查找对象的某个属性
+
+      // 如果数组为空或无效
+      if (!array || array.length === 0) return -1;
+
+      // 情况1：target 是函数（自定义查找条件）
+      if (typeof target === 'function') {
+          for (var i = 0; i < array.length; i++) {
+              if (target(array[i], i, array)) {
+                  return i;
+              }
+          }
+          return -1;
+      }
+
+      // 情况2：查找对象的某个属性
+      if (property) {
+          for (var i = 0; i < array.length; i++) {
+              if (array[i] && array[i][property] === target) {
+                  return i;
+              }
+          }
+          return -1;
+      }
+
+      // 情况3：直接查找值
+      for (var i = 0; i < array.length; i++) {
+          if (array[i] === target) {
+              return i;
+          }
+      }
+
+      return -1;
+  }

@@ -57,7 +57,13 @@ object ItemsUtility {
         "damage" to { builder, value -> applyDamage(builder, value) },
 
         // 附魔和属性
-        "enchants" to { builder, value -> (value as? Map<String, Any>)?.let { applyEnchantments(builder, it) } },
+        "enchants" to { builder, value ->
+            when (value) {
+                is List<*> -> applyEnchantments(builder, value)
+                is Map<*, *> -> @Suppress("UNCHECKED_CAST") applyEnchantments(builder, value as Map<String, Any>)
+                else -> Unit
+            }
+        },
         "attributeModifiers" to { builder, value -> (value as? List<*>)?.let { applyAttributeModifiers(builder, it) } },
 
         // 显示控制
@@ -249,7 +255,27 @@ object ItemsUtility {
     }
 
     /**
-     * 应用附魔
+     * 应用附魔（列表格式）
+     *
+     * 支持格式：
+     * enchants:
+     *   - "sharpness:5"
+     *   - "unbreaking:3"
+     */
+    private fun applyEnchantments(builder: ItemBuilder, enchantments: List<*>) {
+        enchantments.forEach { entry ->
+            val str = entry?.toString() ?: return@forEach
+            val colon = str.lastIndexOf(':')
+            if (colon < 1) return@forEach
+            val name = str.substring(0, colon)
+            val level = str.substring(colon + 1).toIntOrNull() ?: return@forEach
+            val enchantment = Enchantment.getByKey(NamespacedKey.minecraft(name)) ?: return@forEach
+            builder.enchants[enchantment] = level
+        }
+    }
+
+    /**
+     * 应用附魔（Map 格式，向后兼容）
      */
     private fun applyEnchantments(builder: ItemBuilder, enchantments: Map<String, Any>) {
         enchantments.forEach { (name, level) ->

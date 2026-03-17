@@ -57,7 +57,19 @@ icons:
 *   `shiny`: 是否附魔发光 (Boolean).
 *   `color`: 皮革盔甲颜色 (Hex 字符串，如 `#FF0000`).
 *   `itemFlags`: 隐藏属性 (List<String>)，如 `[HIDE_ATTRIBUTES, HIDE_ENCHANTS]`.
-*   `enchants`: 附魔 (Map)，格式为 `附魔名: 等级`，如 `sharpness: 5`.
+*   `enchants`: 附魔配置，支持以下两种格式：
+    *   **Map 格式 (推荐)**:
+        ```yaml
+        enchants:
+          sharpness: 5
+          unbreaking: 3
+        ```
+    *   **List 格式 (兼容旧版)**:
+        ```yaml
+        enchants:
+          - "sharpness:5"
+          - "unbreaking:3"
+        ```
 *   `hideTooltip` **(1.20.5+)**: 完全隐藏物品的工具提示信息 (Boolean)。
     *   启用后，鼠标悬停时不会显示任何物品信息（包括名称、描述、附魔等）。
         ```yaml

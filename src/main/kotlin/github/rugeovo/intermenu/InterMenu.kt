@@ -3,12 +3,11 @@ package github.rugeovo.intermenu
 import github.rugeovo.intermenu.config.FileWatcher
 import github.rugeovo.intermenu.config.function.FunctionWatcher
 import github.rugeovo.intermenu.config.Lang.send
-import github.rugeovo.intermenu.menu.placeholder.KetherMethod
-import github.rugeovo.intermenu.menu.placeholder.NodeMethod
+import github.rugeovo.intermenu.menu.placeholder.method.KetherMethod
+import github.rugeovo.intermenu.menu.placeholder.method.NodeMethod
 import github.rugeovo.intermenu.menu.placeholder.PlaceholderMethods
 import github.rugeovo.intermenu.metrics.Metrics
 import org.bukkit.Bukkit
-import org.bukkit.Color
 import org.bukkit.inventory.Inventory
 import org.bukkit.inventory.ItemStack
 import taboolib.common.platform.Plugin

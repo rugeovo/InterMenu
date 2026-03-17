@@ -57,7 +57,19 @@ The `display` node supports an extensive range of item attribute configurations:
 *   `shiny`: Whether the item has an enchantment glow (`Boolean`).
 *   `color`: Leather armor color (Hex string, e.g., `#FF0000`).
 *   `itemFlags`: Hidden attributes (`List<String>`), e.g., `[HIDE_ATTRIBUTES, HIDE_ENCHANTS]`.
-*   `enchants`: Enchantments (`Map`), format: `enchantment_name: level`, e.g., `sharpness: 5`.
+*   `enchants`: Enchantments configuration, supporting the following two formats:
+    *   **Map Format (Recommended)**:
+        ```yaml
+        enchants:
+          sharpness: 5
+          unbreaking: 3
+        ```
+    *   **List Format (Legacy Compatibility)**:
+        ```yaml
+        enchants:
+          - "sharpness:5"
+          - "unbreaking:3"
+        ```
 *   `hideTooltip` **(1.20.5+)**: Completely hides the item's tooltip (`Boolean`).
     *   When enabled, no item information (name, lore, enchantments, etc.) is shown on hover.
         ```yaml

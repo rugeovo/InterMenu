@@ -57,6 +57,7 @@ InterMenu 提供了一些内置占位符，方便在配置中动态获取数据�
         *   `menu open shop with category "weapon" with page 1`
         *   `menu open preview with target (menu-get selected)`
 *   **关闭菜单**: `menu close`
+*   **重新打开菜单**: `menu reopen` (保持当前变量重新打开当前菜单)
 *   **获取标题**: `menu title`
 
 ### 刷新与更新 (Kether)
@@ -71,6 +72,17 @@ InterMenu 提供了一些内置占位符，方便在配置中动态获取数据�
     *   *示例 (刷新单个)*: `menu refresh a`
 
 ---
+
+### 铁砧输入捕获 (Anvil Input)
+*   **语法**: `menu-input <varName> [default <expr>]`
+*   **说明**: 关闭当前菜单并打开铁砧界面。玩家在铁砧中输入的文字将存入指定的菜单变量 `<varName>` 中，完成后，继续执行后续kether语句。若要重新打开菜单，请使用 `menu reopen` 会自动重新打开原菜单。
+*   **示例**:
+    ```yaml
+    actions:
+      all: |-
+        # 捕获输入并存入变量 itemName，默认显示 "请输入名称"
+        menu-input itemName default "请输入名称"
+    ```
 
 ## 3. JavaScript 环境 (menu-js)
 

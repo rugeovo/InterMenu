@@ -1,6 +1,8 @@
-package github.rugeovo.intermenu.menu.placeholder
+package github.rugeovo.intermenu.menu.placeholder.method
 
 import github.rugeovo.intermenu.menu.ChestMenu
+import github.rugeovo.intermenu.menu.placeholder.PlaceholderContext
+import github.rugeovo.intermenu.menu.placeholder.PlaceholderMethod
 import taboolib.common.platform.function.adaptCommandSender
 import taboolib.module.kether.KetherShell
 import taboolib.module.kether.ScriptOptions

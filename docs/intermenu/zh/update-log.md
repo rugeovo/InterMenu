@@ -17,6 +17,8 @@ order: -1
     *   新增重载方法 `getItemFromBase(dataBase, amount)`：支持在从物品库获取物品时直接指定返回数量。
 *   **核心系统**: 接入 bStats 匿名统计服务（Plugin ID 29241）。
 *   **物品库支持**: 新增了内置原版 Minecraft 物品提供者 (`registerMinecraft`)，现在可以通过物品库通用格式 `minecraft:item_id` 统一调用原版物品（如 `minecraft:diamond_sword`）。
+*   **输入捕获系统**: 新增 `menu-input` 指令，支持通过铁砧界面捕获玩家输入的文字并自动存入菜单变量。
+*   **菜单控制增强**: 新增 `menu reopen` 指令，用于在不丢失变量的情况下刷新/重开当前菜单。
 *   **全局函数 (Functions)**: 全新支持全局 JavaScript 函数！现在可以在 `plugins/InterMenu/functions/` 下的 `.yml` 文件中编写可复用的 JS 函数。插件会自动编译并将它们挂载到全局 `utils` 对象上，供所有菜单的 `menu-js` 随时调用（例如自带的分页工具函数），支持热重载。
 
 ## 2026-03-07 更新

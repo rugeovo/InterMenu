@@ -425,6 +425,7 @@ class ChestMenu(val player: Player, val menu: Menu) {
                     }
                     clickEvent?.let {
                         set("clickEvent", it)
+
                     }
                     closeEvent?.let {
                         set("closeEvent", CloseEventJS(it))

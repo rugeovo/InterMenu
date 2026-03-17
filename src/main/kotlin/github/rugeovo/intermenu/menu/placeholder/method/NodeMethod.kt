@@ -1,4 +1,7 @@
-package github.rugeovo.intermenu.menu.placeholder
+package github.rugeovo.intermenu.menu.placeholder.method
+
+import github.rugeovo.intermenu.menu.placeholder.PlaceholderContext
+import github.rugeovo.intermenu.menu.placeholder.PlaceholderMethod
 
 /**
  * Node 占位符方法

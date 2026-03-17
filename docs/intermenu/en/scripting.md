@@ -57,6 +57,7 @@ Provides the most fundamental menu control commands, suitable for simple logic.
         *   `menu open shop with category "weapon" with page 1`
         *   `menu open preview with target (menu-get selected)`
 *   **Close menu**: `menu close`
+*   **Reopen menu**: `menu reopen` (Reopens current menu while keeping current variables)
 *   **Get title**: `menu title`
 
 ### Refresh & Update (Kether)
@@ -71,6 +72,17 @@ In Kether, `update` and `refresh` operations can target the entire menu or a sin
     *   *Example (refresh single)*: `menu refresh a`
 
 ---
+
+### Anvil Input Capture
+*   **Syntax**: `menu-input <varName> [default <expr>]`
+*   **Description**: Close the current menu and open the anvil interface. The text entered by the player in the anvil will be stored in the specified menu variable <varName>. After completion, continue executing subsequent Kether statements. To reopen the menu, use menu reopen to automatically reopen the original menu.
+*   **Example**:
+    ```yaml
+    actions:
+      all: |-
+        # Capture input into variable itemName with default text "Enter name"
+        menu-input itemName default "Enter name"
+    ```
 
 ## 3. JavaScript Environment (menu-js)
 

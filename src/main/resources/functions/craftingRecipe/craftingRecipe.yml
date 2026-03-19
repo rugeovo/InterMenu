@@ -1,0 +1,105 @@
+functions: |-
+  /**
+   * 将布局字符串数组和物品映射转换为一维坐标映射
+   * 
+   * @param {Array<string>} layout - 布局字符串数组
+   * @param {Object} itemMap - 物品映射
+   * @returns {Object} 一维坐标到物品的映射
+   */
+  function convertLayoutToIndexMap(layout, itemMap) {
+      var result = {};
+      var flatLayout = Java.from(layout).join('');
+      for (var key in itemMap) {
+          var value = itemMap[key];
+          var index = flatLayout.indexOf(key);
+          while (index !== -1) {
+              var item = menu.getItemFromBase(value);
+              if (item != null){
+                result[index] = item
+              }
+              index = flatLayout.indexOf(key, index + 1);
+          }
+      }
+      return result;
+  }
+  
+  function openCrafting(menuid,icon,material){
+      var layout = config.getStringList("icons."+icon+".layout")
+      var itemMap = config.getMap("icons."+icon+".items")
+      var product = menu.getItemFromBase(material)
+      var requiredItems = utils.convertLayoutToIndexMap(layout,itemMap)
+      menu.open(menuid,{"product":product,"requiredItems":requiredItems})
+  }
+  
+  function displayIngredients(){
+    var slots = menu.getSlots("@")
+    var requiredItems = menu.getVar("requiredItems")
+    var product = menu.getVar("product")
+    for (var i=0;i<slots.length;i++){
+        var item = requiredItems[""+i]
+        if (item != null){
+          inventory.setItem(slots[i],item)
+        }
+    }
+    inventory.setItem(menu.getFirstSlot("A"),product)
+  }
+
+  function craftItem(materialChar, resultChar) {
+      var slots = menu.getSlots(materialChar);
+      var requiredItems = menu.getVar("requiredItems");
+      var product = menu.getVar("product");
+      
+      if (!requiredItems || !slots || !inventory || !menu || !product) return false;
+      
+      // 构建槽位映射并检查
+      var requiredSlotMap = {};
+      for (var key in requiredItems) {
+          var index = parseInt(key);
+          if (index < slots.length) requiredSlotMap[slots[index]] = requiredItems[key];
+      }
+      
+      // 检查所有槽位
+      for (var i = 0; i < slots.length; i++) {
+          var slot = slots[i];
+          var item = inventory.getItem(slot);
+          var required = requiredSlotMap[slot];
+          
+          if (required && (item == null || !item.isSimilar(required))) return false;
+          if (!required && item != null && !item.getType().isAir()) return false;
+      }
+      
+      // 检查产物槽
+      var productSlot = menu.getFirstSlot(resultChar);
+      var existing = inventory.getItem(productSlot);
+      
+      if (existing != null && !existing.getType().isAir()) {
+          if (!existing.isSimilar(product)) return false;
+          if (existing.getAmount() + product.getAmount() > 64) return false;
+      }
+      
+      // 扣减材料
+      for (var i = 0; i < slots.length; i++) {
+          var slot = slots[i];
+          if (requiredSlotMap[slot]) {
+              var item = inventory.getItem(slot);
+              if (item.getAmount() <= 1) {
+                  inventory.setItem(slot, null);
+              } else {
+                  item.setAmount(item.getAmount() - 1);
+                  inventory.setItem(slot, item);
+              }
+          }
+      }
+      
+      // 给予产物
+      if (!existing || existing.getType().isAir()) {
+          inventory.setItem(productSlot, product.clone());
+      } else {
+          existing.setAmount(existing.getAmount() + product.getAmount());
+          inventory.setItem(productSlot, existing);
+      }
+      
+      return true;
+  }
+  
+  

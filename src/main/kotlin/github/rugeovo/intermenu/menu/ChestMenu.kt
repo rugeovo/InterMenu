@@ -49,6 +49,9 @@ class ChestMenu(val player: Player, val menu: Menu) {
     /** 每个图标的刷新锁，避免并发刷新同一图标 */
     private val iconLocks = ConcurrentHashMap<Char, ReentrantLock>()
 
+    /** 每个图标的上次点击时间戳（毫秒），用于实现点击冷却 */
+    private val iconCooldownMap = ConcurrentHashMap<Char, Long>()
+
     /** 菜单实例级变量存储，在 open / click / close / task 事件间共享数据 */
     val vars = ConcurrentHashMap<String, Any?>()
 
@@ -75,6 +78,7 @@ class ChestMenu(val player: Player, val menu: Menu) {
         iconMap.clear()
         iconStateMap.clear()
         iconLocks.clear()
+        iconCooldownMap.clear()
         vars.clear()
 
         inventory?.let {
@@ -163,6 +167,7 @@ class ChestMenu(val player: Player, val menu: Menu) {
             suppressVarClear = false
             stopTask()
             iconLocks.clear()
+            iconCooldownMap.clear()
             inventory = null
         }
     }
@@ -176,7 +181,7 @@ class ChestMenu(val player: Player, val menu: Menu) {
         menu.events.open?.let { executeKether(it).join() }
 
         // 菜单打开之前刷新所有图标，此时 inventory 已存在，可以正确评估条件
-        refresh(null)
+        refresh()
 
         // post_open 在 refresh 之后执行，适合做 per-slot 的动态更新（不会被 refresh 覆盖）
         menu.events.postOpen?.let { executeKether(it).join() }
@@ -184,6 +189,14 @@ class ChestMenu(val player: Player, val menu: Menu) {
         startTask()
         inventory?.let { player.openMenu(it) }
 
+    }
+
+    fun update(){
+        val chest = chestBuilder ?: return
+        val inv = inventory ?: return
+        iconStateMap.keys.forEach { iconChar ->
+            updateSingleIcon(iconChar, chest, inv)
+        }
     }
 
     /**
@@ -196,17 +209,10 @@ class ChestMenu(val player: Player, val menu: Menu) {
      *
      * @param iconID 图标ID（单字符，如 "a"），null 表示更新所有图标
      */
-    fun update(iconID: String?) {
+    fun update(iconID: String) {
         val chest = chestBuilder ?: return
         val inv = inventory ?: return
-
-        if (iconID != null) {
-            updateSingleIcon(iconID[0], chest, inv)
-        } else {
-            iconStateMap.keys.forEach { iconChar ->
-                updateSingleIcon(iconChar, chest, inv)
-            }
-        }
+        updateSingleIcon(iconID[0], chest, inv)
     }
 
     /**
@@ -229,19 +235,19 @@ class ChestMenu(val player: Player, val menu: Menu) {
         }
     }
 
+    fun refresh(){
+        iconMap.keys.forEach { iconChar ->
+            refreshSingleIcon(iconChar)
+        }
+    }
+
     /**
      * 重新评估图标条件并更新显示和动作
      *
      * @param iconID 图标ID（单字符，如 "a"），null 表示刷新所有图标
      */
-    fun refresh(iconID: String?) {
-        if (iconID != null) {
-            refreshSingleIcon(iconID[0])
-        } else {
-            iconMap.keys.forEach { iconChar ->
-                refreshSingleIcon(iconChar)
-            }
-        }
+    fun refresh(iconID: String) {
+        refreshSingleIcon(iconID[0])
     }
 
     /**
@@ -376,6 +382,25 @@ class ChestMenu(val player: Player, val menu: Menu) {
     private fun handleClick(iconKey: Char, actions: Actions?, clickEvent: InventoryClickEvent) {
         if (actions == null) return
 
+        // 检查点击冷却
+        val icon = iconMap[iconKey]
+        val cooldownMs = ((icon?.cooldown ?: 0.0) * 1000).toLong()
+        if (cooldownMs > 0) {
+            val now = System.currentTimeMillis()
+            val lastClick = iconCooldownMap[iconKey] ?: 0L
+            if (now - lastClick < cooldownMs) {
+                val remaining = ((cooldownMs - (now - lastClick)) / 100).toDouble() / 10.0
+                val script = github.rugeovo.intermenu.config.Config.cooldownScript
+                if (script.isNotBlank()) {
+                    PlaceholderContext.with(mapOf("icon" to iconKey.toString()), menu.config, player, this) {
+                        executeKether(script, clickEvent, extraVars = mapOf("remaining" to remaining))
+                    }
+                }
+                return
+            }
+            iconCooldownMap[iconKey] = now
+        }
+
         // 设置占位符上下文(传递配置对象)
         PlaceholderContext.with(mapOf("icon" to iconKey.toString()), menu.config, player, this) {
             // 执行 all 动作（无论什么点击类型都执行）
@@ -407,7 +432,8 @@ class ChestMenu(val player: Player, val menu: Menu) {
         script: String,
         clickEvent: InventoryClickEvent? = null,
         closeEvent: InventoryCloseEvent? = null,
-        dragEvent: org.bukkit.event.inventory.InventoryDragEvent? = null
+        dragEvent: org.bukkit.event.inventory.InventoryDragEvent? = null,
+        extraVars: Map<String, Any?> = emptyMap()
     ): java.util.concurrent.CompletableFuture<*> {
         // 替换脚本中的占位符
         val processedScript = PlaceholderContext.replace(script)
@@ -425,11 +451,11 @@ class ChestMenu(val player: Player, val menu: Menu) {
                     }
                     clickEvent?.let {
                         set("clickEvent", it)
-
                     }
                     closeEvent?.let {
                         set("closeEvent", CloseEventJS(it))
                     }
+                    extraVars.forEach { (k, v) -> set(k, v) }
                 }
             )
         )

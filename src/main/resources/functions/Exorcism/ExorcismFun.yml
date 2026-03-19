@@ -1,0 +1,59 @@
+functions: |-
+  function getItemEnchantments(item) {
+      var EnchantmentStorageMeta = Java.type('org.bukkit.inventory.meta.EnchantmentStorageMeta');
+      // 快速检查
+      if (!item || !item.hasItemMeta()) return [];
+      // 获取元数据和附魔Map
+      var meta = item.getItemMeta();
+      var enchantsMap = (meta instanceof EnchantmentStorageMeta) 
+          ? meta.getStoredEnchants() 
+          : meta.getEnchants();
+      // 转换并返回
+      return convertEnchants(enchantsMap);
+  }
+  
+  function convertEnchants(enchantsMap) {
+      var result = [];
+      if (enchantsMap && !enchantsMap.isEmpty()) {
+          var iterator = enchantsMap.entrySet().iterator();
+          while (iterator.hasNext()) {
+              var entry = iterator.next();
+              var enchant = entry.getKey();
+              var level = entry.getValue();
+              result.push({
+                  name: enchant.getKey().getKey(),
+                  level: level
+              });
+          }
+      }
+      return result;
+  }
+  
+  function removeEnchantment(item, enchantmentName) {
+      if (!item || !item.hasItemMeta()) return item;
+
+      var Enchantment = Java.type('org.bukkit.enchantments.Enchantment');
+      var EnchantmentStorageMeta = Java.type('org.bukkit.inventory.meta.EnchantmentStorageMeta');
+
+      var meta = item.getItemMeta();
+      var enchant = Enchantment.getByName(enchantmentName.toUpperCase());
+
+      if (!enchant) return item;
+
+      // 判断是否是附魔书
+      if (meta instanceof EnchantmentStorageMeta) {
+          // 删除附魔书的附魔
+          if (meta.hasStoredEnchant(enchant)) {
+              meta.removeStoredEnchant(enchant);
+              item.setItemMeta(meta);
+          }
+      } else {
+          // 删除普通物品的附魔
+          if (meta.hasEnchant(enchant)) {
+              meta.removeEnchant(enchant);
+              item.setItemMeta(meta);
+          }
+      }
+
+      return item;
+  }

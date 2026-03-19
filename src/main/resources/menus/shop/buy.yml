@@ -1,0 +1,135 @@
+title: "&{#FFD87A}&l物品采购"
+layout:
+  - "#########"
+  - "#       #"
+  - "#ABCDEFG#"
+  - "#   Q   #"
+  - "#########"
+
+events:
+  open: |-
+    menu-set amount to type int 1
+  click: |-
+    menu-js """
+      clickEvent.setCancelled(true)
+    """
+icons:
+  "#":
+    display:
+      name: " "
+      material: "black_stained_glass_pane"
+      hideTooltip: true
+  "A":
+    display:
+      name: "&{#FFD87A}&l− 1"
+      amount: 1
+      material: "red_wool"
+      lore:
+        - "&{#FFD87A}◆ 数量调整"
+        - "&{#8C7355}操作: &{#FFE8A0}减少 1 个"
+        - ""
+        - "&{#4A3520}[&{#FF9A3C}点击&{#4A3520}] &{#8C7355}调整数量"
+    actions:
+      all: |-
+        menu-js """ utils.addToVariable("amount",-1) """
+        menu update D
+  "B":
+    display:
+      name: "&{#FFD87A}&l− 5"
+      amount: 5
+      material: "red_wool"
+      lore:
+        - "&{#FFD87A}◆ 数量调整"
+        - "&{#8C7355}操作: &{#FFE8A0}减少 5 个"
+        - ""
+        - "&{#4A3520}[&{#FF9A3C}点击&{#4A3520}] &{#8C7355}调整数量"
+    actions:
+      all: |-
+        menu-js """ utils.addToVariable("amount",-5) """
+        menu update D
+  "C":
+    display:
+      name: "&{#FFD87A}&l− 10"
+      amount: 10
+      material: "red_wool"
+      lore:
+        - "&{#FFD87A}◆ 数量调整"
+        - "&{#8C7355}操作: &{#FFE8A0}减少 10 个"
+        - ""
+        - "&{#4A3520}[&{#FF9A3C}点击&{#4A3520}] &{#8C7355}调整数量"
+    actions:
+      all: |-
+        menu-js """ utils.addToVariable("amount",-10) """
+        menu update D
+  "D":
+    display:
+      amount: "{kether: type int menu-get amount}"
+      material: "{kether: menu-get material}"
+      lore:
+        - "&{#FFD87A}◆ 商品信息"
+        - ""
+        - " &{#8C7355}零售价格: &{#FFE8A0}{kether: menu-get buy} &{#8C7355}金币/个"
+        - " &{#8C7355}购买数量: &{#FFE8A0}{kether: type int menu-get amount} &{#8C7355}个"
+        - ""
+        - "&{#8C7355}合计金额: &{#FFD87A}&l{kether: math * [ menu-get buy menu-get amount ]} &{#8C7355}金币"
+        - ""
+        - "&{#4A3520}[&{#FF9A3C}Shift+左键&{#4A3520}] &{#8C7355}确认支付并购买"
+    actions:
+      shift_left: |-
+        set amount to menu-get amount
+        if check &amount != 0 then {
+          set buy to menu-get buy
+          set totalPrice to math * [ &amount &buy ]
+          if check papi %vault_eco_balance% >= &totalPrice then {
+            command inline papi "money take %player_name% {{&totalPrice}}" as console
+            menu-js """
+              var material = menu.getVar("material")
+              var item = menu.getItemFromBase(material,amount)
+              player.getInventory().addItem(item)
+            """
+          } else {
+            tell color inline "&{#4A3520}[&{#FF9A3C}警告&{#4A3520}] &{#8C7355}你的金币不足 {{&totalPrice}} 无法购买!"
+          }
+        }
+  "E":
+    display:
+      name: "&{#FFD87A}&l+ 10"
+      amount: 10
+      material: "lime_wool"
+      lore:
+        - "&{#FFD87A}◆ 数量调整"
+        - "&{#8C7355}操作: &{#FFE8A0}增加 10 个"
+        - ""
+        - "&{#4A3520}[&{#FF9A3C}点击&{#4A3520}] &{#8C7355}调整数量"
+    actions:
+      all: |-
+        menu-js """ utils.addToVariable("amount",10) """
+        menu update D
+  "F":
+    display:
+      name: "&{#FFD87A}&l+ 5"
+      amount: 5
+      material: "lime_wool"
+      lore:
+        - "&{#FFD87A}◆ 数量调整"
+        - "&{#8C7355}操作: &{#FFE8A0}增加 5 个"
+        - ""
+        - "&{#4A3520}[&{#FF9A3C}点击&{#4A3520}] &{#8C7355}调整数量"
+    actions:
+      all: |-
+        menu-js """ utils.addToVariable("amount",5) """
+        menu update D
+  "G":
+    display:
+      name: "&{#FFD87A}&l+ 1"
+      amount: 1
+      material: "lime_wool"
+      lore:
+        - "&{#FFD87A}◆ 数量调整"
+        - "&{#8C7355}操作: &{#FFE8A0}增加 1 个"
+        - ""
+        - "&{#4A3520}[&{#FF9A3C}点击&{#4A3520}] &{#8C7355}调整数量"
+    actions:
+      all: |-
+        menu-js """ utils.addToVariable("amount",1) """
+        menu update D

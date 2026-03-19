@@ -3,73 +3,51 @@
 # 所有函数会被统一挂载到 utils 对象，在任意菜单的 menu-js 中通过 utils.函数名() 调用
 
 functions: |-
-  function clampPage(total, pageSize, page) {
-    var maxPage = Math.ceil(total / pageSize) || 1;
-    if (page < 1) return 1;
-    if (page > maxPage) return maxPage;
-    return page;
+  function initPagination(dataSet, pageSize, defaultPage) {
+      if (!Array.isArray(dataSet) || pageSize < 1) return
+      var maxPage = Math.ceil(dataSet.length / pageSize) || 1
+      var currentPage = Math.min(defaultPage || 1, maxPage)
+      menu.setVar("pagination_data", dataSet)
+      menu.setVar("pagination_pageSize", pageSize)
+      menu.setVar("pagination_maxPage", maxPage)
+      menu.setVar("pagination_currentPage", currentPage)
   }
 
-  function getPageItems(items, pageSize, page) {
-    if (!items || items.length === 0) return [];
-    if (pageSize < 1) return [];
-    page = clampPage(items.length, pageSize, page);
-    var start = (page - 1) * pageSize;
-    return items.slice(start, start + pageSize);
+  function turnPage(action) {
+      var current = menu.getVar("pagination_currentPage") || 1
+      var maxPage = menu.getVar("pagination_maxPage") || 1
+      var next = (action === 'next') ? current + 1
+               : (action === 'prev') ? current - 1
+               : (action === 'first') ? 1
+               : (action === 'last') ? maxPage
+               : +action || current
+      menu.setVar("pagination_currentPage", Math.max(1, Math.min(next, maxPage)))
   }
 
-  /**
-   * 初始化分页状态，返回当前页的计算结果，渲染逻辑由调用方自行处理。
-   *
-   * 首次调用时自动从 config 加载 items 并初始化 page = 1，
-   * 后续调用直接从 menu.vars 读取（支持翻页传参）。
-   *
-   * @param slotChar  布局中的槽位字符，如 "@"
-   * @param itemsKey  config 中 items 列表的路径，如 "items"
-   * @returns {{ page, items, slots, pageItems }}
-   *   - page:      当前页码
-   *   - items:     完整数据列表
-   *   - slots:     槽位索引列表
-   *   - pageItems: 当前页应显示的数据子集
-   *
-   * 使用示例：
-   *   var pg = utils.initPage("@", "items")
-   *   for (var i = 0; i < pg.pageItems.length; i++) {
-   *     menu.setVar("item", pg.pageItems[i].get("material"))
-   *     menu.update(pg.slots[i])
-   *   }
-   */
-  function initPage(slotChar, itemsKey) {
-    var page = menu.getVar("page");
-    if (page == null) {
-      page = 1;
-      menu.setVar("page", page);
-    }
-    var items = menu.getVar("items");
-    if (items == null) {
-      items = Java.from(config.getMapList(itemsKey));
-      menu.setVar("items", items);
-    }
-    var slots = menu.getSlots(slotChar);
-    var pageItems = getPageItems(items, slots.length, page);
-    return { page: page, items: items, slots: slots, pageItems: pageItems };
+  function getCurrentPageItems() {
+      var dataSet = menu.getVar("pagination_data")
+      var pageSize = menu.getVar("pagination_pageSize")
+      var current = menu.getVar("pagination_currentPage") || 1
+      if (!Array.isArray(dataSet) || !pageSize) return []
+      var start = (current - 1) * pageSize
+      return dataSet.slice(start, start + pageSize)
   }
-
-  /**
-   * 翻页并重新打开菜单，自动从 menu.vars 读取 items 和 page。
-   *
-   * @param menuId   目标菜单 ID
-   * @param slotChar 分页槽位字符，用于计算每页容量
-   * @param delta    翻页偏移量：+1 下一页，-1 上一页
-   *
-   * 使用示例：
-   *   utils.goPage("shop", "@", +1)
-   *   utils.goPage("shop", "@", -1)
-   */
-  function goPage(menuId, slotChar, delta) {
-    var items = menu.getVar("items");
-    var slots = menu.getSlots(slotChar);
-    var page = parseInt(menu.getVar("page")) || 1;
-    page = clampPage(items.length, slots.length, page + delta);
-    menu.open(menuId, { items: items, page: page });
+  
+  function getClickedPageItem(char) {                                                                                                                                                                                                                                                                     
+      var slot = clickEvent.getSlot()                                                                                                                                                                                                                                                                     
+      var slots = menu.getSlots(char)                                                                                                                                                                                                                                                              
+      var index = utils.findIndex(slots, slot)                                                                                                                                                                                                                                                            
+      return utils.getCurrentPageItems()[index] || null                                                                                                                                                                                                                                                   
+  }
+  
+  function renderPageTo(char, varName) {
+      var slots = menu.getSlots(char)
+      var items = utils.getCurrentPageItems()
+      menu.removeVar(varName)
+      menu.refresh()
+      for (var i = 0; i < items.length; i++) {
+          menu.setVar(varName, items[i])
+          menu.refresh(slots[i])
+          menu.removeVar(varName)
+      }
   }

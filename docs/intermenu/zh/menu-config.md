@@ -64,6 +64,12 @@ events:
   open: |-
     tell inline "欢迎回来, &e{{ player name }}"
   
+  # 在 refresh 之后、正式打开之前执行
+  # 适合做 per-slot 的动态更新（不会被初始 refresh 覆盖）
+  postOpen: |-
+    # 您的脚本逻辑
+
+  
   # 关闭菜单时执行
   close: |-
     tell "再见!"

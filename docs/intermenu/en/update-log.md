@@ -15,6 +15,7 @@ order: -1
     *   Optimized the return type of `getSlots` and `getItemStacks` to `Array` (previously `List`) for better JavaScript engine compatibility.
     *   Added `getCharItems(char)` method: retrieves all item instances at the specified character position.
     *   Added overloaded method `getItemFromBase(dataBase, amount)`: supports specifying the returned item amount when fetching from the item base library.
+*   **New Lifecycle Event**: Added `postOpen` event, executed after the initial menu `refresh`. Allows for dynamic slot modifications before opening that won't be overridden.
 *   **Core System**: Integrated bStats anonymous statistics service (Plugin ID 29241).
 *   **Item Library Support**: Added a built-in vanilla Minecraft item provider (`registerMinecraft`). Vanilla items can now be referenced via the unified item library format `minecraft:item_id` (e.g., `minecraft:diamond_sword`).
 *   **Global Functions**: Brand new support for global JavaScript functions! You can now write reusable JS functions in `.yml` files under `plugins/InterMenu/functions/`. The plugin automatically compiles them and mounts them onto the global `utils` object for all menus' `menu-js` to call at any time (e.g., the built-in pagination utility functions). Supports hot reload.

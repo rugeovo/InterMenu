@@ -1,0 +1,61 @@
+# InterMenu 全局函数配置示例
+# 在此文件（或 functions/ 目录下的任意 .yml 文件）中定义可复用的 JS 函数
+# 所有函数会被统一挂载到 utils 对象，在任意菜单的 menu-js 中通过 utils.函数名() 调用
+
+functions: |-
+  /**
+   * 给指定的变量增加（或减少）数值，并确保变量值不小于1
+   * 
+   * @param {string} variableName - 要操作的变量名称
+   * @param {number} num - 要增加的数量（可为负数，表示减少）
+   * @returns {void} 无返回值
+   * 
+   * @description
+   * 该函数从menu系统中获取指定变量的当前值，
+   * 将其与传入的数值相加，然后更新回menu系统。
+   * 如果计算结果小于等于0，则会将变量设置为1。
+   * 
+   * @example
+   * // 增加5
+   * addToVariable("gold", 5);  // gold = current + 5
+   * 
+   * @example
+   * // 减少3，但不会低于1
+   * addToVariable("gold", -3); // 如果当前是2，结果会是1而不是-1
+   */
+  function addToVariable(variableName, num) {
+      var value = parseInt(menu.getVar(variableName)) || 0;
+      var result = value + num;
+      if (result <= 0) result = 1;
+      if (result > 64) result = 640;  // 加上限
+      menu.setVar(variableName, result);
+  }
+  
+  /**
+   * 合并匹配的物品并计算总价值
+   * 
+   * @param {Array<ItemStack>} items - ItemStack 列表
+   * @param {ItemStack} targetItem - 目标物品
+   * @param {Inventory} inventory - 库存对象
+   * @param {number} unitPrice - 单价
+   * @returns {number} 总价值
+   */
+  function mergeAndCalculatePrice(items, targetItem, inv, unitPrice) {
+      // 参数验证
+      if (!items || !targetItem || !inv || unitPrice === null) {
+          return 0;
+      }
+      var totalAmount = 0;
+      for (var i = 0; i < items.length; i++) {
+          var item = items[i];
+          if (item === null) {
+              continue;
+          } 
+          // 判断物品是否一致
+          if (item.isSimilar(targetItem)) {
+              totalAmount += item.getAmount();
+              inv.removeItem(item.clone());
+          }
+      }
+      return totalAmount * unitPrice;
+  }

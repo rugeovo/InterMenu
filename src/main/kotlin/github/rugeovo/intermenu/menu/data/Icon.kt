@@ -15,5 +15,6 @@ data class Icon(
     val key: Char,
     val display: ConfigurationSection,
     val actions: Actions? = null,
-    val subIcons: List<SubIcon> = emptyList()
+    val subIcons: List<SubIcon> = emptyList(),
+    val cooldown: Double = 0.0
 )

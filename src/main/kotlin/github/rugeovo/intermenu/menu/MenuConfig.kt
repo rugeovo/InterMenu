@@ -69,7 +69,10 @@ object MenuConfig {
         // 解析子图标
         val subIcons = parseSubIcons(section.getConfigurationSection("icons"))
 
-        return Icon(key.first(),display, actions, subIcons)
+        // 解析冷却时间（秒，默认 0 表示无冷却）
+        val cooldown = section.getDouble("cooldown", 0.0)
+
+        return Icon(key.first(), display, actions, subIcons, cooldown)
     }
 
     /**

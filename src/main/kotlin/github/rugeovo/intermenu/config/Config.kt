@@ -30,4 +30,10 @@ object Config {
      */
     val menuDefaultMaterial: String
         get() = config.getString("menu.default_material", "STONE") ?: "STONE"
+
+    /**
+     * 按钮冷却期间重复点击时执行的 Kether 脚本，空字符串表示不执行
+     */
+    val cooldownScript: String
+        get() = config.getString("menu.cooldown_script", "") ?: ""
 }

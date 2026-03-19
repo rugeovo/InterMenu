@@ -1,0 +1,71 @@
+title: "&{#E0E0E0}在线&{#B388FF}&l玩家列表"
+layout:
+  - "#########"
+  - "#@@@@@@@#"
+  - "#@@@@@@@#"
+  - "#@@@@@@@#"
+  - "#@@@@@@@#"
+  - "#<#####>#"
+
+
+onlinePlayerChar: "@"
+
+events:
+  post_open: |-
+    menu-js """
+      var onlinePlayerChar = config.getString("onlinePlayerChar")
+      var currentPage = menu.getVar("pagination_currentPage") || 1
+      utils.initPagination(utils.getOnlinePlayerNames(), menu.getSlots(onlinePlayerChar).length, currentPage)
+      utils.renderPageTo(onlinePlayerChar, "name")
+    """
+icons:
+  "#":
+    display:
+      name: " "
+      material: "black_stained_glass_pane"
+      hideTooltip: true
+  "@":
+    display:
+      name: "&{#B388FF}&l玩家名称: {kether:menu-get name}"
+      material: "player_head"
+      lore:
+        - "&{#E0E0E0}◆ 玩家操作"
+        - ""
+        - "&{#2A2A44}[&{#7C4DFF}左键&{#2A2A44}] &{#666688}发送 tpa 传送请求"
+        - "&{#2A2A44}[&{#7C4DFF}右键&{#2A2A44}] &{#666688}查看玩家个人资料"
+      texture:
+        name: "{kether:menu-get name}"
+    actions:
+      left: |-
+        set name to menu-js "utils.getClickedPageItem(config.getString('onlinePlayerChar'))"
+        tell color inline "&{#2A2A44}[&{#7C4DFF}提示&{#2A2A44}] &{#666688}请求已发送给 {{&name}} 玩家"
+        command inline papi "tpa {{&name}} %player_name%" as console
+      right: |-
+        set name to menu-js "utils.getClickedPageItem(config.getString('onlinePlayerChar'))"
+        menu open Profile with name &name
+    icons:
+      0:
+        condition: "check menu-get name == null"
+        display:
+          material: "white_stained_glass_pane"
+          hideTooltip: true
+  "<":
+    display:
+      material: arrow
+      name: "&{#E0E0E0}上&{#B388FF}&l一页"
+    actions:
+      left: |-
+        menu-js """
+            utils.turnPage("prev")
+            utils.renderPageTo(config.getString("onlinePlayerChar"), "name")
+        """
+  ">":
+    display:
+      material: arrow
+      name: "&{#E0E0E0}下&{#B388FF}&l一页"
+    actions:
+      left: |-
+        menu-js """
+            utils.turnPage("next")
+            utils.renderPageTo(config.getString("onlinePlayerChar"), "name")
+        """

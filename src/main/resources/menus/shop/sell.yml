@@ -1,0 +1,71 @@
+title: "&{#FFD87A}&l资源回收"
+layout:
+  - "####A####"
+  - "#@@@@@@@#"
+  - "#@@@@@@@#"
+  - "#@@@@@@@#"
+  - "#@@@@@@@#"
+  - "####B####"
+events:
+  close: |-
+    menu-js """
+      closeEvent.returnItems(menu.getSlots("@"))
+    """
+icons:
+  "#":
+    display:
+      name: " "
+      material: "black_stained_glass_pane"
+      hideTooltip: true
+  "A":
+    display:
+      material: "{kether: menu-get material}"
+      lore:
+        - "&{#FFD87A}◆ 回收信息"
+        - ""
+        - " &{#8C7355}回收价格: &{#FFE8A0}{kether: menu-get sell} &{#8C7355}金币/个"
+        - ""
+        - "&{#FFD87A}◆ 交易指引"
+        - "&{#8C7355}指引: &{#FFE8A0}请将对应物品放入下方槽位"
+        - "&{#8C7355}确认: &{#FFE8A0}点击下方按钮完成回收交易"
+  "B":
+    display:
+      name: "&{#FFD87A}&l一键资源回收"
+      material: "paper"
+      lore:
+        - "&{#FFD87A}◆ 功能说明"
+        - ""
+        - " &{#8C7355}说明: &{#FFE8A0}自动识别并回收指定资源并结算金币"
+        - ""
+        - "&{#4A3520}[&{#FF9A3C}左键点击&{#4A3520}] &{#8C7355}回收当前菜单槽位物品"
+        - "&{#4A3520}[&{#FF9A3C}右键点击&{#4A3520}] &{#8C7355}一键回收全背包指定物品"
+        - ""
+        - "&{#4A3520}[&{#FF9A3C}提示&{#4A3520}] &{#8C7355}关闭菜单将自动退还未回收的非指定物品"
+    actions:
+      left: |-
+        set price to type double menu-js """
+          var items = menu.getCharItems("@")
+          var material = menu.getVar("material")
+          var sellItem = menu.getItemFromBase(material)
+          var sell = menu.getVar("sell")
+          utils.mergeAndCalculatePrice(items,sellItem,inventory,sell)
+        """
+        if check &price > 0 then {
+          command inline papi "money give %player_name% {{&price}}" as console
+        } else {
+          tell color "&{#4A3520}[&{#FF9A3C}警告&{#4A3520}] &{#8C7355}你没有足够的物品！无法进行回收！"
+        }
+      right: |-
+        set price to type double menu-js """
+          var inv = player.getInventory();
+          var contents = inv.getContents()
+          var material = menu.getVar("material")
+          var sellItem = menu.getItemFromBase(material)
+          var sell = menu.getVar("sell")
+          utils.mergeAndCalculatePrice(contents,sellItem,inv,sell)
+        """
+        if check &price > 0 then {
+          command inline papi "money give %player_name% {{&price}}" as console
+        } else {
+          tell color "&{#4A3520}[&{#FF9A3C}警告&{#4A3520}] &{#8C7355}你没有足够的物品！无法进行回收！"
+        }

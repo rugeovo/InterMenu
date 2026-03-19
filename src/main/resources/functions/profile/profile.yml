@@ -1,0 +1,93 @@
+functions: |-
+  function getEquipmentItem(showPlayer, type) {
+      if (!showPlayer || !type) return null;
+
+      var inv = showPlayer.getInventory();
+      var item = null;
+
+      switch (type.toLowerCase()) {
+          case "helmet":     item = inv.getHelmet();           break;
+          case "chestplate": item = inv.getChestplate();       break;
+          case "leggings":   item = inv.getLeggings();         break;
+          case "boots":      item = inv.getBoots();            break;
+          case "mainhand":
+          case "main_hand":
+          case "mainHand":   item = inv.getItemInMainHand();   break;
+          case "offhand":
+          case "off_hand":
+          case "offHand":    item = inv.getItemInOffHand();    break;
+          default: return null;
+      }
+
+      if (item != null && !item.getType().isAir()) {
+          return item.clone();
+      }
+      return null;
+  }
+
+  function setArmorDisplay(char, displays) {
+      var showPlayer = menu.getVar("showPlayer");
+      var slots = menu.getSlots(char);
+      var len = Math.min(slots.length, displays.length);
+      for (var i = 0; i < len; i++) {
+          var item = getEquipmentItem(showPlayer, displays[i]);
+          if (item != null) {
+              menu.setSlotItem(slots[i], item);
+          } else {
+              inventory.setItem(slots[i], null);
+          }
+      }
+  }
+
+  function initProfile() {
+      var targetName = menu.getVar("name");
+      var targetPlayer = player;
+
+      if (targetName) {
+          var Bukkit = Java.type("org.bukkit.Bukkit");
+          var foundPlayer = Bukkit.getPlayer(targetName);
+          if (foundPlayer) targetPlayer = foundPlayer;
+      }
+
+      menu.setVar("name", targetPlayer.getName());
+      menu.setVar("showPlayer", targetPlayer);
+
+      // 游戏模式
+      var gmMap = {"SURVIVAL":"生存","CREATIVE":"创造","ADVENTURE":"冒险","SPECTATOR":"旁观"};
+      var gm = targetPlayer.getGameMode().name();
+      menu.setVar("p_gamemode", gmMap[gm] || gm);
+
+      // 血量
+      var maxHp = targetPlayer.getMaxHealth();
+      var curHp = targetPlayer.getHealth();
+      var filled = Math.round((curHp / maxHp) * 10);
+      var hpBar = "";
+      for (var i = 0; i < 10; i++) { hpBar += (i < filled ? "§c" : "§8") + "❤"; }
+      menu.setVar("p_healthBar", hpBar);
+      menu.setVar("p_health",    Math.round(curHp * 10) / 10);
+      menu.setVar("p_maxHealth", Math.round(maxHp * 10) / 10);
+
+      // 饱食度 & 经验
+      menu.setVar("p_food",  targetPlayer.getFoodLevel());
+      menu.setVar("p_level", targetPlayer.getLevel());
+      menu.setVar("p_exp",   Math.round(targetPlayer.getExp() * 100));
+
+      // 位置
+      var loc = targetPlayer.getLocation();
+      menu.setVar("p_world", loc.getWorld().getName());
+      menu.setVar("p_x",     Math.floor(loc.getX()));
+      menu.setVar("p_y",     Math.floor(loc.getY()));
+      menu.setVar("p_z",     Math.floor(loc.getZ()));
+      menu.setVar("p_ping",  targetPlayer.getPing());
+
+      // 统计数据
+      var Stat   = Java.type("org.bukkit.Statistic");
+      var ticks  = targetPlayer.getStatistic(Stat.PLAY_ONE_MINUTE);
+      menu.setVar("p_deaths",      targetPlayer.getStatistic(Stat.DEATHS));
+      menu.setVar("p_pk",          targetPlayer.getStatistic(Stat.PLAYER_KILLS));
+      menu.setVar("p_playtime",    Math.floor(ticks / 72000) + "小时 " + Math.floor((ticks % 72000) / 1200) + "分钟");
+      menu.setVar("p_mobKills",    targetPlayer.getStatistic(Stat.MOB_KILLS));
+      menu.setVar("p_walkDist",    (Math.floor(targetPlayer.getStatistic(Stat.WALK_ONE_CM) / 100) / 10) + "km");
+      menu.setVar("p_damageDealt", Math.floor(targetPlayer.getStatistic(Stat.DAMAGE_DEALT) / 10));
+      menu.setVar("p_damageTaken", Math.floor(targetPlayer.getStatistic(Stat.DAMAGE_TAKEN) / 10));
+  }

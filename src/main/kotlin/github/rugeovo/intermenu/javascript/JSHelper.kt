@@ -180,6 +180,12 @@ class JSHelper(private val chest: Chest, private val chestMenu: ChestMenu) {
         chest.updateTitle(title)
     }
 
+    /**
+     * 更新所有图标
+     */
+    fun update(){
+        chestMenu.update()
+    }
 
     /**
      * 更新指定图标的物品显示（使用当前缓存的状态）
@@ -193,12 +199,9 @@ class JSHelper(private val chest: Chest, private val chestMenu: ChestMenu) {
      * ```javascript
      * // 更新单个图标
      * menu.update("a");
-     *
-     * // 更新所有图标
-     * menu.update(null);
      * ```
      */
-    fun update(char: String?) {
+    fun update(char: String) {
         chestMenu.update(char)
     }
 
@@ -231,13 +234,17 @@ class JSHelper(private val chest: Chest, private val chestMenu: ChestMenu) {
      * ```javascript
      * // 刷新单个图标（重新评估条件）
      * menu.refresh("a");
-     *
-     * // 刷新所有图标
-     * menu.refresh(null);
      * ```
      */
-    fun refresh(char: String?) {
+    fun refresh(char: String) {
         chestMenu.refresh(char)
+    }
+
+    /**
+     * 刷新所有图标
+     */
+    fun refresh(){
+        chestMenu.refresh()
     }
 
     /**

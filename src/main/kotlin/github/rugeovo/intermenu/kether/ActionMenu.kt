@@ -103,8 +103,8 @@ class ActionMenu(
         val chestMenu = getChestMenu(player) ?: return null
 
         when (property) {
-            "update" -> chestMenu.update(value)   // value 为 null 时更新所有图标
-            "refresh" -> chestMenu.refresh(value) // value 为 null 时刷新所有图标
+            "update" -> value?.let { chestMenu.update(it) }   // value 为 null 时更新所有图标
+            "refresh" -> value?.let { chestMenu.refresh(it) } // value 为 null 时刷新所有图标
         }
         return null
     }

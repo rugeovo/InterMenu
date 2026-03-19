@@ -1,0 +1,82 @@
+title: "&{#E0E0E0}玩家 &{#B388FF}&l{kether:set name to menu-get name if check &name == null then papi %player_name% else &name} &{#E0E0E0}的个人信息"
+layout:
+  - "#########"
+  - "##@## A #"
+  - "#@@@#   #"
+  - "##@##BCD#"
+  - "##@##EFG#"
+  - "#########"
+# 盔甲 副手 主手 显示设置
+armorDisplay:
+  # 显示的槽位
+  char: "@"
+  # 显示的顺序 左 -> 右 上 -> 下
+  displays:
+    - "helmet"
+    - "mainHand"
+    - "chestplate"
+    - "offHand"
+    - "leggings"
+    - "boots"
+events:
+  open: |-
+    menu-js """
+      utils.initProfile()
+    """
+  post_open: |-
+    menu-js """
+      utils.setArmorDisplay(config.getString("armorDisplay.char"),config.getStringList("armorDisplay.displays"))
+    """
+  click: |-
+    menu-js """
+      clickEvent.setCancelled(true)
+    """
+icons:
+  "#":
+    display:
+      name: " "
+      material: "black_stained_glass_pane"
+      hideTooltip: true
+  "A":
+    display:
+      name: "&{#E0E0E0}&l{kether:menu-get name} 的档案"
+      material: "player_head"
+      texture:
+        name: "{kether:menu-get name}"
+      lore:
+        - "&{#E0E0E0}◆ 基础属性"
+        - ""
+        - " &{#666688}血量: {kether:menu-get p_healthBar} &{#B388FF}{kether:menu-get p_health}&{#666688}/{kether:menu-get p_maxHealth}"
+        - " &{#666688}饱食度: &{#B388FF}{kether:menu-get p_food} &{#666688}/ 20"
+        - " &{#666688}经验等级: &{#B388FF}Lv.{kether:menu-get p_level} &{#666688}({kether:menu-get p_exp}%)"
+        - " &{#666688}游戏模式: &{#B388FF}{kether:menu-get p_gamemode}"
+        - ""
+        - "&{#E0E0E0}◆ 当前位置"
+        - ""
+        - " &{#666688}世界: &{#B388FF}{kether:menu-get p_world}"
+        - " &{#666688}坐标: &{#B388FF}{kether:menu-get p_x}&{#666688}, &{#B388FF}{kether:menu-get p_y}&{#666688}, &{#B388FF}{kether:menu-get p_z}"
+        - " &{#666688}延迟: &{#B388FF}{kether:menu-get p_ping} &{#666688}ms"
+  "B":
+    display:
+      name: "&{#FFD87A}&l击杀数量: {kether:menu-get p_mobKills} 个"
+      material: "diamond_sword"
+  "C":
+    display:
+      name: "&{#FFD87A}&l造成伤害: {kether:menu-get p_damageDealt}"
+      material: "arrow"
+  "D":
+    display:
+      name: "&{#A8FFD4}&l承受伤害: {kether:menu-get p_damageTaken}"
+      material: "iron_chestplate"
+  "E":
+    display:
+      name: "&{#FFD87A}&l死亡次数: {kether:menu-get p_deaths} 次"
+      material: "redstone"
+  "F":
+    display:
+      name: "&{#B388FF}&l玩家击杀: {kether:menu-get p_pk} 次"
+      material: "player_head"
+  "G":
+    display:
+      name: "&{#A8FFD4}&l游玩时长: {kether:menu-get p_playtime}"
+      material: "compass"

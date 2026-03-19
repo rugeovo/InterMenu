@@ -1,0 +1,65 @@
+title: "&{#B388FF}祛&{#7C4DFF}&l魔菜单"
+layout:
+  - "#########"
+  - "####A##B#"
+  - "#########"
+  - "#########"
+  - "#@@@@@@@#"
+  - "#########"
+# 物品槽位
+itemChar: "A"
+# 附魔槽位
+enchantingChar: "@"
+
+# 附魔书显示信息
+enchanted_book:
+  material: "enchanted_book"
+  enchants:
+    - "{kether:menu-get enchant}"
+  name: "&{#B388FF}&l魔法残页"
+  lore:
+    - "&{#E0E0E0}◆ 附魔信息"
+    - "&{#666688}所含魔力: &{#B388FF}{kether:menu-get enchant}"
+    - ""
+    - "&{#2A2A44}· &{#666688}从装备中剥离的纯净能量"
+
+events:
+  close: |-
+    menu-js """
+      closeEvent.returnItems(menu.getSlots(config.getString("itemChar")))
+      closeEvent.returnItems(menu.getSlots(config.getString("enchantingChar")))
+    """
+
+icons:
+  "#":
+    display:
+      name: " "
+      material: "black_stained_glass_pane"
+      hideTooltip: true
+  "B":
+    display:
+      name: "&{#B388FF}一&{#7C4DFF}&l键祛魔"
+      material: "paper"
+      lore:
+        - "&{#E0E0E0}◆ 仪式说明"
+        - "&{#666688}功能: &{#B388FF}将物品上的附魔剥离为书"
+        - "&{#666688}代价: &{#B388FF}完全清除原件魔力"
+        - ""
+        - "&{#2A2A44}[&{#7C4DFF}左键&{#2A2A44}] &{#666688}开始祛魔仪式"
+    actions:
+      all: |-
+        menu-js """
+          var itemSlot = menu.getFirstSlot(config.getString("itemChar"))
+          var item = menu.getSlotItem(itemSlot)
+          var enchants = utils.getItemEnchantments(item)
+          var slots = menu.getSlots(config.getString("enchantingChar"))
+          
+          menu.removeVar("enchant")
+          var len = Math.min(slots.length, enchants.length)
+          for (var i = 0; i < len; i++) {
+              menu.setVar("enchant", enchants[i].name + ":" + enchants[i].level)
+              var enchantedBook = menu.getItemStack("enchanted_book")
+              menu.setSlotItem(slots[i],enchantedBook)
+              utils.removeEnchantment(item,enchants[i].name)
+          }
+        """

@@ -1,0 +1,24 @@
+functions: |-
+  function getOnlinePlayerNames() {
+    var result = []
+    try {
+      // 获取服务器实例
+      var Bukkit = Java.type('org.bukkit.Bukkit')
+
+      // 获取所有在线玩家
+      var onlinePlayers = Bukkit.getOnlinePlayers()
+
+      // 转换为数组并提取姓名
+      if (onlinePlayers && !onlinePlayers.isEmpty()) {
+        var iterator = onlinePlayers.iterator()
+        while (iterator.hasNext()) {
+          var player = iterator.next()
+          result.push(player.getName())
+        }
+      }
+    } catch (e) {
+      print("获取在线玩家失败: " + e)
+    }
+
+    return result
+  }

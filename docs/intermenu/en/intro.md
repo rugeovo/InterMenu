@@ -6,6 +6,8 @@ order: 0
 
 # Introduction
 
+![InterMenu Poster](../poster.png)
+
 **InterMenu** is a powerful and highly customizable Minecraft menu plugin. Designed for modern servers, it combines intuitive YAML configuration with a robust scripting engine (Kether & JavaScript), letting you create anything from simple teleport menus to complex dynamic interactive GUIs.
 
 ## Core Features

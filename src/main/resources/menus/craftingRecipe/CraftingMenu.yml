@@ -1,0 +1,50 @@
+title: "合成菜单"
+layout:
+  - "#########"
+  - "#@@@#+++#"
+  - "#@@@Q+A+#"
+  - "#@@@#+++#"
+  - "####R####"
+events:
+  close: |-
+    menu-js """
+      closeEvent.returnItems(menu.getSlots("@"))
+      closeEvent.returnItems(menu.getSlots("A"))
+    """
+# 这是一个用于放置材料的槽位
+materialChar: "@"
+# 设置多个时只选择检索到的第一个
+resultChar: "A"
+
+icons:
+  "#":
+    display:
+      name: " "
+      material: "black_stained_glass_pane"
+      hideTooltip: true
+  "+":
+    display:
+      name: " "
+      material: "white_stained_glass_pane"
+      hideTooltip: true
+  "R":
+    display:
+      name: "&{#FFD87A}&l返回"
+      material: "paper"
+    actions:
+      all: |-
+        menu open CraftingCatalog
+  "Q":
+    display:
+      name: "&{#FFD87A}点击 &{#FF9A3C}&l合成"
+      material: "lime_stained_glass_pane"
+    actions:
+      all: |-
+        set result to menu-js """
+          utils.craftItem("{node:materialChar}","{node:resultChar}")
+        """
+        if &result then {
+          tell color "&{#4A3520}[&{#FF9A3C}成功&{#4A3520}] &{#8C7355}合成成功!"
+        } else {
+          tell color "&{#4A3520}[&{#FF9A3C}警告&{#4A3520}] &{#8C7355}请放置正确的材料和正确的槽位才能合成！"
+        }

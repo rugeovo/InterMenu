@@ -15,6 +15,7 @@ order: -1
     *   优化 `getSlots` 和 `getItemStacks` 的返回值类型为 `Array`（原为 `List`），以提供更好的 JavaScript 引擎兼容性。
     *   新增 `getCharItems(char)` 方法：获取指定字符位置的所有物品实例。
     *   新增重载方法 `getItemFromBase(dataBase, amount)`：支持在从物品库获取物品时直接指定返回数量。
+*   **新增生命周期事件**: 添加了 `postOpen` 事件，在菜单初始 `refresh` 之后执行，允许在界面开启前进行不被覆盖的动态槽位修改。
 *   **核心系统**: 接入 bStats 匿名统计服务（Plugin ID 29241）。
 *   **物品库支持**: 新增了内置原版 Minecraft 物品提供者 (`registerMinecraft`)，现在可以通过物品库通用格式 `minecraft:item_id` 统一调用原版物品（如 `minecraft:diamond_sword`）。
 *   **输入捕获系统**: 新增 `menu-input` 指令，支持通过铁砧界面捕获玩家输入的文字并自动存入菜单变量。

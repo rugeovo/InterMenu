@@ -1,0 +1,51 @@
+title: "&{#FFD87A}&l精品商店"
+layout:
+  - "#########"
+  - "#AB     #"
+  - "#@@@@@@@#"
+  - "#@@@@@@@#"
+  - "#@@@@@@@#"
+  - "#########"
+bindings:
+  commands:
+    - 'shop'
+
+events:
+  click: |-
+    menu-js """
+      clickEvent.setCancelled(true)
+    """
+
+icons:
+  "#":
+    display:
+      name: " "
+      material: "black_stained_glass_pane"
+      hideTooltip: true
+  "A":
+    buy: "100"
+    sell: "80"
+    material: "minecraft:diamond"
+    display: &display
+      material: "{node:icons.@icon@.material}"
+      lore:
+        - "&{#FFD87A}◆ 商品信息"
+        - ""
+        - " &{#8C7355}零售价格: &{#FFE8A0}{node:icons.@icon@.buy} &{#8C7355}金币/个"
+        - " &{#8C7355}回收价格: &{#FFE8A0}{node:icons.@icon@.sell} &{#8C7355}金币/个"
+        - ""
+        - "&{#4A3520}[&{#FF9A3C}左键&{#4A3520}] &{#8C7355}进入购买界面"
+        - "&{#4A3520}[&{#FF9A3C}右键&{#4A3520}] &{#8C7355}进入出售界面"
+    actions: &actions
+      left: |-
+        menu open buy with buy {node:icons.@icon@.buy} with material {node:icons.@icon@.material}
+      right: |-
+        menu open sell with sell {node:icons.@icon@.sell} with material {node:icons.@icon@.material}
+  "B":
+    buy: "100"
+    sell: "80"
+    material: "craftengine:xukongtaozhuang:void_helmet"
+    display:
+      <<: *display
+    actions:
+      <<: *actions

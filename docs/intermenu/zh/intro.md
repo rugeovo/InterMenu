@@ -6,6 +6,8 @@ order: 0
 
 # 简介
 
+![InterMenu 海报](../poster.png)
+
 **InterMenu** 是一个功能强大且高度可定制的 Minecraft 菜单插件。它专为现代服务器设计，结合了直观的 YAML 配置与强大的脚本能力（Kether & JavaScript），让您可以创建从简单的传送菜单到复杂的动态交互界面的任何内容。
 
 ## 核心特性

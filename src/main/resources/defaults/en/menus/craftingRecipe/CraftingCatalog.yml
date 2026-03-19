@@ -1,0 +1,42 @@
+title: "Crafting Catalog"
+
+layout:
+  - "#########"
+  - "#ABCDEFH#"
+  - "#########"
+
+icons:
+  "#":
+    display:
+      name: " "
+      material: "black_stained_glass_pane"
+      hideTooltip: true
+  "A":
+    # Crafting layout
+    # Note: The corresponding materialChar layout size must also be set in CraftingMenu
+    layout:
+      - "ABC"
+      - "BCD"
+      - "EFA"
+    # Placeholder items in the crafting grid
+    items:
+      "A": "minecraft:diamond"
+      "B": "minecraft:stone"
+    display:
+      name: "Topaz"
+      material: "craftengine:default:topaz"
+      lore:
+        - ""
+        - "&{#FFD87A}◆ Instructions"
+        - ""
+        - "&{#4A3520}[&{#FF9A3C}Left Click&{#4A3520}] &{#8C7355}View crafting recipe"
+        - "&{#4A3520}[&{#FF9A3C}Right Click&{#4A3520}] &{#8C7355}Start crafting"
+    actions:
+      left: |-
+        menu-js """
+          utils.openCrafting("CraftingDisplay","@icon@","{node:icons.@icon@.display.material}")
+        """
+      right: |-
+        menu-js """
+          utils.openCrafting("CraftingMenu","@icon@","{node:icons.@icon@.display.material}")
+        """

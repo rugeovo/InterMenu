@@ -1,0 +1,53 @@
+# InterMenu Global Function Configuration Example
+# Define reusable JS functions in this file (or any .yml file under the functions/ directory)
+# All functions will be attached to the utils object and can be called in any menu's menu-js using utils.functionName()
+
+functions: |-
+  function initPagination(dataSet, pageSize, defaultPage) {
+      if (!Array.isArray(dataSet) || pageSize < 1) return
+      var maxPage = Math.ceil(dataSet.length / pageSize) || 1
+      var currentPage = Math.min(defaultPage || 1, maxPage)
+      menu.setVar("pagination_data", dataSet)
+      menu.setVar("pagination_pageSize", pageSize)
+      menu.setVar("pagination_maxPage", maxPage)
+      menu.setVar("pagination_currentPage", currentPage)
+  }
+
+  function turnPage(action) {
+      var current = menu.getVar("pagination_currentPage") || 1
+      var maxPage = menu.getVar("pagination_maxPage") || 1
+      var next = (action === 'next') ? current + 1
+               : (action === 'prev') ? current - 1
+               : (action === 'first') ? 1
+               : (action === 'last') ? maxPage
+               : +action || current
+      menu.setVar("pagination_currentPage", Math.max(1, Math.min(next, maxPage)))
+  }
+
+  function getCurrentPageItems() {
+      var dataSet = menu.getVar("pagination_data")
+      var pageSize = menu.getVar("pagination_pageSize")
+      var current = menu.getVar("pagination_currentPage") || 1
+      if (!Array.isArray(dataSet) || !pageSize) return []
+      var start = (current - 1) * pageSize
+      return dataSet.slice(start, start + pageSize)
+  }
+  
+  function getClickedPageItem(char) {                                                                                                                                                                                                                                                                     
+      var slot = clickEvent.getSlot()                                                                                                                                                                                                                                                                     
+      var slots = menu.getSlots(char)                                                                                                                                                                                                                                                              
+      var index = utils.findIndex(slots, slot)                                                                                                                                                                                                                                                            
+      return utils.getCurrentPageItems()[index] || null                                                                                                                                                                                                                                                   
+  }
+  
+  function renderPageTo(char, varName) {
+      var slots = menu.getSlots(char)
+      var items = utils.getCurrentPageItems()
+      menu.removeVar(varName)
+      menu.refresh()
+      for (var i = 0; i < items.length; i++) {
+          menu.setVar(varName, items[i])
+          menu.refresh(slots[i])
+          menu.removeVar(varName)
+      }
+  }

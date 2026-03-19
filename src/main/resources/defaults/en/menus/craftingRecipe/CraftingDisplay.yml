@@ -1,0 +1,35 @@
+title: "Crafting Recipe"
+layout:
+  - "#########"
+  - "#@@@#+++#"
+  - "#@@@#+A+#"
+  - "#@@@#+++#"
+  - "####R####"
+
+events:
+  post_open: |-
+    menu-js """
+      utils.displayIngredients()
+    """
+  click: |-
+    menu-js """
+      clickEvent.setCancelled(true)
+    """
+icons:
+  "#":
+    display:
+      name: " "
+      material: "black_stained_glass_pane"
+      hideTooltip: true
+  "+":
+    display:
+      name: " "
+      material: "white_stained_glass_pane"
+      hideTooltip: true
+  "R":
+    display:
+      name: "&{#FFD87A}&lBack"
+      material: "paper"
+    actions:
+      all: |-
+        menu open CraftingCatalog

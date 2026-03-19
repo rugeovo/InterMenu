@@ -1,0 +1,39 @@
+functions: |-
+  function findIndex(array, target, property) {
+      // Parameter description:
+      // array: The array or array-like object to search
+      // target: The target value to find, or a lookup function
+      // property: Optional, if looking up a specific property of an object
+
+      // If the array is empty or invalid
+      if (!array || array.length === 0) return -1;
+
+      // Case 1: target is a function (custom search criteria)
+      if (typeof target === 'function') {
+          for (var i = 0; i < array.length; i++) {
+              if (target(array[i], i, array)) {
+                  return i;
+              }
+          }
+          return -1;
+      }
+
+      // Case 2: Searching for a specific property of an object
+      if (property) {
+          for (var i = 0; i < array.length; i++) {
+              if (array[i] && array[i][property] === target) {
+                  return i;
+              }
+          }
+          return -1;
+      }
+
+      // Case 3: Direct value search
+      for (var i = 0; i < array.length; i++) {
+          if (array[i] === target) {
+              return i;
+          }
+      }
+
+      return -1;
+  }

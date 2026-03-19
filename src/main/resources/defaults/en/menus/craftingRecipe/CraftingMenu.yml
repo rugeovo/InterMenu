@@ -1,0 +1,50 @@
+title: "Crafting Menu"
+layout:
+  - "#########"
+  - "#@@@#+++#"
+  - "#@@@Q+A+#"
+  - "#@@@#+++#"
+  - "####R####"
+events:
+  close: |-
+    menu-js """
+      closeEvent.returnItems(menu.getSlots("@"))
+      closeEvent.returnItems(menu.getSlots("A"))
+    """
+# Slot for placing crafting materials
+materialChar: "@"
+# When multiple are set, only the first one found is used
+resultChar: "A"
+
+icons:
+  "#":
+    display:
+      name: " "
+      material: "black_stained_glass_pane"
+      hideTooltip: true
+  "+":
+    display:
+      name: " "
+      material: "white_stained_glass_pane"
+      hideTooltip: true
+  "R":
+    display:
+      name: "&{#FFD87A}&lBack"
+      material: "paper"
+    actions:
+      all: |-
+        menu open CraftingCatalog
+  "Q":
+    display:
+      name: "&{#FFD87A}Click to &{#FF9A3C}&lCraft"
+      material: "lime_stained_glass_pane"
+    actions:
+      all: |-
+        set result to menu-js """
+          utils.craftItem("{node:materialChar}","{node:resultChar}")
+        """
+        if &result then {
+          tell color "&{#4A3520}[&{#FF9A3C}Success&{#4A3520}] &{#8C7355}Crafting successful!"
+        } else {
+          tell color "&{#4A3520}[&{#FF9A3C}Warning&{#4A3520}] &{#8C7355}Please place the correct materials in the correct slots to craft!"
+        }

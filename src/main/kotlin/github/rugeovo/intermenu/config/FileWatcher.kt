@@ -1,9 +1,11 @@
 package github.rugeovo.intermenu.config
 
 import github.rugeovo.intermenu.config.Lang.send
+import github.rugeovo.intermenu.config.util.DefaultDemoRelease
 import github.rugeovo.intermenu.config.util.FileExtensions.deepRead
 import github.rugeovo.intermenu.config.util.FileExtensions.unwatch
 import github.rugeovo.intermenu.config.util.FileExtensions.watch
+import github.rugeovo.intermenu.config.util.LanguageResources
 import github.rugeovo.intermenu.menu.ChestMenu
 import github.rugeovo.intermenu.menu.CustomMenuHolder
 import github.rugeovo.intermenu.menu.MenuConfig.loadMenuConfig
@@ -46,6 +48,8 @@ object FileWatcher {
         menus.clear()
         menuConfig.clear()
 
+        releaseDefaultMenus()
+
         // 3. 重新加载所有菜单
         loadAndWatchMenus()
 
@@ -61,13 +65,13 @@ object FileWatcher {
     }
 
     private fun releaseDefaultMenus() {
-        val files = menusDir.listFiles() ?: emptyArray()
-        if (files.isEmpty()) {
-            try {
-                releaseResourceFile("menus/menu.yml", replace = false)
-            } catch (e: Exception) {
-                info("&clogs.default_menus_release_failed", "error" to (e.message ?: ""))
-            }
+        try {
+            DefaultDemoRelease.releaseDirectoryIfEmpty(
+                LanguageResources.menuResourcePath(Config.language),
+                menusDir
+            )
+        } catch (e: Exception) {
+            info("&clogs.default_menus_release_failed", "error" to (e.message ?: ""))
         }
     }
 

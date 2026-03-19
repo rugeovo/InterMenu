@@ -1,0 +1,51 @@
+title: "&{#FFD87A}&lItem Shop"
+layout:
+  - "#########"
+  - "#AB     #"
+  - "#@@@@@@@#"
+  - "#@@@@@@@#"
+  - "#@@@@@@@#"
+  - "#########"
+bindings:
+  commands:
+    - 'shop'
+
+events:
+  click: |-
+    menu-js """
+      clickEvent.setCancelled(true)
+    """
+
+icons:
+  "#":
+    display:
+      name: " "
+      material: "black_stained_glass_pane"
+      hideTooltip: true
+  "A":
+    buy: "100"
+    sell: "80"
+    material: "minecraft:diamond"
+    display: &display
+      material: "{node:icons.@icon@.material}"
+      lore:
+        - "&{#FFD87A}◆ Item Info"
+        - ""
+        - " &{#8C7355}Buy Price: &{#FFE8A0}{node:icons.@icon@.buy} &{#8C7355}coins/ea"
+        - " &{#8C7355}Sell Price: &{#FFE8A0}{node:icons.@icon@.sell} &{#8C7355}coins/ea"
+        - ""
+        - "&{#4A3520}[&{#FF9A3C}Left Click&{#4A3520}] &{#8C7355}Open buy menu"
+        - "&{#4A3520}[&{#FF9A3C}Right Click&{#4A3520}] &{#8C7355}Open sell menu"
+    actions: &actions
+      left: |-
+        menu open buy with buy {node:icons.@icon@.buy} with material {node:icons.@icon@.material}
+      right: |-
+        menu open sell with sell {node:icons.@icon@.sell} with material {node:icons.@icon@.material}
+  "B":
+    buy: "100"
+    sell: "80"
+    material: "craftengine:xukongtaozhuang:void_helmet"
+    display:
+      <<: *display
+    actions:
+      <<: *actions

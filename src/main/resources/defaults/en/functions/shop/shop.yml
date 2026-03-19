@@ -1,0 +1,61 @@
+# InterMenu Global Function Configuration Example
+# Define reusable JS functions in this file (or any .yml file under the functions/ directory)
+# All functions will be attached to the utils object and can be called in any menu's menu-js using utils.functionName()
+
+functions: |-
+  /**
+   * Increments (or decrements) a variable by a given amount, ensuring the value is never less than 1.
+   *
+   * @param {string} variableName - The name of the variable to operate on
+   * @param {number} num - The amount to add (can be negative to subtract)
+   * @returns {void}
+   *
+   * @description
+   * Retrieves the current value of the specified variable from the menu system,
+   * adds the given number, then updates it back.
+   * If the result is less than or equal to 0, the variable is set to 1.
+   *
+   * @example
+   * // Add 5
+   * addToVariable("gold", 5);  // gold = current + 5
+   *
+   * @example
+   * // Subtract 3, but won't go below 1
+   * addToVariable("gold", -3); // if current is 2, result will be 1 not -1
+   */
+  function addToVariable(variableName, num) {
+      var value = parseInt(menu.getVar(variableName)) || 0;
+      var result = value + num;
+      if (result <= 0) result = 1;
+      if (result > 64) result = 640;  // upper limit
+      menu.setVar(variableName, result);
+  }
+
+  /**
+   * Merges matching items and calculates total value.
+   *
+   * @param {Array<ItemStack>} items - List of ItemStacks
+   * @param {ItemStack} targetItem - The target item to match
+   * @param {Inventory} inventory - The inventory object
+   * @param {number} unitPrice - Price per unit
+   * @returns {number} Total value
+   */
+  function mergeAndCalculatePrice(items, targetItem, inv, unitPrice) {
+      // Parameter validation
+      if (!items || !targetItem || !inv || unitPrice === null) {
+          return 0;
+      }
+      var totalAmount = 0;
+      for (var i = 0; i < items.length; i++) {
+          var item = items[i];
+          if (item === null) {
+              continue;
+          }
+          // Check if items match
+          if (item.isSimilar(targetItem)) {
+              totalAmount += item.getAmount();
+              inv.removeItem(item.clone());
+          }
+      }
+      return totalAmount * unitPrice;
+  }

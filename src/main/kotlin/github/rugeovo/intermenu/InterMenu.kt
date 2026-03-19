@@ -1,6 +1,7 @@
 package github.rugeovo.intermenu
 
 import github.rugeovo.intermenu.config.FileWatcher
+import github.rugeovo.intermenu.config.Lang
 import github.rugeovo.intermenu.config.function.FunctionWatcher
 import github.rugeovo.intermenu.config.Lang.send
 import github.rugeovo.intermenu.menu.placeholder.method.KetherMethod
@@ -18,6 +19,7 @@ import taboolib.platform.util.bukkitPlugin
 object InterMenu : Plugin() {
 
     override fun onEnable() {
+        Lang.init()
         send("plugin.starting", console())
 
         // 注册占位符方法

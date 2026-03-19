@@ -1,0 +1,24 @@
+functions: |-
+  function getOnlinePlayerNames() {
+    var result = []
+    try {
+      // Get the server instance
+      var Bukkit = Java.type('org.bukkit.Bukkit')
+
+      // Get all online players
+      var onlinePlayers = Bukkit.getOnlinePlayers()
+
+      // Convert to array and extract names
+      if (onlinePlayers && !onlinePlayers.isEmpty()) {
+        var iterator = onlinePlayers.iterator()
+        while (iterator.hasNext()) {
+          var player = iterator.next()
+          result.push(player.getName())
+        }
+      }
+    } catch (e) {
+      print("Failed to get online players: " + e)
+    }
+
+    return result
+  }

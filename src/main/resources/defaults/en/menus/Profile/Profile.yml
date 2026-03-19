@@ -1,0 +1,82 @@
+title: "&{#E0E0E0}Player &{#B388FF}&l{kether:set name to menu-get name if check &name == null then papi %player_name% else &name} &{#E0E0E0}Profile"
+layout:
+  - "#########"
+  - "##@## A #"
+  - "#@@@#   #"
+  - "##@##BCD#"
+  - "##@##EFG#"
+  - "#########"
+# Armor / Off-hand / Main-hand display settings
+armorDisplay:
+  # Display slot character
+  char: "@"
+  # Display order: left -> right, top -> bottom
+  displays:
+    - "helmet"
+    - "mainHand"
+    - "chestplate"
+    - "offHand"
+    - "leggings"
+    - "boots"
+events:
+  open: |-
+    menu-js """
+      utils.initProfile()
+    """
+  post_open: |-
+    menu-js """
+      utils.setArmorDisplay(config.getString("armorDisplay.char"),config.getStringList("armorDisplay.displays"))
+    """
+  click: |-
+    menu-js """
+      clickEvent.setCancelled(true)
+    """
+icons:
+  "#":
+    display:
+      name: " "
+      material: "black_stained_glass_pane"
+      hideTooltip: true
+  "A":
+    display:
+      name: "&{#E0E0E0}&l{kether:menu-get name}'s Profile"
+      material: "player_head"
+      texture:
+        name: "{kether:menu-get name}"
+      lore:
+        - "&{#E0E0E0}◆ Basic Attributes"
+        - ""
+        - " &{#666688}Health: {kether:menu-get p_healthBar} &{#B388FF}{kether:menu-get p_health}&{#666688}/{kether:menu-get p_maxHealth}"
+        - " &{#666688}Food: &{#B388FF}{kether:menu-get p_food} &{#666688}/ 20"
+        - " &{#666688}Experience: &{#B388FF}Lv.{kether:menu-get p_level} &{#666688}({kether:menu-get p_exp}%)"
+        - " &{#666688}Game Mode: &{#B388FF}{kether:menu-get p_gamemode}"
+        - ""
+        - "&{#E0E0E0}◆ Current Location"
+        - ""
+        - " &{#666688}World: &{#B388FF}{kether:menu-get p_world}"
+        - " &{#666688}Coords: &{#B388FF}{kether:menu-get p_x}&{#666688}, &{#B388FF}{kether:menu-get p_y}&{#666688}, &{#B388FF}{kether:menu-get p_z}"
+        - " &{#666688}Ping: &{#B388FF}{kether:menu-get p_ping} &{#666688}ms"
+  "B":
+    display:
+      name: "&{#FFD87A}&lMob Kills: {kether:menu-get p_mobKills}"
+      material: "diamond_sword"
+  "C":
+    display:
+      name: "&{#FFD87A}&lDamage Dealt: {kether:menu-get p_damageDealt}"
+      material: "arrow"
+  "D":
+    display:
+      name: "&{#A8FFD4}&lDamage Taken: {kether:menu-get p_damageTaken}"
+      material: "iron_chestplate"
+  "E":
+    display:
+      name: "&{#FFD87A}&lDeaths: {kether:menu-get p_deaths}"
+      material: "redstone"
+  "F":
+    display:
+      name: "&{#B388FF}&lPlayer Kills: {kether:menu-get p_pk}"
+      material: "player_head"
+  "G":
+    display:
+      name: "&{#A8FFD4}&lPlay Time: {kether:menu-get p_playtime}"
+      material: "compass"

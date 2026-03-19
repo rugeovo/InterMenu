@@ -1,0 +1,71 @@
+title: "&{#FFD87A}&lResource Recycling"
+layout:
+  - "####A####"
+  - "#@@@@@@@#"
+  - "#@@@@@@@#"
+  - "#@@@@@@@#"
+  - "#@@@@@@@#"
+  - "####B####"
+events:
+  close: |-
+    menu-js """
+      closeEvent.returnItems(menu.getSlots("@"))
+    """
+icons:
+  "#":
+    display:
+      name: " "
+      material: "black_stained_glass_pane"
+      hideTooltip: true
+  "A":
+    display:
+      material: "{kether: menu-get material}"
+      lore:
+        - "&{#FFD87A}◆ Sell Info"
+        - ""
+        - " &{#8C7355}Sell Price: &{#FFE8A0}{kether: menu-get sell} &{#8C7355}coins/ea"
+        - ""
+        - "&{#FFD87A}◆ Trade Guide"
+        - "&{#8C7355}Guide: &{#FFE8A0}Place the corresponding items in the slots below"
+        - "&{#8C7355}Confirm: &{#FFE8A0}Click the button below to complete the trade"
+  "B":
+    display:
+      name: "&{#FFD87A}&lOne-Click Sell"
+      material: "paper"
+      lore:
+        - "&{#FFD87A}◆ Feature Description"
+        - ""
+        - " &{#8C7355}Info: &{#FFE8A0}Automatically identifies and sells specified resources for coins"
+        - ""
+        - "&{#4A3520}[&{#FF9A3C}Left Click&{#4A3520}] &{#8C7355}Sell items in current menu slots"
+        - "&{#4A3520}[&{#FF9A3C}Right Click&{#4A3520}] &{#8C7355}One-click sell all matching items in inventory"
+        - ""
+        - "&{#4A3520}[&{#FF9A3C}Note&{#4A3520}] &{#8C7355}Closing the menu will automatically return unsold non-matching items"
+    actions:
+      left: |-
+        set price to type double menu-js """
+          var items = menu.getCharItems("@")
+          var material = menu.getVar("material")
+          var sellItem = menu.getItemFromBase(material)
+          var sell = menu.getVar("sell")
+          utils.mergeAndCalculatePrice(items,sellItem,inventory,sell)
+        """
+        if check &price > 0 then {
+          command inline papi "money give %player_name% {{&price}}" as console
+        } else {
+          tell color "&{#4A3520}[&{#FF9A3C}Warning&{#4A3520}] &{#8C7355}You don't have enough items to sell!"
+        }
+      right: |-
+        set price to type double menu-js """
+          var inv = player.getInventory();
+          var contents = inv.getContents()
+          var material = menu.getVar("material")
+          var sellItem = menu.getItemFromBase(material)
+          var sell = menu.getVar("sell")
+          utils.mergeAndCalculatePrice(contents,sellItem,inv,sell)
+        """
+        if check &price > 0 then {
+          command inline papi "money give %player_name% {{&price}}" as console
+        } else {
+          tell color "&{#4A3520}[&{#FF9A3C}Warning&{#4A3520}] &{#8C7355}You don't have enough items to sell!"
+        }

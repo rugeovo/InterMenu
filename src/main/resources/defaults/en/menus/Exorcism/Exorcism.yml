@@ -1,0 +1,65 @@
+title: "&{#B388FF}Dis&{#7C4DFF}&lenchant Menu"
+layout:
+  - "#########"
+  - "####A##B#"
+  - "#########"
+  - "#########"
+  - "#@@@@@@@#"
+  - "#########"
+# Item slot
+itemChar: "A"
+# Enchantment slot
+enchantingChar: "@"
+
+# Enchanted book display info
+enchanted_book:
+  material: "enchanted_book"
+  enchants:
+    - "{kether:menu-get enchant}"
+  name: "&{#B388FF}&lMagic Fragment"
+  lore:
+    - "&{#E0E0E0}◆ Enchantment Info"
+    - "&{#666688}Enchantment: &{#B388FF}{kether:menu-get enchant}"
+    - ""
+    - "&{#2A2A44}· &{#666688}Pure energy stripped from equipment"
+
+events:
+  close: |-
+    menu-js """
+      closeEvent.returnItems(menu.getSlots(config.getString("itemChar")))
+      closeEvent.returnItems(menu.getSlots(config.getString("enchantingChar")))
+    """
+
+icons:
+  "#":
+    display:
+      name: " "
+      material: "black_stained_glass_pane"
+      hideTooltip: true
+  "B":
+    display:
+      name: "&{#B388FF}One&{#7C4DFF}&l-Click Disenchant"
+      material: "paper"
+      lore:
+        - "&{#E0E0E0}◆ Ritual Description"
+        - "&{#666688}Function: &{#B388FF}Strip enchantments from items into books"
+        - "&{#666688}Cost: &{#B388FF}Completely removes enchantments from the original item"
+        - ""
+        - "&{#2A2A44}[&{#7C4DFF}Left Click&{#2A2A44}] &{#666688}Begin disenchantment ritual"
+    actions:
+      all: |-
+        menu-js """
+          var itemSlot = menu.getFirstSlot(config.getString("itemChar"))
+          var item = menu.getSlotItem(itemSlot)
+          var enchants = utils.getItemEnchantments(item)
+          var slots = menu.getSlots(config.getString("enchantingChar"))
+
+          menu.removeVar("enchant")
+          var len = Math.min(slots.length, enchants.length)
+          for (var i = 0; i < len; i++) {
+              menu.setVar("enchant", enchants[i].name + ":" + enchants[i].level)
+              var enchantedBook = menu.getItemStack("enchanted_book")
+              menu.setSlotItem(slots[i],enchantedBook)
+              utils.removeEnchantment(item,enchants[i].name)
+          }
+        """

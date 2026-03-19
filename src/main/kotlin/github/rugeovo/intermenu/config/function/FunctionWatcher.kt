@@ -1,12 +1,14 @@
 package github.rugeovo.intermenu.config.function
 
+import github.rugeovo.intermenu.config.Config
 import github.rugeovo.intermenu.config.Lang.send
+import github.rugeovo.intermenu.config.util.DefaultDemoRelease
 import github.rugeovo.intermenu.config.util.FileExtensions.deepRead
 import github.rugeovo.intermenu.config.util.FileExtensions.unwatch
 import github.rugeovo.intermenu.config.util.FileExtensions.watch
+import github.rugeovo.intermenu.config.util.LanguageResources
 import taboolib.common.platform.function.console
 import taboolib.common.platform.function.getDataFolder
-import taboolib.common.platform.function.releaseResourceFile
 import taboolib.module.configuration.Configuration
 import java.io.File
 import taboolib.common5.compileJS
@@ -78,6 +80,7 @@ object FunctionWatcher {
         watchedFiles.values.forEach { it.unwatch() }
         watchedFiles.clear()
         functionBlocks.clear()
+        releaseDefaultFunctions()
         loadAndWatchFunctions()
         return functionBlocks.size
     }
@@ -88,7 +91,7 @@ object FunctionWatcher {
 
     private fun getState(): ThreadState {
         val current = threadLocalState.get()
-        if (current?.version == version) return current!!
+        if (current?.version == version) return current
         // 版本不一致：重建 engine + 清空编译缓存
         val state = ThreadState(version, createEngine())
         threadLocalState.set(state)
@@ -146,10 +149,12 @@ $functionCode
     }
 
     private fun releaseDefaultFunctions() {
-        val files = functionsDir.listFiles() ?: emptyArray()
-        if (files.isEmpty()) {
-            try { releaseResourceFile("functions/example.yml", replace = false) } catch (_: Exception) {}
-        }
+        try {
+            DefaultDemoRelease.releaseDirectoryIfEmpty(
+                LanguageResources.functionResourcePath(Config.language),
+                functionsDir
+            )
+        } catch (_: Exception) {}
     }
 
     private fun loadAndWatchFunctions() {

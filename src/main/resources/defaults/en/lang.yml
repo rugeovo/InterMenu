@@ -1,0 +1,43 @@
+prefix: "&3[InterMenu]"
+
+# Plugin Lifecycle
+plugin:
+  starting: "{prefix} InterMenu is starting..."
+  enabled: "{prefix} InterMenu enabled successfully!"
+  disabled: "{prefix} InterMenu disabled"
+  reload_success: "{prefix} &aReload complete! {count} menu configurations reloaded"
+
+# Command Related
+command:
+  conflict: "{prefix} Command conflict: /{command} is already bound to menu {existingMenuId}, skipping binding to menu {menuId}"
+
+# Task Related
+task:
+  period_adjusted: "{prefix} Task period {period} ticks is less than minimum {minPeriod} ticks, auto-adjusted to {minPeriod} ticks to prevent performance issues"
+
+# Icon Related
+icon:
+  condition_failed: "{prefix} Sub-icon condition evaluation failed: {condition}, error: {error}"
+
+# JavaScript Related
+javascript:
+  compile_failed: "{prefix} JavaScript compilation failed"
+
+# Error Messages
+error:
+  javascript_execution: "{prefix} JavaScript execution failed"
+  task_execution: "{prefix} Scheduled task execution failed"
+
+# File Watcher
+fileWatcher:
+  load_failed: "{prefix} &cFile {file} failed to load: {error}"
+  remove_rename: "{prefix} File {file} has been deleted or renamed and removed from the menu list. If renamed, a manual reload is required!"
+  reload_success: "{prefix} File {file} changed and auto-reloaded!"
+  reload_failed: "{prefix} An exception occurred with file {file}: {error}"
+
+# Function Watcher
+functionWatcher:
+  load_failed: "{prefix} &cFunction file {file} failed to load: {error}"
+  remove_rename: "{prefix} Function file {file} has been deleted or renamed and removed from the function list!"
+  reload_success: "{prefix} Function file {file} changed and auto-reloaded!"
+  reload_failed: "{prefix} An exception occurred with function file {file}: {error}"

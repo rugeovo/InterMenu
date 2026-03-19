@@ -1,0 +1,135 @@
+title: "&{#FFD87A}&lItem Purchase"
+layout:
+  - "#########"
+  - "#       #"
+  - "#ABCDEFG#"
+  - "#   Q   #"
+  - "#########"
+
+events:
+  open: |-
+    menu-set amount to type int 1
+  click: |-
+    menu-js """
+      clickEvent.setCancelled(true)
+    """
+icons:
+  "#":
+    display:
+      name: " "
+      material: "black_stained_glass_pane"
+      hideTooltip: true
+  "A":
+    display:
+      name: "&{#FFD87A}&l− 1"
+      amount: 1
+      material: "red_wool"
+      lore:
+        - "&{#FFD87A}◆ Quantity Adjustment"
+        - "&{#8C7355}Action: &{#FFE8A0}Decrease by 1"
+        - ""
+        - "&{#4A3520}[&{#FF9A3C}Click&{#4A3520}] &{#8C7355}Adjust quantity"
+    actions:
+      all: |-
+        menu-js """ utils.addToVariable("amount",-1) """
+        menu update D
+  "B":
+    display:
+      name: "&{#FFD87A}&l− 5"
+      amount: 5
+      material: "red_wool"
+      lore:
+        - "&{#FFD87A}◆ Quantity Adjustment"
+        - "&{#8C7355}Action: &{#FFE8A0}Decrease by 5"
+        - ""
+        - "&{#4A3520}[&{#FF9A3C}Click&{#4A3520}] &{#8C7355}Adjust quantity"
+    actions:
+      all: |-
+        menu-js """ utils.addToVariable("amount",-5) """
+        menu update D
+  "C":
+    display:
+      name: "&{#FFD87A}&l− 10"
+      amount: 10
+      material: "red_wool"
+      lore:
+        - "&{#FFD87A}◆ Quantity Adjustment"
+        - "&{#8C7355}Action: &{#FFE8A0}Decrease by 10"
+        - ""
+        - "&{#4A3520}[&{#FF9A3C}Click&{#4A3520}] &{#8C7355}Adjust quantity"
+    actions:
+      all: |-
+        menu-js """ utils.addToVariable("amount",-10) """
+        menu update D
+  "D":
+    display:
+      amount: "{kether: type int menu-get amount}"
+      material: "{kether: menu-get material}"
+      lore:
+        - "&{#FFD87A}◆ Item Info"
+        - ""
+        - " &{#8C7355}Buy Price: &{#FFE8A0}{kether: menu-get buy} &{#8C7355}coins/ea"
+        - " &{#8C7355}Quantity: &{#FFE8A0}{kether: type int menu-get amount} &{#8C7355}ea"
+        - ""
+        - "&{#8C7355}Total: &{#FFD87A}&l{kether: math * [ menu-get buy menu-get amount ]} &{#8C7355}coins"
+        - ""
+        - "&{#4A3520}[&{#FF9A3C}Shift+Left Click&{#4A3520}] &{#8C7355}Confirm payment and purchase"
+    actions:
+      shift_left: |-
+        set amount to menu-get amount
+        if check &amount != 0 then {
+          set buy to menu-get buy
+          set totalPrice to math * [ &amount &buy ]
+          if check papi %vault_eco_balance% >= &totalPrice then {
+            command inline papi "money take %player_name% {{&totalPrice}}" as console
+            menu-js """
+              var material = menu.getVar("material")
+              var item = menu.getItemFromBase(material,amount)
+              player.getInventory().addItem(item)
+            """
+          } else {
+            tell color inline "&{#4A3520}[&{#FF9A3C}Warning&{#4A3520}] &{#8C7355}You don't have enough coins ({{&totalPrice}}) to purchase!"
+          }
+        }
+  "E":
+    display:
+      name: "&{#FFD87A}&l+ 10"
+      amount: 10
+      material: "lime_wool"
+      lore:
+        - "&{#FFD87A}◆ Quantity Adjustment"
+        - "&{#8C7355}Action: &{#FFE8A0}Increase by 10"
+        - ""
+        - "&{#4A3520}[&{#FF9A3C}Click&{#4A3520}] &{#8C7355}Adjust quantity"
+    actions:
+      all: |-
+        menu-js """ utils.addToVariable("amount",10) """
+        menu update D
+  "F":
+    display:
+      name: "&{#FFD87A}&l+ 5"
+      amount: 5
+      material: "lime_wool"
+      lore:
+        - "&{#FFD87A}◆ Quantity Adjustment"
+        - "&{#8C7355}Action: &{#FFE8A0}Increase by 5"
+        - ""
+        - "&{#4A3520}[&{#FF9A3C}Click&{#4A3520}] &{#8C7355}Adjust quantity"
+    actions:
+      all: |-
+        menu-js """ utils.addToVariable("amount",5) """
+        menu update D
+  "G":
+    display:
+      name: "&{#FFD87A}&l+ 1"
+      amount: 1
+      material: "lime_wool"
+      lore:
+        - "&{#FFD87A}◆ Quantity Adjustment"
+        - "&{#8C7355}Action: &{#FFE8A0}Increase by 1"
+        - ""
+        - "&{#4A3520}[&{#FF9A3C}Click&{#4A3520}] &{#8C7355}Adjust quantity"
+    actions:
+      all: |-
+        menu-js """ utils.addToVariable("amount",1) """
+        menu update D

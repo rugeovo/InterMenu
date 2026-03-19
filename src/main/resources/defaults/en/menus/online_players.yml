@@ -1,0 +1,71 @@
+title: "&{#E0E0E0}Online &{#B388FF}&lPlayer List"
+layout:
+  - "#########"
+  - "#@@@@@@@#"
+  - "#@@@@@@@#"
+  - "#@@@@@@@#"
+  - "#@@@@@@@#"
+  - "#<#####>#"
+
+
+onlinePlayerChar: "@"
+
+events:
+  post_open: |-
+    menu-js """
+      var onlinePlayerChar = config.getString("onlinePlayerChar")
+      var currentPage = menu.getVar("pagination_currentPage") || 1
+      utils.initPagination(utils.getOnlinePlayerNames(), menu.getSlots(onlinePlayerChar).length, currentPage)
+      utils.renderPageTo(onlinePlayerChar, "name")
+    """
+icons:
+  "#":
+    display:
+      name: " "
+      material: "black_stained_glass_pane"
+      hideTooltip: true
+  "@":
+    display:
+      name: "&{#B388FF}&lPlayer: {kether:menu-get name}"
+      material: "player_head"
+      lore:
+        - "&{#E0E0E0}◆ Player Actions"
+        - ""
+        - "&{#2A2A44}[&{#7C4DFF}Left Click&{#2A2A44}] &{#666688}Send tpa teleport request"
+        - "&{#2A2A44}[&{#7C4DFF}Right Click&{#2A2A44}] &{#666688}View player profile"
+      texture:
+        name: "{kether:menu-get name}"
+    actions:
+      left: |-
+        set name to menu-js "utils.getClickedPageItem(config.getString('onlinePlayerChar'))"
+        tell color inline "&{#2A2A44}[&{#7C4DFF}Info&{#2A2A44}] &{#666688}Request sent to player {{&name}}"
+        command inline papi "tpa {{&name}} %player_name%" as console
+      right: |-
+        set name to menu-js "utils.getClickedPageItem(config.getString('onlinePlayerChar'))"
+        menu open Profile with name &name
+    icons:
+      0:
+        condition: "check menu-get name == null"
+        display:
+          material: "white_stained_glass_pane"
+          hideTooltip: true
+  "<":
+    display:
+      material: arrow
+      name: "&{#E0E0E0}Pre&{#B388FF}&lvious Page"
+    actions:
+      left: |-
+        menu-js """
+            utils.turnPage("prev")
+            utils.renderPageTo(config.getString("onlinePlayerChar"), "name")
+        """
+  ">":
+    display:
+      material: arrow
+      name: "&{#E0E0E0}Ne&{#B388FF}&lxt Page"
+    actions:
+      left: |-
+        menu-js """
+            utils.turnPage("next")
+            utils.renderPageTo(config.getString("onlinePlayerChar"), "name")
+        """

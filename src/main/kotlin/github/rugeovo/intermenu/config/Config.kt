@@ -1,5 +1,6 @@
 package github.rugeovo.intermenu.config
 
+import github.rugeovo.intermenu.config.util.LanguageResources.normalizeLanguage
 import taboolib.module.configuration.Config
 import taboolib.module.configuration.Configuration
 
@@ -24,6 +25,12 @@ object Config {
      */
     val menuFolder: String
         get() = config.getString("menu.folder", "menus") ?: "menus"
+
+    /**
+     * 默认语言
+     */
+    val language: String
+        get() = normalizeLanguage(config.getString("language", "en"))
 
     /**
      * 默认材质类型

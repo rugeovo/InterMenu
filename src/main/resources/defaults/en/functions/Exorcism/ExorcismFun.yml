@@ -1,0 +1,59 @@
+functions: |-
+  function getItemEnchantments(item) {
+      var EnchantmentStorageMeta = Java.type('org.bukkit.inventory.meta.EnchantmentStorageMeta');
+      // Quick check
+      if (!item || !item.hasItemMeta()) return [];
+      // Get metadata and enchantment map
+      var meta = item.getItemMeta();
+      var enchantsMap = (meta instanceof EnchantmentStorageMeta) 
+          ? meta.getStoredEnchants() 
+          : meta.getEnchants();
+      // Convert and return
+      return convertEnchants(enchantsMap);
+  }
+  
+  function convertEnchants(enchantsMap) {
+      var result = [];
+      if (enchantsMap && !enchantsMap.isEmpty()) {
+          var iterator = enchantsMap.entrySet().iterator();
+          while (iterator.hasNext()) {
+              var entry = iterator.next();
+              var enchant = entry.getKey();
+              var level = entry.getValue();
+              result.push({
+                  name: enchant.getKey().getKey(),
+                  level: level
+              });
+          }
+      }
+      return result;
+  }
+  
+  function removeEnchantment(item, enchantmentName) {
+      if (!item || !item.hasItemMeta()) return item;
+
+      var Enchantment = Java.type('org.bukkit.enchantments.Enchantment');
+      var EnchantmentStorageMeta = Java.type('org.bukkit.inventory.meta.EnchantmentStorageMeta');
+
+      var meta = item.getItemMeta();
+      var enchant = Enchantment.getByName(enchantmentName.toUpperCase());
+
+      if (!enchant) return item;
+
+      // Check if it's an Enchanted Book
+      if (meta instanceof EnchantmentStorageMeta) {
+          // Remove enchantment from Enchanted Book
+          if (meta.hasStoredEnchant(enchant)) {
+              meta.removeStoredEnchant(enchant);
+              item.setItemMeta(meta);
+          }
+      } else {
+          // Remove enchantment from normal item
+          if (meta.hasEnchant(enchant)) {
+              meta.removeEnchant(enchant);
+              item.setItemMeta(meta);
+          }
+      }
+
+      return item;
+  }

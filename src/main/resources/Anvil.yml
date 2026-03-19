@@ -1,12 +1,12 @@
-# 铁砧输入界面配置
-# 通过 menu-input 指令触发此界面
+# Anvil Input Interface Configuration
+# Trigger this interface via menu-input command
 
-# 窗口标题
-# 支持 & 颜色符（如 &e、&l）和 PlaceholderAPI（如 %player_name%）
-title: "&e请输入内容"
+# Window Title
+# Supports & color codes (e.g., &e, &l) and PlaceholderAPI (e.g., %player_name%)
+title: "&ePlease enter content"
 
-# 左槽输入物品
-# 物品的显示名称由 menu-input 指令中的 default 参数决定
+# Left slot input item
+# The display name of the item is determined by the default parameter in the menu-input command
 input-item:
-  # 物品材质
+  # Item material
   material: PAPER

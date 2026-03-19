@@ -1,7 +1,9 @@
 package github.rugeovo.intermenu.command
 
+import github.rugeovo.intermenu.config.Config
 import github.rugeovo.intermenu.config.FileWatcher
 import github.rugeovo.intermenu.config.function.FunctionWatcher
+import github.rugeovo.intermenu.config.Lang
 import github.rugeovo.intermenu.config.Lang.send
 import github.rugeovo.intermenu.menu.ChestMenu
 import github.rugeovo.intermenu.menu.MenuConfig.menuConfig
@@ -154,6 +156,7 @@ object UserCommand {
     @CommandBody(permission = "intermenu.reload")
     val reload = subCommand {
         execute<CommandSender>{ sender, _, _ ->
+            Lang.reload(Config.language)
             FunctionWatcher.reload()
             val count = FileWatcher.reload()
             send("plugin.reload_success", adaptCommandSender(sender), "count" to count)

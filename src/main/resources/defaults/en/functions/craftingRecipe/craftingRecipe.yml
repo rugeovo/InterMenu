@@ -1,0 +1,103 @@
+functions: |-
+  /**
+   * Converts the layout string array and item mapping into a one-dimensional coordinate mapping.
+   * 
+   * @param {Array<string>} layout - Array of layout strings
+   * @param {Object} itemMap - Item mapping
+   * @returns {Object} Mapping from one-dimensional coordinates to items
+   */
+  function convertLayoutToIndexMap(layout, itemMap) {
+      var result = {};
+      var flatLayout = Java.from(layout).join('');
+      for (var key in itemMap) {
+          var value = itemMap[key];
+          var index = flatLayout.indexOf(key);
+          while (index !== -1) {
+              var item = menu.getItemFromBase(value);
+              if (item != null){
+                result[index] = item
+              }
+              index = flatLayout.indexOf(key, index + 1);
+          }
+      }
+      return result;
+  }
+  
+  function openCrafting(menuid,icon,material){
+      var layout = config.getStringList("icons."+icon+".layout")
+      var itemMap = config.getMap("icons."+icon+".items")
+      var product = menu.getItemFromBase(material)
+      var requiredItems = utils.convertLayoutToIndexMap(layout,itemMap)
+      menu.open(menuid,{"product":product,"requiredItems":requiredItems})
+  }
+  
+  function displayIngredients(){
+    var slots = menu.getSlots("@")
+    var requiredItems = menu.getVar("requiredItems")
+    var product = menu.getVar("product")
+    for (var i=0;i<slots.length;i++){
+        var item = requiredItems[""+i]
+        if (item != null){
+          inventory.setItem(slots[i],item)
+        }
+    }
+    inventory.setItem(menu.getFirstSlot("A"),product)
+  }
+
+  function craftItem(materialChar, resultChar) {
+      var slots = menu.getSlots(materialChar);
+      var requiredItems = menu.getVar("requiredItems");
+      var product = menu.getVar("product");
+      
+      if (!requiredItems || !slots || !inventory || !menu || !product) return false;
+      
+      // Build slot mapping and check
+      var requiredSlotMap = {};
+      for (var key in requiredItems) {
+          var index = parseInt(key);
+          if (index < slots.length) requiredSlotMap[slots[index]] = requiredItems[key];
+      }
+      
+      // Check all slots
+      for (var i = 0; i < slots.length; i++) {
+          var slot = slots[i];
+          var item = inventory.getItem(slot);
+          var required = requiredSlotMap[slot];
+          
+          if (required && (item == null || !item.isSimilar(required))) return false;
+          if (!required && item != null && !item.getType().isAir()) return false;
+      }
+      
+      // Check product slot
+      var productSlot = menu.getFirstSlot(resultChar);
+      var existing = inventory.getItem(productSlot);
+      
+      if (existing != null && !existing.getType().isAir()) {
+          if (!existing.isSimilar(product)) return false;
+          if (existing.getAmount() + product.getAmount() > 64) return false;
+      }
+      
+      // Deduct materials
+      for (var i = 0; i < slots.length; i++) {
+          var slot = slots[i];
+          if (requiredSlotMap[slot]) {
+              var item = inventory.getItem(slot);
+              if (item.getAmount() <= 1) {
+                  inventory.setItem(slot, null);
+              } else {
+                  item.setAmount(item.getAmount() - 1);
+                  inventory.setItem(slot, item);
+              }
+          }
+      }
+      
+      // Give product
+      if (!existing || existing.getType().isAir()) {
+          inventory.setItem(productSlot, product.clone());
+      } else {
+          existing.setAmount(existing.getAmount() + product.getAmount());
+          inventory.setItem(productSlot, existing);
+      }
+      
+      return true;
+  }

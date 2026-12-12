@@ -27,7 +27,7 @@ functions: |-
       var value = parseInt(menu.getVar(variableName)) || 0;
       var result = value + num;
       if (result <= 0) result = 1;
-      if (result > 64) result = 640;  // 加上限
+      if (result > 64) result = 64;  // 加上限
       menu.setVar(variableName, result);
   }
   
@@ -58,4 +58,80 @@ functions: |-
           }
       }
       return totalAmount * unitPrice;
+  }
+
+  function shopPayment(total, purchase) {
+      if (!isFinite(total) || total <= 0) return false;
+      var server = player.getServer();
+      var vault = server.getPluginManager().getPlugin("Vault");
+      if (!vault || !vault.isEnabled()) return false;
+      try {
+          var api = vault.getClass().getClassLoader().loadClass("net.milkbowl.vault.economy.Economy");
+          var service = server.getServicesManager().getRegistration(api);
+          if (!service) return false;
+          var economy = service.getProvider();
+          if (purchase) {
+              var balance = economy["getBalance(org.bukkit.OfflinePlayer)"](player);
+              if (!isFinite(balance) || balance < total) return false;
+              return economy["withdrawPlayer(org.bukkit.OfflinePlayer,double)"](player, total).transactionSuccess();
+          }
+          return economy["depositPlayer(org.bukkit.OfflinePlayer,double)"](player, total).transactionSuccess();
+      } catch (error) {
+          server.getLogger().warning("[InterMenu] Vault: " + error);
+          return false;
+      }
+  }
+
+  function buy() {
+      var amount = Number(menu.getVar("amount"));
+      var price = Number(menu.getVar("buy"));
+      var id = menu.getVar("material");
+      if (!id || !(amount >= 1 && amount <= 64) || Math.floor(amount) !== amount) return false;
+      var product = menu.getItemFromBase(String(id));
+      if (!product || product.getType().isAir()) return false;
+
+      var bag = player.getInventory();
+      var contents = bag.getStorageContents();
+      var limit = Math.min(product.getMaxStackSize(), bag.getMaxStackSize());
+      var remaining = amount;
+      var changes = [];
+      for (var pass = 0; pass < 2 && remaining > 0; pass++) {
+          for (var i = 0; i < contents.length && remaining > 0; i++) {
+              var stack = contents[i];
+              var empty = !stack || stack.getType().isAir();
+              if (pass === 0 ? empty || !stack.isSimilar(product) : !empty) continue;
+              var current = empty ? 0 : stack.getAmount();
+              var added = Math.min(limit - current, remaining);
+              if (added <= 0) continue;
+              var next = product.clone();
+              next.setAmount(current + added);
+              changes.push({slot: i, item: next});
+              remaining -= added;
+          }
+      }
+      if (remaining > 0 || !shopPayment(price * amount, true)) return false;
+      changes.forEach(function(change) { bag.setItem(change.slot, change.item); });
+      return true;
+  }
+
+  function sell(fromBackpack) {
+      var id = menu.getVar("material");
+      var target = id && menu.getItemFromBase(String(id));
+      if (!target || target.getType().isAir()) return false;
+      var source = fromBackpack ? player.getInventory() : inventory;
+      var slots = fromBackpack ? null : menu.getSlots("@");
+      var size = fromBackpack ? source.getStorageContents().length : slots.length;
+      var matched = [];
+      var count = 0;
+      for (var i = 0; i < size; i++) {
+          var slot = fromBackpack ? i : slots[i];
+          var item = source.getItem(slot);
+          if (item && item.isSimilar(target)) {
+              matched.push(slot);
+              count += item.getAmount();
+          }
+      }
+      if (!count || !shopPayment(count * Number(menu.getVar("sell")), false)) return false;
+      matched.forEach(function(slot) { source.clear(slot); });
+      return true;
   }

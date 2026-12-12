@@ -46,6 +46,8 @@ InterMenu provides several built-in placeholders for dynamically fetching data i
     ```
 ---
 
+Conditions, `{kether:...}` and `menu.runKether` require synchronous results. Put delayed actions in `events.open` or `events.post_open`. Each `menu-js` invocation has its own scope. Share values across events using `menu.setVar` and `menu.getVar`.
+
 ## 2. Basic Kether Commands
 
 Provides the most fundamental menu control commands, suitable for simple logic.

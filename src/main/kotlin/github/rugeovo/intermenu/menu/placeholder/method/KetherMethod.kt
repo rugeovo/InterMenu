@@ -1,6 +1,7 @@
 package github.rugeovo.intermenu.menu.placeholder.method
 
 import github.rugeovo.intermenu.menu.ChestMenu
+import github.rugeovo.intermenu.menu.immediateValue
 import github.rugeovo.intermenu.menu.placeholder.PlaceholderContext
 import github.rugeovo.intermenu.menu.placeholder.PlaceholderMethod
 import taboolib.common.platform.function.adaptCommandSender
@@ -29,18 +30,13 @@ object KetherMethod : PlaceholderMethod {
         if (args.isBlank()) return null
         val player = PlaceholderContext.getPlayer() ?: return null
 
+        val session = PlaceholderContext.getMenuInstance() as? ChestMenu
         return try {
-            val chestMenu = PlaceholderContext.getMenuInstance() as? ChestMenu
-            KetherShell.eval(
-                args,
-                options = ScriptOptions(
-                    sender = adaptCommandSender(player),
-                    context = {
-                        chestMenu?.let { set("__chestMenu__", it) }
-                    }
-                )
-            ).join()?.toString()
-        } catch (e: Exception) {
+            val result = session?.scripts?.evaluate(args)
+                ?: KetherShell.eval(args, ScriptOptions(sender = adaptCommandSender(player)))
+            result.immediateValue()?.toString()
+        } catch (error: Exception) {
+            session?.scripts?.report("placeholder", error)
             null
         }
     }

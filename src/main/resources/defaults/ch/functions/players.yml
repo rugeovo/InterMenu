@@ -12,8 +12,8 @@ functions: |-
       if (onlinePlayers && !onlinePlayers.isEmpty()) {
         var iterator = onlinePlayers.iterator()
         while (iterator.hasNext()) {
-          var player = iterator.next()
-          result.push(player.getName())
+          var candidate = iterator.next()
+          if (player.canSee(candidate)) result.push(candidate.getName())
         }
       }
     } catch (e) {

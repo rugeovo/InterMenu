@@ -1,11 +1,5 @@
 package github.rugeovo.intermenu.menu.data
 
-import github.rugeovo.intermenu.config.Config
-
-data class Task(
-    val period: Long? = null,
-    val script: String? = null
-) {
-    val isValid: Boolean
-        get() = period != null && period >= Config.taskMinPeriod && !script.isNullOrBlank()
+data class Task(val period: Long = 0, val script: String = "") {
+    val isValid get() = period > 0 && script.isNotBlank()
 }

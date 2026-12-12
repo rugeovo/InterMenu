@@ -57,7 +57,7 @@ icons:
         tell "Hello, InterMenu!"
         menu close
 ```
-3.  对于新增的菜单文件 (yml) 需要使用 `/intermenu reload` 进行重载。
+3.  新增菜单文件会自动载入。若没有生效，使用 `/intermenu reload` 并查看控制台日志。
 4.  在游戏内输入 `/intermenu open hello` (或者 `/im open hello`)。
 5.  您应该能看到一个带有钻石图标的菜单。点击钻石，您将收到消息 "Hello, InterMenu!" 并关闭菜单。
 

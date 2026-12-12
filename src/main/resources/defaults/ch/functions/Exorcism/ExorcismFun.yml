@@ -57,3 +57,45 @@ functions: |-
 
       return item;
   }
+
+  function extractEnchantments(input, output) {
+      var Storage = Java.type("org.bukkit.inventory.meta.EnchantmentStorageMeta");
+      var source = menu.getFirstSlot(input);
+      var original = menu.getSlotItem(source);
+      if (!original || original.getAmount() !== 1) return false;
+      var item = original.clone();
+      var meta = item.getItemMeta();
+      if (!meta) return false;
+      var stored = meta instanceof Storage;
+      var enchants = stored ? meta.getStoredEnchants() : meta.getEnchants();
+      var free = Java.from(menu.getSlots(output)).filter(function(slot) {
+          var stack = menu.getSlotItem(slot);
+          return slot !== source && (!stack || stack.getType().isAir());
+      });
+      if (enchants.isEmpty() || enchants.size() > free.length) return false;
+
+      var previous = menu.getVar("enchant");
+      var books = [];
+      try {
+          var entries = enchants.entrySet().iterator();
+          while (entries.hasNext()) {
+              var entry = entries.next();
+              var enchant = entry.getKey();
+              var level = Number(entry.getValue());
+              menu.setVar("enchant", enchant.getKey().toString() + ":" + level);
+              var book = menu.getItemStack("enchanted_book");
+              var data = book.getItemMeta();
+              if (book.getAmount() !== 1 || !(data instanceof Storage)) return false;
+              if (data.getStoredEnchants().size() !== 1 || data.getStoredEnchantLevel(enchant) !== level) return false;
+              if (!(stored ? meta.removeStoredEnchant(enchant) : meta.removeEnchant(enchant))) return false;
+              books.push(book);
+          }
+      } finally {
+          if (previous == null) menu.removeVar("enchant");
+          else menu.setVar("enchant", previous);
+      }
+      if (!item.setItemMeta(meta)) return false;
+      menu.setSlotItem(source, item);
+      books.forEach(function(book, index) { menu.setSlotItem(free[index], book); });
+      return true;
+  }

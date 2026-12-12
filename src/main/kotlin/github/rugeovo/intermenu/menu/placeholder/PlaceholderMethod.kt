@@ -11,7 +11,7 @@ package github.rugeovo.intermenu.menu.placeholder
  * - {calc:1+1} - 计算表达式(未来扩展)
  * - {format:text:upper} - 格式化字符串(未来扩展)
  */
-interface PlaceholderMethod {
+fun interface PlaceholderMethod {
     /**
      * 执行占位符方法
      *

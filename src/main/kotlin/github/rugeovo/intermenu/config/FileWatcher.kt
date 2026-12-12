@@ -1,159 +1,154 @@
 package github.rugeovo.intermenu.config
 
-import github.rugeovo.intermenu.config.Lang.send
+import github.rugeovo.intermenu.config.function.FunctionWatcher
 import github.rugeovo.intermenu.config.util.DefaultDemoRelease
-import github.rugeovo.intermenu.config.util.FileExtensions.deepRead
-import github.rugeovo.intermenu.config.util.FileExtensions.unwatch
-import github.rugeovo.intermenu.config.util.FileExtensions.watch
+import github.rugeovo.intermenu.config.util.DirectoryWatcher
 import github.rugeovo.intermenu.config.util.LanguageResources
+import github.rugeovo.intermenu.config.util.YamlDirectory
+import github.rugeovo.intermenu.listener.DynamicCommandRegistry
 import github.rugeovo.intermenu.menu.ChestMenu
 import github.rugeovo.intermenu.menu.CustomMenuHolder
-import github.rugeovo.intermenu.menu.MenuConfig.loadMenuConfig
-import github.rugeovo.intermenu.menu.MenuConfig.menuConfig
+import github.rugeovo.intermenu.menu.MenuConfig
+import github.rugeovo.intermenu.menu.data.Menu
+import github.rugeovo.intermenu.menu.topInventory
 import org.bukkit.Bukkit
-import taboolib.common.platform.function.*
+import taboolib.common.platform.function.getDataFolder
+import taboolib.common.platform.function.submit
+import taboolib.common.platform.function.warning
+import taboolib.common.platform.service.PlatformExecutor
 import taboolib.module.configuration.Configuration
 import java.io.File
-import java.util.concurrent.ConcurrentHashMap
+import java.nio.file.FileSystems
 
-object FileWatcher {
+/** 监听、手动重载共用一条加载路径。所有注册和窗口切换都在服务器线程上执行。 */
+object FileWatcher : AutoCloseable {
+    data class Result(val menus: Int, val failures: Int)
 
-    private val menus = ConcurrentHashMap<String, Configuration>()
-    private val watchedFiles = ConcurrentHashMap<String, File>()  // 跟踪已监听的文件
-
-    private val menusDir: File
-        get() = File(getDataFolder(), Config.menuFolder)
+    private val data get() = getDataFolder().absoluteFile.normalize()
+    private var menus = YamlDirectory(File::nameWithoutExtension, MenuConfig::parse)
+    private var watcher: DirectoryWatcher? = null
+    private var polling: PlatformExecutor.PlatformTask? = null
 
     fun init() {
-        ensureMenusDir()
-        releaseDefaultMenus()
-        loadAndWatchMenus()
-    }
-
-    /**
-     * 重载所有菜单配置
-     *
-     * 注意：此方法不会注销/重新注册已存在的动态命令，以避免并发修改 Brigadier 命令树。
-     * 已注册的命令会自动使用最新的菜单数据。
-     * 如果需要改变命令绑定（添加/删除命令），请重启服务器。
-     *
-     * @return 加载的菜单数量
-     */
-    fun reload(): Int {
-        // 1. 取消所有旧的监听器
-        watchedFiles.values.forEach { it.unwatch() }
-        watchedFiles.clear()
-
-        // 2. 清理旧的菜单数据
-        menus.clear()
-        menuConfig.clear()
-
-        releaseDefaultMenus()
-
-        // 3. 重新加载所有菜单
-        loadAndWatchMenus()
-
-        return menus.size
-    }
-
-    fun getMenu(name: String): Configuration? = menus[name]
-
-    private fun ensureMenusDir() {
-        if (!menusDir.exists()) {
-            menusDir.mkdirs()
-        }
-    }
-
-    private fun releaseDefaultMenus() {
-        try {
-            DefaultDemoRelease.releaseDirectoryIfEmpty(
-                LanguageResources.menuResourcePath(Config.language),
-                menusDir
-            )
-        } catch (e: Exception) {
-            info("&clogs.default_menus_release_failed", "error" to (e.message ?: ""))
-        }
-    }
-
-    private fun loadAndWatchMenus() {
-        menusDir.deepRead("yml").forEach { file ->
-            loadMenu(file)
-            watchMenu(file)
-        }
-    }
-
-    private fun loadMenu(file: File) {
-        val name = file.nameWithoutExtension
-        try {
-            val config = Configuration.loadFromFile(file)
-            menus[name] = config
-            loadMenuConfig(name, config)
-        } catch (e: Exception) {
-            send("fileWatcher.load_failed", console(),
-                "file" to file.name, "error" to (e.message ?: ""))
-        }
-    }
-
-    private fun watchMenu(file: File) {
-        val name = file.nameWithoutExtension
-        watchedFiles[name] = file  // 记录已监听的文件
-        file.watch { changedFile ->
-            if (!changedFile.exists()) {
-                handleMenuDeleted(name, changedFile)
-
-            } else {
-                handleMenuChanged(name, changedFile)
-                menus[name]?.let { config ->
-                    loadMenuConfig(name, config)
-                    // 在 loadMenuConfig 之后刷新已打开的菜单
-                    refreshOpenMenus(name)
-                }
+        load(null, startup = true)
+        polling = submit(period = 3) {
+            try {
+                val changes = watcher?.poll().orEmpty()
+                if (changes.isNotEmpty()) load(changes)
+            } catch (error: Exception) {
+                warning("InterMenu reload failed: ${error.message}")
             }
         }
     }
 
-    private fun handleMenuDeleted(name: String, file: File) {
-        file.unwatch()
-        watchedFiles.remove(name)  // 从跟踪列表中移除
-        menus.remove(name)
-        menuConfig.remove(name)
-        send("fileWatcher.remove_rename", console(), "file" to file.name)
-    }
+    fun reload(): Result = load(null)
 
-    private fun handleMenuChanged(name: String, file: File) {
-        try {
-            menus[name] = Configuration.loadFromFile(file)
-            send("fileWatcher.reload_success", console(), "file" to file.name)
-        } catch (e: Exception) {
-            send("fileWatcher.reload_failed", console(),
-                "file" to file.name, "error" to (e.message ?: ""))
+    fun getMenu(name: String): Configuration? = MenuConfig[name]?.config
+
+    private fun load(changed: Set<File>?, startup: Boolean = false): Result {
+        var failures = 0
+        fun failed(file: File, error: Exception) {
+            failures++
+            warning("InterMenu: $file: ${error.message ?: error.javaClass.simpleName}")
         }
-    }
-
-    /**
-     * 刷新所有已打开的指定菜单
-     *
-     * @param menuId 菜单 ID（文件名）
-     */
-    private fun refreshOpenMenus(menuId: String) {
-        // 获取最新的菜单配置
-        val newMenu = menuConfig[menuId] ?: return
-
-        // 遍历所有在线玩家
-        Bukkit.getOnlinePlayers().forEach { player ->
-            val holder = player.openInventory.topInventory.holder
-            // 检查是否是我们的自定义菜单
-            if (holder is CustomMenuHolder) {
-                val chestMenu = holder.chestMenu
-                // 检查是否是目标菜单
-                if (chestMenu.menu.menuId == menuId) {
-                    // 延迟 1 tick 重新打开菜单，避免并发问题
-                    // 使用新的 Menu 对象创建新的 ChestMenu 实例
-                    submit(delay = 1) {
-                        ChestMenu(player, newMenu).openChestMenu()
-                    }
-                }
+        fun attempt(file: File, block: () -> Unit) {
+            try {
+                block()
+            } catch (error: Exception) {
+                failed(file, error)
             }
         }
+        fun affected(file: File): Boolean = changed == null || changed.any {
+            it.toPath().startsWith(file.toPath()) || file.toPath().startsWith(it.toPath())
+        }
+
+        val settings = data.resolve("config.yml")
+        val anvil = data.resolve("Anvil.yml")
+        val global = affected(settings)
+        if (global && !startup) attempt(settings) {
+            Config.config = settings.bufferedReader().use { Configuration.loadFromReader(it) }
+        }
+        if (affected(anvil) && !startup) attempt(anvil) {
+            AnvilConfig.config = anvil.bufferedReader().use { Configuration.loadFromReader(it) }
+        }
+
+        val language = Config.language
+        val langFile = LanguageResources.langFile(language).absoluteFile.normalize()
+        if (!startup && (global || affected(langFile))) attempt(langFile) { Lang.reload(language) }
+
+        val menuDir = data.resolve(Config.menuFolder).normalize()
+        val functionDir = data.resolve("functions")
+        if (startup) {
+            attempt(menuDir) {
+                DefaultDemoRelease.releaseDirectoryIfEmpty(LanguageResources.menuResourcePath(language), menuDir)
+            }
+            attempt(functionDir) {
+                DefaultDemoRelease.releaseDirectoryIfEmpty(LanguageResources.functionResourcePath(language), functionDir)
+            }
+        }
+
+        if (global || changed.anyDirectory()) {
+            attempt(data) { watch(menuDir, functionDir, langFile.parentFile) }
+        }
+        val updates = if (global) null else changed
+        if (global || affected(functionDir)) attempt(functionDir) {
+            FunctionWatcher.reload(functionDir, updates, ::failed)
+        }
+        if (global || affected(menuDir)) attempt(menuDir) {
+            val previous = MenuConfig.menuConfig
+            val next = menus.load(menuDir, updates, ::failed)
+            MenuConfig.publish(next)
+            DynamicCommandRegistry.sync()
+            if (!startup) refreshViewers(previous, next)
+        }
+        return Result(MenuConfig.menuConfig.size, failures)
+    }
+
+    private fun Set<File>?.anyDirectory() = this?.any { it.isDirectory || !it.extension.equals("yml", true) } == true
+
+    private fun watch(menuDir: File, functionDir: File, langDir: File) {
+        val next = DirectoryWatcher(FileSystems.getDefault().newWatchService())
+        try {
+            next.watch(data, recursive = false)
+            next.watch(langDir, recursive = false)
+            for (dir in listOf(menuDir, functionDir)) {
+                check(dir.isDirectory || dir.mkdirs()) { "Cannot create directory $dir" }
+                next.watch(dir)
+            }
+        } catch (error: Exception) {
+            next.close()
+            throw error
+        }
+        watcher?.close()
+        watcher = next
+    }
+
+    private fun refreshViewers(previous: Map<String, Menu>, next: Map<String, Menu>) {
+        if (previous.isEmpty()) return
+        for (player in Bukkit.getOnlinePlayers()) {
+            val holder = player.topInventory().holder as? CustomMenuHolder ?: continue
+            val session = holder.chestMenu
+            val id = session.menu.menuId
+            val replacement = next[id]
+            if (previous[id] === replacement) continue
+            submit(delay = 1) {
+                // 等待期间玩家可能已经关闭或切换窗口，也可能又发生了一次重载。
+                if (!player.isOnline || player.topInventory().holder !== holder) return@submit
+                if (MenuConfig[id] !== replacement) return@submit
+                if (replacement == null) player.closeInventory()
+                else ChestMenu(player, replacement).openChestMenu(session.vars.toMap())
+            }
+        }
+    }
+
+    override fun close() {
+        polling?.cancel()
+        polling = null
+        watcher?.close()
+        watcher = null
+        menus = YamlDirectory(File::nameWithoutExtension, MenuConfig::parse)
+        MenuConfig.publish(emptyMap())
+        DynamicCommandRegistry.clear()
+        FunctionWatcher.close()
     }
 }

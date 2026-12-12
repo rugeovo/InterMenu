@@ -41,7 +41,7 @@ InterMenu 的主命令为 `/intermenu`，别名为 `/im`。
 重载所有配置文件和菜单文件。
 *   **语法**: `/intermenu reload`
 *   **权限**: `intermenu.reload`
-*   **说明**: 虽然插件支持热重载菜单，但修改 `config.yml` 或 `lang.yml` 后需要使用此命令。
+*   **说明**: 配置支持自动重载。使用此命令可立即重读全部配置，失败详情见控制台。
 
 ## 命令别名
 为了方便使用，您可以直接使用 `/im` 代替 `/intermenu`。

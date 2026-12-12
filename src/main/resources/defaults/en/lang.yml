@@ -6,6 +6,7 @@ plugin:
   enabled: "{prefix} InterMenu enabled successfully!"
   disabled: "{prefix} InterMenu disabled"
   reload_success: "{prefix} &aReload complete! {count} menu configurations reloaded"
+  reload_partial: "{prefix} &eReload encountered {errors} errors. {count} menus available. See the console for details."
 
 # Command Related
 command:
@@ -31,7 +32,7 @@ error:
 # File Watcher
 fileWatcher:
   load_failed: "{prefix} &cFile {file} failed to load: {error}"
-  remove_rename: "{prefix} File {file} has been deleted or renamed and removed from the menu list. If renamed, a manual reload is required!"
+  remove_rename: "{prefix} File {file} has been deleted or renamed and removed from the menu list."
   reload_success: "{prefix} File {file} changed and auto-reloaded!"
   reload_failed: "{prefix} An exception occurred with file {file}: {error}"
 

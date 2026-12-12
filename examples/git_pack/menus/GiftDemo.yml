@@ -1,0 +1,86 @@
+# 第一天已领取，从第二天开始体验。重新执行 /giftdemo 重置进度。
+title: "&f<shift:-8><image:git_pack:gift_pack_menu>"
+layout:
+  - "         "
+  - "   A B   "
+  - "         "
+  - "  C D E  "
+  - "         "
+bindings:
+  commands:
+    - giftdemo
+events:
+  click: |-
+    menu-js """
+      clickEvent.setCancelled(true)
+    """
+  open: |-
+    menu-js """
+      if (!menu.hasVar("step")) menu.setVar("step", 2)
+    """
+  post_open: |-
+    menu-js """
+      var step = Number(menu.getVar("step"))
+      for (var i = 1; i <= 5; i++) {
+        var state = i < step ? "claimed" : i === step ? "unclaimed" : "locked"
+        var item = menu.getItemStack("states." + state)
+        var meta = item.getItemMeta()
+        meta.setDisplayName("§6第 " + i + " 天 §8· " + meta.getDisplayName())
+        item.setItemMeta(meta)
+        menu.setCharItem("ABCDE".charAt(i - 1), item)
+      }
+    """
+states:
+  claimed:
+    material: "craftengine:git_pack:claimed"
+    name: "&7已领取"
+    lore: ["&8点击回顾奖励"]
+  unclaimed:
+    material: "craftengine:git_pack:unclaimed"
+    name: "&a可领取"
+    lore: ["&e点击预览，再点红色徽章模拟领取"]
+  locked:
+    material: "craftengine:git_pack:locked"
+    name: "&c未解锁"
+    lore: ["&7领取前一天的礼包后解锁", "&e点击预览奖励"]
+icons:
+  A:
+    display:
+      material: "craftengine:git_pack:air"
+    actions:
+      left: |-
+        menu-js """
+          menu.open("GiftPreview", {day: 1, step: menu.getVar("step")})
+        """
+  B:
+    display:
+      material: "craftengine:git_pack:air"
+    actions:
+      left: |-
+        menu-js """
+          menu.open("GiftPreview", {day: 2, step: menu.getVar("step")})
+        """
+  C:
+    display:
+      material: "craftengine:git_pack:air"
+    actions:
+      left: |-
+        menu-js """
+          menu.open("GiftPreview", {day: 3, step: menu.getVar("step")})
+        """
+  D:
+    display:
+      material: "craftengine:git_pack:air"
+    actions:
+      left: |-
+        menu-js """
+          menu.open("GiftPreview", {day: 4, step: menu.getVar("step")})
+        """
+  E:
+    display:
+      material: "craftengine:git_pack:air"
+    actions:
+      left: |-
+        menu-js """
+          menu.open("GiftPreview", {day: 5, step: menu.getVar("step")})
+        """

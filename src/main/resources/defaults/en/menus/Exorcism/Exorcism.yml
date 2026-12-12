@@ -47,19 +47,7 @@ icons:
         - ""
         - "&{#2A2A44}[&{#7C4DFF}Left Click&{#2A2A44}] &{#666688}Begin disenchantment ritual"
     actions:
-      all: |-
-        menu-js """
-          var itemSlot = menu.getFirstSlot(config.getString("itemChar"))
-          var item = menu.getSlotItem(itemSlot)
-          var enchants = utils.getItemEnchantments(item)
-          var slots = menu.getSlots(config.getString("enchantingChar"))
-
-          menu.removeVar("enchant")
-          var len = Math.min(slots.length, enchants.length)
-          for (var i = 0; i < len; i++) {
-              menu.setVar("enchant", enchants[i].name + ":" + enchants[i].level)
-              var enchantedBook = menu.getItemStack("enchanted_book")
-              menu.setSlotItem(slots[i],enchantedBook)
-              utils.removeEnchantment(item,enchants[i].name)
-          }
-        """
+      left: |-
+        if check menu-js """utils.extractEnchantments(config.getString("itemChar"), config.getString("enchantingChar"))""" == false then {
+          tell color "&cInsert one enchanted item and leave enough empty slots."
+        }

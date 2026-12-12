@@ -67,7 +67,7 @@ class SuperItemsPlugin : JavaPlugin() {
 
 ### 2. 注册自定义占位符方法 (PlaceholderMethods)
 
-`github.rugeovo.intermenu.menu.PlaceholderMethods` 允许注册类似 `{node:...}` 的自定义带参占位符。
+`github.rugeovo.intermenu.menu.placeholder.PlaceholderMethods` 允许注册类似 `{node:...}` 的自定义带参占位符。
 
 #### 方法说明
 
@@ -79,8 +79,8 @@ class SuperItemsPlugin : JavaPlugin() {
 #### 示例代码
 
 ```kotlin
-import github.rugeovo.intermenu.menu.PlaceholderMethod
-import github.rugeovo.intermenu.menu.PlaceholderMethods
+import github.rugeovo.intermenu.menu.placeholder.PlaceholderMethod
+import github.rugeovo.intermenu.menu.placeholder.PlaceholderMethods
 
 // 定义处理逻辑
 object ReverseMethod : PlaceholderMethod {

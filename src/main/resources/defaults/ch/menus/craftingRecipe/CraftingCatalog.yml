@@ -5,6 +5,10 @@ layout:
   - "#ABCDEFH#"
   - "#########"
 
+events:
+  click: |-
+    menu-js """clickEvent.setCancelled(true)"""
+
 icons:
   "#":
     display:
@@ -15,9 +19,9 @@ icons:
     # 合成布局
     # 注意: 在合成菜单 CraftingMenu 中也要设置对应 materialChar 大小布局
     layout:
-      - "ABC"
-      - "BCD"
-      - "EFA"
+      - "AB "
+      - "B  "
+      - "  A"
     # 合成表中占位的物品
     items:
       "A": "minecraft:diamond"

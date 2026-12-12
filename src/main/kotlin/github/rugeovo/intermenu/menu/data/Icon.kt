@@ -1,20 +1,16 @@
 package github.rugeovo.intermenu.menu.data
 
-import github.rugeovo.intermenu.config.Lang
-import taboolib.library.configuration.ConfigurationSection
+typealias Display = Map<String, Any?>
 
-/**
- * 菜单图标配置
- *
- * @property key 图标标识符，对应 YAML 配置中的键（如 "#"）
- * @property display 显示属性配置
- * @property actions 点击动作配置，可选
- * @property subIcons 子图标列表，根据条件和优先级动态显示
- */
+/** 同一槽位的显示和点击行为必须来自同一次条件选择。 */
+data class IconState(val display: Display, val actions: Actions = emptyMap())
+
 data class Icon(
     val key: Char,
-    val display: ConfigurationSection,
-    val actions: Actions? = null,
+    val defaultState: IconState,
     val subIcons: List<SubIcon> = emptyList(),
-    val cooldown: Double = 0.0
-)
+    val cooldownMillis: Long = 0
+) {
+    fun resolve(matches: (String) -> Boolean): IconState =
+        subIcons.firstOrNull { matches(it.condition) }?.state ?: defaultState
+}

@@ -46,6 +46,8 @@ InterMenu 提供了一些内置占位符，方便在配置中动态获取数据�
     ```
 ---
 
+条件、`{kether:...}` 和 `menu.runKether` 需要即时返回结果。延时动作可以写在 `events.open` 或 `events.post_open` 中。每次 `menu-js` 的变量作用域独立，跨事件共享数据请使用 `menu.setVar` 和 `menu.getVar`。
+
 ## 2. Kether 基础指令
 
 提供了最基础的菜单控制指令，适合简单的逻辑。

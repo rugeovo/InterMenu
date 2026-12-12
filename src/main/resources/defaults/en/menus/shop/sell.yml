@@ -43,29 +43,10 @@ icons:
         - "&{#4A3520}[&{#FF9A3C}Note&{#4A3520}] &{#8C7355}Closing the menu will automatically return unsold non-matching items"
     actions:
       left: |-
-        set price to type double menu-js """
-          var items = menu.getCharItems("@")
-          var material = menu.getVar("material")
-          var sellItem = menu.getItemFromBase(material)
-          var sell = menu.getVar("sell")
-          utils.mergeAndCalculatePrice(items,sellItem,inventory,sell)
-        """
-        if check &price > 0 then {
-          command inline papi "money give %player_name% {{&price}}" as console
-        } else {
-          tell color "&{#4A3520}[&{#FF9A3C}Warning&{#4A3520}] &{#8C7355}You don't have enough items to sell!"
+        if check menu-js "utils.sell(false)" == false then {
+          tell color "&cSale failed. Check items and economy service."
         }
       right: |-
-        set price to type double menu-js """
-          var inv = player.getInventory();
-          var contents = inv.getContents()
-          var material = menu.getVar("material")
-          var sellItem = menu.getItemFromBase(material)
-          var sell = menu.getVar("sell")
-          utils.mergeAndCalculatePrice(contents,sellItem,inv,sell)
-        """
-        if check &price > 0 then {
-          command inline papi "money give %player_name% {{&price}}" as console
-        } else {
-          tell color "&{#4A3520}[&{#FF9A3C}Warning&{#4A3520}] &{#8C7355}You don't have enough items to sell!"
+        if check menu-js "utils.sell(true)" == false then {
+          tell color "&cSale failed. Check items and economy service."
         }

@@ -164,19 +164,24 @@ menu:
   default_material: "STONE" # 默认材质
 ```
 
-### lang.yml
+### 语言与重载
 
-自定义插件消息的语言文件。
+`language: "ch"` 使用 `lang/ch.yml`，`language: "en"` 使用 `lang/en.yml`。菜单 ID 为不含扩展名的文件名，放在不同子目录也要保持唯一。
+
+保存菜单和函数的 `.yml` 文件后会自动重载，命令绑定会同步更新。重载时解析失败的文件会保留最近一次成功加载的版本，具体路径和原因可查控制台。使用 `/im reload` 可重新读取全部配置。
+
+`menu-js` 每次执行都有独立作用域。跨事件的数据请用 `menu.setVar` 和 `menu.getVar`。条件、`{kether:...}` 和 `menu.runKether` 需要即时结果，延时逻辑应放在菜单事件中。
 
 ## 构建
 
-### 构建发行版本
-
-发行版本用于正常使用，不含 TabooLib 本体。
+使用 JDK 21 和仓库中的 Gradle Wrapper。系统无需安装 Gradle。首次构建需要下载依赖。Windows 下使用 `.\gradlew.bat` 替代 `./gradlew`。
 
 ```bash
-./gradlew build
+./gradlew test
+./gradlew clean build
 ```
+
+插件产物在 `build/libs/`，测试报告在 `build/reports/tests/test/index.html`。开发前请阅读 [架构、兼容性与服务端验证](docs/architecture.md)。
 
 ### 构建开发版本
 
@@ -190,8 +195,8 @@ menu:
 
 ## 依赖
 
-- Minecraft 1.8+
-- TabooLib 6.2.4+
+- Bukkit 系服务端，版本说明见[安装文档](docs/intermenu/zh/install.md)
+- TabooLib 6.5.0-816d13a（由构建插件管理）
 - PlaceholderAPI（可选）
 
 ## 许可证

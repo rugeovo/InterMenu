@@ -76,20 +76,8 @@ icons:
         - "&{#4A3520}[&{#FF9A3C}Shift+Left Click&{#4A3520}] &{#8C7355}Confirm payment and purchase"
     actions:
       shift_left: |-
-        set amount to menu-get amount
-        if check &amount != 0 then {
-          set buy to menu-get buy
-          set totalPrice to math * [ &amount &buy ]
-          if check papi %vault_eco_balance% >= &totalPrice then {
-            command inline papi "money take %player_name% {{&totalPrice}}" as console
-            menu-js """
-              var material = menu.getVar("material")
-              var item = menu.getItemFromBase(material,amount)
-              player.getInventory().addItem(item)
-            """
-          } else {
-            tell color inline "&{#4A3520}[&{#FF9A3C}Warning&{#4A3520}] &{#8C7355}You don't have enough coins ({{&totalPrice}}) to purchase!"
-          }
+        if check menu-js "utils.buy()" == false then {
+          tell color "&cPurchase failed. Check balance, inventory space and economy service."
         }
   "E":
     display:

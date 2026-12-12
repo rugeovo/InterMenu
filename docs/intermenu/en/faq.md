@@ -9,8 +9,8 @@ order: 9
 ## Q: I modified the config file, but the menu didn't change. Why?
 A:
 1. Check that you saved the file.
-2. The plugin automatically reloads menu files (`.yml`). `config.yml` and `lang.yml` also support auto-reload; if it didn't take effect, run `/im reload`.
-3. If you renamed a file, it is recommended to manually run `/im reload` to ensure the cache is cleared.
+2. The plugin automatically reloads menu files (`.yml`). `config.yml` and the active language file (`lang/en.yml` or `lang/ch.yml`) also support auto-reload; if it didn't take effect, run `/im reload`.
+3. Renaming a file changes the menu ID. Update any scripts that refer to the old ID.
 
 ## Q: Why is nothing happening when I click an icon?
 A:

@@ -1,0 +1,106 @@
+title: "&f<shift:-8><image:git_pack:reward_preview>"
+layout:
+  - "         "
+  - "       X "
+  - "  ABCDE  "
+  - "    G    "
+  - "    G    "
+events:
+  click: |-
+    menu-js """
+      clickEvent.setCancelled(true)
+    """
+  open: |-
+    menu-js """
+      if (!menu.hasVar("step")) menu.setVar("step", 2)
+    """
+  post_open: |-
+    menu-js """
+      var day = Number(menu.getVar("day")) || 1
+      var step = Number(menu.getVar("step"))
+      for (var i = 0; i < 5; i++) {
+        menu.setCharItem("ABCDE".charAt(i), menu.getItemStack("rewards.day" + day, i))
+      }
+      var state = day < step ? "claimed" : day === step ? "ready" : "locked"
+      menu.setCharItem("G", menu.getItemStack("buttons." + state))
+    """
+buttons:
+  claimed:
+    material: "craftengine:git_pack:air"
+    name: "&7已领取 · 点击返回"
+  locked:
+    material: "craftengine:git_pack:air"
+    name: "&c尚未解锁 · 点击返回"
+  ready:
+    material: "craftengine:git_pack:air"
+    name: "&a点击领取第 {kether:menu-get day} 天礼包"
+    lore: ["&7演示模式，不发放实际物品"]
+icons:
+  X:
+    display:
+      material: "craftengine:git_pack:air"
+      name: "&e返回礼包列表"
+    actions:
+      left: |-
+        menu-js """
+          menu.open("GiftDemo", {step: menu.getVar("step")})
+        """
+  G:
+    display:
+      material: "craftengine:git_pack:air"
+    actions:
+      left: |-
+        menu-js """
+          var step = Number(menu.getVar("step"))
+          if (Number(menu.getVar("day")) === step) {
+            player.sendMessage("§6已模拟领取第 " + step + " 天礼包！")
+            step++
+          }
+          menu.open("GiftDemo", {step: step})
+        """
+  A:
+    display:
+      material: "craftengine:git_pack:air"
+  B:
+    display:
+      material: "craftengine:git_pack:air"
+  C:
+    display:
+      material: "craftengine:git_pack:air"
+  D:
+    display:
+      material: "craftengine:git_pack:air"
+  E:
+    display:
+      material: "craftengine:git_pack:air"
+rewards:
+  day1:
+    - display: {material: bread, amount: 8}
+    - display: {material: torch, amount: 16}
+    - display: {material: oak_log, amount: 12}
+    - display: {material: apple, amount: 4}
+    - display: {material: leather_boots, amount: 1}
+  day2:
+    - display: {material: iron_ingot, amount: 6}
+    - display: {material: coal, amount: 16}
+    - display: {material: iron_pickaxe, amount: 1}
+    - display: {material: cooked_beef, amount: 8}
+    - display: {material: emerald, amount: 2}
+  day3:
+    - display: {material: wheat_seeds, amount: 16}
+    - display: {material: carrot, amount: 12}
+    - display: {material: bone_meal, amount: 16}
+    - display: {material: honey_bottle, amount: 3}
+    - display: {material: golden_apple, amount: 1}
+  day4:
+    - display: {material: compass, amount: 1}
+    - display: {material: spyglass, amount: 1}
+    - display: {material: ender_pearl, amount: 4}
+    - display: {material: experience_bottle, amount: 8}
+    - display: {material: diamond, amount: 3}
+  day5:
+    - display: {material: diamond, amount: 8}
+    - display: {material: emerald, amount: 16}
+    - display: {material: golden_apple, amount: 3}
+    - display: {material: netherite_scrap, amount: 2}
+    - display: {material: totem_of_undying, amount: 1}

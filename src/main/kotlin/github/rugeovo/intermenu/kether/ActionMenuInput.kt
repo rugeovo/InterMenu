@@ -9,7 +9,7 @@ import java.util.concurrent.CompletableFuture
  * menu-input <varName> [default <expr>]
  *
  * 关闭当前菜单，打开铁砧界面让玩家输入文字，
- * 输入结果存入菜单变量后自动重新打开菜单。
+ * 确认后写入菜单变量，脚本可用 menu reopen 重新打开菜单。
  *
  * 使用示例：
  * ```yaml
@@ -42,15 +42,11 @@ class ActionMenuInput(
         @KetherParser(["menu-input"])
         fun parser() = scriptParser {
             val varName = it.nextToken()
-            val defaultAction = try {
-                it.mark()
-                if (it.nextToken() == "default") {
-                    it.nextParsedAction()
-                } else {
-                    it.reset()
-                    null
-                }
-            } catch (e: Exception) {
+            it.mark()
+            val defaultAction = if (it.hasNext() && it.nextToken() == "default") {
+                it.nextParsedAction()
+            } else {
+                it.reset()
                 null
             }
             ActionMenuInput(varName, defaultAction)

@@ -5,6 +5,10 @@ layout:
   - "#ABCDEFH#"
   - "#########"
 
+events:
+  click: |-
+    menu-js """clickEvent.setCancelled(true)"""
+
 icons:
   "#":
     display:
@@ -15,9 +19,9 @@ icons:
     # Crafting layout
     # Note: The corresponding materialChar layout size must also be set in CraftingMenu
     layout:
-      - "ABC"
-      - "BCD"
-      - "EFA"
+      - "AB "
+      - "B  "
+      - "  A"
     # Placeholder items in the crafting grid
     items:
       "A": "minecraft:diamond"

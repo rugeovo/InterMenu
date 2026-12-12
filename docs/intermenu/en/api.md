@@ -67,7 +67,7 @@ class SuperItemsPlugin : JavaPlugin() {
 
 ### 2. Registering Custom Placeholder Methods (PlaceholderMethods)
 
-`github.rugeovo.intermenu.menu.PlaceholderMethods` allows registering custom parameterized placeholders similar to `{node:...}`.
+`github.rugeovo.intermenu.menu.placeholder.PlaceholderMethods` allows registering custom parameterized placeholders similar to `{node:...}`.
 
 #### Method Description
 
@@ -79,8 +79,8 @@ class SuperItemsPlugin : JavaPlugin() {
 #### Example Code
 
 ```kotlin
-import github.rugeovo.intermenu.menu.PlaceholderMethod
-import github.rugeovo.intermenu.menu.PlaceholderMethods
+import github.rugeovo.intermenu.menu.placeholder.PlaceholderMethod
+import github.rugeovo.intermenu.menu.placeholder.PlaceholderMethods
 
 // Define the processing logic
 object ReverseMethod : PlaceholderMethod {

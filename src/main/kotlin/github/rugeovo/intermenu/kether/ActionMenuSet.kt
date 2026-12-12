@@ -23,19 +23,13 @@ class ActionMenuSet(
     private val valueAction: ParsedAction<*>
 ) : ScriptAction<Any>() {
 
-    @Suppress("UNCHECKED_CAST")
     override fun run(frame: ScriptFrame): CompletableFuture<Any> {
         val chestMenu = frame.deepVars()["__chestMenu__"] as? ChestMenu
             ?: return CompletableFuture.completedFuture(Unit)
-        val future = CompletableFuture<Any>()
-        frame.run(valueAction).whenComplete { value, error ->
-            if (error != null) future.completeExceptionally(error)
-            else {
-                chestMenu.vars[key] = value
-                future.complete(value ?: Unit)
-            }
+        return frame.run(valueAction).thenApply { value ->
+            chestMenu.setVariable(key, value)
+            value ?: Unit
         }
-        return future
     }
 
     companion object {

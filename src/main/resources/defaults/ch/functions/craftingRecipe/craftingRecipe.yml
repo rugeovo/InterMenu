@@ -8,26 +8,30 @@ functions: |-
    */
   function convertLayoutToIndexMap(layout, itemMap) {
       var result = {};
-      var flatLayout = Java.from(layout).join('');
-      for (var key in itemMap) {
-          var value = itemMap[key];
-          var index = flatLayout.indexOf(key);
-          while (index !== -1) {
-              var item = menu.getItemFromBase(value);
-              if (item != null){
-                result[index] = item
-              }
-              index = flatLayout.indexOf(key, index + 1);
-          }
+      var rows = Java.from(layout);
+      if (rows.length !== 3 || rows.some(function(row) { return String(row).length !== 3; })) return null;
+      var cells = rows.join('');
+      for (var i = 0; i < cells.length; i++) {
+          var key = cells.charAt(i);
+          if (key === " ") continue;
+          var id = itemMap[key];
+          if (!id) return null;
+          var ingredient = menu.getItemFromBase(id);
+          if (!ingredient || ingredient.getType().isAir()) return null;
+          result[i] = ingredient;
       }
-      return result;
+      return Object.keys(result).length ? result : null;
   }
-  
+
   function openCrafting(menuid,icon,material){
       var layout = config.getStringList("icons."+icon+".layout")
       var itemMap = config.getMap("icons."+icon+".items")
       var product = menu.getItemFromBase(material)
       var requiredItems = utils.convertLayoutToIndexMap(layout,itemMap)
+      if (!requiredItems || !product || product.getType().isAir()) {
+          player.sendMessage("配方或产物无效，无法打开。")
+          return
+      }
       menu.open(menuid,{"product":product,"requiredItems":requiredItems})
   }
   
@@ -35,6 +39,7 @@ functions: |-
     var slots = menu.getSlots("@")
     var requiredItems = menu.getVar("requiredItems")
     var product = menu.getVar("product")
+    if (!requiredItems || !product) return
     for (var i=0;i<slots.length;i++){
         var item = requiredItems[""+i]
         if (item != null){
@@ -52,11 +57,14 @@ functions: |-
       if (!requiredItems || !slots || !inventory || !menu || !product) return false;
       
       // 构建槽位映射并检查
+      if (product.getType().isAir()) return false;
       var requiredSlotMap = {};
       for (var key in requiredItems) {
           var index = parseInt(key);
-          if (index < slots.length) requiredSlotMap[slots[index]] = requiredItems[key];
+          if (String(index) !== String(key) || index < 0 || index >= slots.length || !requiredItems[key]) return false;
+          requiredSlotMap[slots[index]] = requiredItems[key];
       }
+      if (!Object.keys(requiredSlotMap).length) return false;
       
       // 检查所有槽位
       for (var i = 0; i < slots.length; i++) {
@@ -70,11 +78,13 @@ functions: |-
       
       // 检查产物槽
       var productSlot = menu.getFirstSlot(resultChar);
+      var limit = Math.min(product.getMaxStackSize(), inventory.getMaxStackSize());
+      if (productSlot < 0 || product.getAmount() < 1 || product.getAmount() > limit) return false;
       var existing = inventory.getItem(productSlot);
       
       if (existing != null && !existing.getType().isAir()) {
           if (!existing.isSimilar(product)) return false;
-          if (existing.getAmount() + product.getAmount() > 64) return false;
+          if (existing.getAmount() + product.getAmount() > limit) return false;
       }
       
       // 扣减材料

@@ -80,12 +80,13 @@ object PlaceholderContext {
     /**
      * 在指定上下文中执行代码块
      */
-    inline fun <T> with(placeholders: Map<String, String>, config: Configuration? = null, player: Player? = null, menuInstance: Any? = null, block: () -> T): T {
+    fun <T> with(placeholders: Map<String, String>, config: Configuration? = null, player: Player? = null, menuInstance: Any? = null, block: () -> T): T {
+        val previous = context.get()
         set(placeholders, config, player, menuInstance)
         return try {
             block()
         } finally {
-            clear()
+            if (previous == null) clear() else context.set(previous)
         }
     }
 
@@ -128,6 +129,7 @@ object PlaceholderContext {
      * （例如 Kether if-else 块使用 { } 作为代码块边界）
      */
     private fun replaceMethodPlaceholders(text: String): String {
+        if ('{' !in text) return text
         val result = StringBuilder()
         var i = 0
         while (i < text.length) {
@@ -160,6 +162,9 @@ object PlaceholderContext {
         val methodName = text.substring(nameStart, i)
         if (!methodName[0].isLetter() && methodName[0] != '_') return null
 
+        // 未注册的名称可能是 JavaScript 对象字面量，必须保留原文。
+        if (!PlaceholderMethods.hasMethod(methodName)) return null
+
         // 期望 ':'
         if (i >= text.length || text[i] != ':') return null
         i++
@@ -167,12 +172,19 @@ object PlaceholderContext {
         // 解析 args，计数嵌套大括号深度
         val argsStart = i
         var depth = 1
+        var quote: Char? = null
         while (i < text.length && depth > 0) {
-            when (text[i]) {
-                '{' -> depth++
-                '}' -> depth--
+            val char = text[i++]
+            if (quote != null) {
+                if (char == '\\' && i < text.length) i++
+                else if (char == quote) quote = null
+            } else {
+                when (char) {
+                    '"', '\'' -> quote = char
+                    '{' -> depth++
+                    '}' -> depth--
+                }
             }
-            i++
         }
         if (depth != 0) return null
 

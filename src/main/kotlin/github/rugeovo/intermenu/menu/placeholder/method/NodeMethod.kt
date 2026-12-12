@@ -20,20 +20,7 @@ object NodeMethod : PlaceholderMethod {
     override fun execute(args: String): String? {
         if (args.isBlank()) return null
 
-        // 从上下文获取配置对象
-        val config = PlaceholderContext.getConfig() ?: return null
-
-        // 从配置中获取值
-        val value = config.get(args)
-
-        // 转换为字符串
-        return when (value) {
-            null -> null
-            is String -> value
-            is Number -> value.toString()
-            is Boolean -> value.toString()
-            is List<*> -> value.joinToString(", ")
-            else -> value.toString()
-        }
+        val value = PlaceholderContext.getConfig()?.get(args) ?: return null
+        return if (value is List<*>) value.joinToString(", ") else value.toString()
     }
 }

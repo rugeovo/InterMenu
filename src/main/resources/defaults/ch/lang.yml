@@ -6,6 +6,7 @@ plugin:
   enabled: "{prefix} InterMenu 启动完成！"
   disabled: "{prefix} InterMenu 已关闭"
   reload_success: "{prefix} &a重载完成！已重新加载 {count} 个菜单配置"
+  reload_partial: "{prefix} &e重载发现 {errors} 处错误，当前可用菜单 {count} 个。请查看控制台日志。"
 
 # 命令相关
 command:
@@ -31,7 +32,7 @@ error:
 # 文件监听
 fileWatcher:
   load_failed: "{prefix} &c文件 {file} 加载失败: {error}"
-  remove_rename: "{prefix} 文件 {file} 已被删除或重命名，已经从菜单列表中删除，若为重命名则需要手动重载菜单配置！"
+  remove_rename: "{prefix} 文件 {file} 已被删除或重命名，已经从菜单列表中删除！"
   reload_success: "{prefix} 文件 {file} 发生变动已自动重载!"
   reload_failed: "{prefix} 文件 {file} 出现了异常: {error}"
 

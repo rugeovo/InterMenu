@@ -1,0 +1,12 @@
+{
+  "name": "intermenu-field-check",
+  "version": "1.0.0",
+  "private": true,
+  "dependencies": {
+    "mineflayer": "4.39.0",
+    "prismarine-nbt": "2.8.0"
+  },
+  "scripts": {
+    "test": "node paper.js"
+  }
+}

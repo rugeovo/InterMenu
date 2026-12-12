@@ -57,7 +57,7 @@ icons:
         tell "Hello, InterMenu!"
         menu close
 ```
-3.  For newly added menu files (.yml), use `/intermenu reload` to load them.
+3.  New menu files load automatically. Run `/intermenu reload` and check the console if a menu is missing.
 4.  In-game, type `/intermenu open hello` (or `/im open hello`).
 5.  You should see a menu with a diamond icon. Click the diamond — you will receive the message "Hello, InterMenu!" and the menu will close.
 

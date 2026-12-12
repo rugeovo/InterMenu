@@ -1,0 +1,226 @@
+[
+  {
+    "name": "Sell two diamonds",
+    "label": "左键回收菜单中的 2 颗钻石"
+  },
+  {
+    "name": "Sell from inventory",
+    "label": "右键回收背包中的 3 颗钻石"
+  },
+  {
+    "name": "Buy one diamond",
+    "label": "Shift + 左键购买 1 颗钻石"
+  },
+  {
+    "name": "Shop binding",
+    "label": "输入 /shop"
+  },
+  {
+    "name": "Right-click opens sell",
+    "label": "右键点击钻石"
+  },
+  {
+    "name": "Quantity and minimum",
+    "label": "加减按钮与数量下限"
+  },
+  {
+    "name": "Sell return on cancel",
+    "label": "关闭回收窗口"
+  },
+  {
+    "name": "Custom topaz example",
+    "label": "商店的第二个商品"
+  },
+  {
+    "name": "Kether papi in Profile",
+    "label": "直接打开 Profile"
+  },
+  {
+    "name": "Plain title and name placeholders",
+    "label": "在标题和图标名直接写 %player_name%"
+  },
+  {
+    "name": "TPA to other player",
+    "label": "左键点击另一名玩家的头像"
+  },
+  {
+    "name": "PAPI plugin command",
+    "label": "独立执行 papi parse"
+  },
+  {
+    "name": "Console with name",
+    "label": "控制台指定查看对象"
+  },
+  {
+    "name": "Ordinary player cannot open for another",
+    "label": "普通玩家代开菜单"
+  },
+  {
+    "name": "Heads and unused slots",
+    "label": "原版在线列表"
+  },
+  {
+    "name": "Right-click profile",
+    "label": "右键点击另一名玩家的头像"
+  },
+  {
+    "name": "Independent page 2",
+    "label": "两人同时查看列表"
+  },
+  {
+    "name": "Last page empty slot",
+    "label": "末页空位左、右键"
+  },
+  {
+    "name": "Previous page",
+    "label": "上一页"
+  },
+  {
+    "name": "Selected-slot control",
+    "label": "主手快捷栏对照"
+  },
+  {
+    "name": "Material return close",
+    "label": "合成窗口关闭"
+  },
+  {
+    "name": "Material return switch",
+    "label": "合成窗口切换到在线列表"
+  },
+  {
+    "name": "Material return reload",
+    "label": "合成窗口中执行 im reload"
+  },
+  {
+    "name": "CraftingCatalog display",
+    "label": "图鉴与配方预览"
+  },
+  {
+    "name": "Empty craft rejected",
+    "label": "空配方合成"
+  },
+  {
+    "name": "Crafting result",
+    "label": "按图鉴合成黄玉"
+  },
+  {
+    "name": "Exorcism book and boots",
+    "label": "祛魔菜单"
+  },
+  {
+    "name": "Delete with binding closes",
+    "label": "删除带命令绑定的菜单"
+  },
+  {
+    "name": "New route after deletion",
+    "label": "删除后新增其他绑定并手动重载"
+  },
+  {
+    "name": "Delete without binding closes",
+    "label": "对照：删除无命令绑定菜单"
+  },
+  {
+    "name": "Default menus",
+    "label": "首次重载"
+  },
+  {
+    "name": "Live addition",
+    "label": "新增文件并执行绑定命令"
+  },
+  {
+    "name": "Live change",
+    "label": "修改正在查看的菜单"
+  },
+  {
+    "name": "Invalid YAML retains version",
+    "label": "写入错误 YAML"
+  },
+  {
+    "name": "Recovery",
+    "label": "恢复合法 YAML"
+  },
+  {
+    "name": "Rename keeps route",
+    "label": "重命名菜单文件"
+  },
+  {
+    "name": "Item binding",
+    "label": "获取绑定书并右键使用"
+  },
+  {
+    "name": "Shared cooldown",
+    "label": "同字符槽位共用冷却"
+  },
+  {
+    "name": "Delayed open standalone",
+    "label": "延时打开"
+  },
+  {
+    "name": "No delayed overwrite",
+    "label": "延时任务期间打开新菜单"
+  },
+  {
+    "name": "Anvil opens",
+    "label": "切换至铁砧"
+  },
+  {
+    "name": "Anvil confirm",
+    "label": "输入 Field42 并点结果槽"
+  },
+  {
+    "name": "Anvil cancel",
+    "label": "输入新内容后取消"
+  },
+  {
+    "name": "Anvil disconnect and rejoin",
+    "label": "输入过程中断线再进服"
+  },
+  {
+    "name": "Shop balance -50",
+    "label": "允许透支时余额为 -50，尝试购买单价 100 的钻石"
+  },
+  {
+    "name": "Shop balance 0",
+    "label": "允许透支时余额为 0，尝试购买单价 100 的钻石"
+  },
+  {
+    "name": "Shop balance 99",
+    "label": "允许透支时余额为 99，尝试购买单价 100 的钻石"
+  },
+  {
+    "name": "Shop balance 100",
+    "label": "允许透支时余额为 100，尝试购买单价 100 的钻石"
+  },
+  {
+    "name": "Occupied output",
+    "label": "祛魔保留已占用格，连续点击只产出一本书"
+  },
+  {
+    "name": "Read-only catalog",
+    "label": "图鉴空白格不吞物品"
+  },
+  {
+    "name": "Invalid ingredient",
+    "label": "缺失材料不能打开合成"
+  },
+  {
+    "name": "Full output",
+    "label": "祛魔输出格已满时保留物品和附魔"
+  },
+  {
+    "name": "Full backpack",
+    "label": "背包已满时不扣款"
+  },
+  {
+    "name": "Shift purchase replay",
+    "label": "回放三次 Shift 左键（间隔 17、46 毫秒），无图标冷却时只派发和结算一次"
+  },
+  {
+    "name": "Shift purchase later",
+    "label": "连续请求结束后能正常再买一次"
+  },
+  {
+    "name": "Uncapped shift dispatch",
+    "label": "无冷却时单次 Shift 左键发包、事件、动作、扣款和发货各一次"
+  }
+]

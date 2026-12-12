@@ -8,11 +8,12 @@ order: 5
 
 The `config.yml` file is located under `plugins/InterMenu/` and controls the plugin's overall behavior.
 
-> `config.yml` and `lang.yml` support auto-reload; if it does not take effect, run `/im reload`.
+> `config.yml` and `lang/en.yml` or `lang/ch.yml` support auto-reload; if it does not take effect, run `/im reload`.
 
 ## Configuration Reference
 
 ```yaml
+language: "en"  # Use ch for Chinese
 # Task scheduler settings
 task:
   # Minimum task period (unit: ticks, 20 ticks = 1 second)
@@ -34,15 +35,19 @@ menu:
   # When an icon config does not specify a material, this is used as a placeholder.
   # Default: "STONE"
   default_material: "STONE"
+  cooldown_script: ""
+  shift_repeat_gap_ms: 90
 ```
 
-## Language File (lang.yml)
+Some clients repeatedly request a quick move while Shift and the left mouse button are held. On a configured icon, only the first request runs `events.click` and the icon actions when consecutive requests for the same slot arrive less than `menu.shift_repeat_gap_ms` apart. Every repeat extends the sequence. Changing slots, a normal click or opening a new window breaks the sequence. The server cannot observe mouse releases, so very fast deliberate clicks may also merge. Set this value to `0` to disable merging. Icon `cooldown` remains independent.
 
-`lang.yml` contains all plugin notification messages. You can modify them to match your server's style. Supports `&` color codes and Hex colors (e.g., `&#FFFFFF`).
+## Language File (lang/en.yml or lang/ch.yml)
+
+`lang/en.yml` or `lang/ch.yml` contains all plugin notification messages. You can modify them to match your server's style. Supports `&` color codes and Hex colors (e.g., `&#FFFFFF`).
 
 Common items to modify:
 *   `prefix`: Plugin message prefix.
 *   `command.conflict`: Command conflict notification.
 *   `error.*`: Various error messages.
 
-After editing, run `/im reload` for changes to take effect.
+Changes take effect automatically after saving.

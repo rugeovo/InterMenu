@@ -37,12 +37,17 @@ icons:
         name: "{kether:menu-get name}"
     actions:
       left: |-
-        set name to menu-js "utils.getClickedPageItem(config.getString('onlinePlayerChar'))"
-        tell color inline "&{#2A2A44}[&{#7C4DFF}提示&{#2A2A44}] &{#666688}请求已发送给 {{&name}} 玩家"
-        command inline papi "tpa {{&name}} %player_name%" as console
+        menu-js """
+          var target = utils.getClickedPageItem(config.getString("onlinePlayerChar"))
+          var other = target && player.getServer().getPlayerExact(String(target))
+          if (other && player.canSee(other) && !player.equals(other)) player.performCommand("tpa " + other.getName())
+        """
       right: |-
-        set name to menu-js "utils.getClickedPageItem(config.getString('onlinePlayerChar'))"
-        menu open Profile with name &name
+        menu-js """
+          var target = utils.getClickedPageItem(config.getString("onlinePlayerChar"))
+          var other = target && player.getServer().getPlayerExact(String(target))
+          if (other && player.canSee(other)) menu.open("Profile", {name: other.getName()})
+        """
     icons:
       0:
         condition: "check menu-get name == null"

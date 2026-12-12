@@ -9,16 +9,15 @@ import taboolib.module.configuration.Configuration
  */
 object Config {
 
-    @Config("config.yml", autoReload = true)
+    @Config("config.yml")
     lateinit var config: Configuration
-        private set
-
+        internal set
 
     /**
      * 任务最小周期（单位：tick）
      */
     val taskMinPeriod: Long
-        get() = config.getLong("task.min_period", 5L)
+        get() = config.getLong("task.min_period", 5L).coerceAtLeast(1)
 
     /**
      * 菜单文件夹名称
@@ -43,4 +42,8 @@ object Config {
      */
     val cooldownScript: String
         get() = config.getString("menu.cooldown_script", "") ?: ""
+
+    /** 连续 Shift 左键请求的最大间隔。0 表示保留所有输入。 */
+    val shiftRepeatGapMillis: Long
+        get() = config.getLong("menu.shift_repeat_gap_ms", 90L).coerceAtLeast(0L)
 }

@@ -50,7 +50,7 @@ bindings:
 ```
 
 **Notes**:
-*   Command binding changes require a server restart to take effect (hot-reload does not re-register commands).
+*   Saving a menu registers newly bound commands and removes obsolete bindings.
 *   If multiple menus are bound to the same command, a conflict is logged and subsequent bindings are skipped.
 *   Item binding uses a "similarity" check — material and metadata must match exactly.
 
@@ -88,8 +88,7 @@ task:
   period: 20 # Period in ticks, 20 ticks = 1 second. Minimum value is controlled by config.yml.
   script: |-
     # Refresh icon A every second (e.g., to display a countdown)
-    # Note: the Kether 'menu update' command refreshes the entire menu
-    menu update
+    menu update A
 ```
 
 ## 6. Icon Definitions (Icons)

@@ -13,3 +13,5 @@ bin
 
 ### Cursor ###
 .cursor
+
+e2e/node_modules/

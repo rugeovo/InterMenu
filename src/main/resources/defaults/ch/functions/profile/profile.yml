@@ -45,8 +45,8 @@ functions: |-
 
       if (targetName) {
           var Bukkit = Java.type("org.bukkit.Bukkit");
-          var foundPlayer = Bukkit.getPlayer(targetName);
-          if (foundPlayer) targetPlayer = foundPlayer;
+          var foundPlayer = Bukkit.getPlayerExact(String(targetName));
+          if (foundPlayer && player.canSee(foundPlayer)) targetPlayer = foundPlayer;
       }
 
       menu.setVar("name", targetPlayer.getName());
@@ -87,7 +87,7 @@ functions: |-
       menu.setVar("p_pk",          targetPlayer.getStatistic(Stat.PLAYER_KILLS));
       menu.setVar("p_playtime",    Math.floor(ticks / 72000) + "小时 " + Math.floor((ticks % 72000) / 1200) + "分钟");
       menu.setVar("p_mobKills",    targetPlayer.getStatistic(Stat.MOB_KILLS));
-      menu.setVar("p_walkDist",    (Math.floor(targetPlayer.getStatistic(Stat.WALK_ONE_CM) / 100) / 10) + "km");
+      menu.setVar("p_walkDist",    (Math.floor(targetPlayer.getStatistic(Stat.WALK_ONE_CM) / 10000) / 10) + "km");
       menu.setVar("p_damageDealt", Math.floor(targetPlayer.getStatistic(Stat.DAMAGE_DEALT) / 10));
       menu.setVar("p_damageTaken", Math.floor(targetPlayer.getStatistic(Stat.DAMAGE_TAKEN) / 10));
   }

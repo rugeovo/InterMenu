@@ -5,9 +5,9 @@ import taboolib.module.configuration.Configuration
 
 object AnvilConfig {
 
-    @Config("Anvil.yml", autoReload = true)
+    @Config("Anvil.yml")
     lateinit var config: Configuration
-        private set
+        internal set
 
     /** 铁砧窗口标题，支持 & 颜色符和 PlaceholderAPI */
     val title: String

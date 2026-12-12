@@ -44,7 +44,7 @@ icons:
   "B":
     buy: "100"
     sell: "80"
-    material: "craftengine:xukongtaozhuang:void_helmet"
+    material: "craftengine:default:topaz"
     display:
       <<: *display
     actions:

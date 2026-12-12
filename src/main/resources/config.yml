@@ -1,5 +1,5 @@
 # Language Configuration
-language: "en"
+language: "ch"
 
 # Task Configuration
 task:
@@ -13,3 +13,8 @@ menu:
   folder: "menus"
   # Default material when no material is specified
   default_material: "STONE"
+  # Kether script for a repeated click during cooldown. The remaining variable is in seconds.
+  cooldown_script: ""
+  # Merge consecutive Shift-left quick moves on the same locked icon.
+  # Each repeat extends the sequence. Set to 0 to process every request.
+  shift_repeat_gap_ms: 90

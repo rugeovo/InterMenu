@@ -41,7 +41,7 @@ Retrieves the item bound to a menu (used to open the menu on right-click).
 Reloads all configuration files and menu files.
 *   **Syntax**: `/intermenu reload`
 *   **Permission**: `intermenu.reload`
-*   **Note**: Although the plugin supports hot-reloading menus, `config.yml` or `lang.yml` changes require this command to take effect.
+*   **Note**: Files reload automatically. This command rereads all configuration files immediately and logs any errors to the console.
 
 ## Command Aliases
 For convenience, you can use `/im` instead of `/intermenu`.

@@ -12,7 +12,7 @@ This chapter guides you through installing the InterMenu plugin and creating you
 
 Use **Paper 1.21.4 and Java 21**. Folia is unsupported. The first start may download TabooLib libraries.
 
-The starter menus need no other plugins. Open `/imenu` and check the configuration with `/im validate`. To install the full demo pack, set `install_examples: true` before the first start. The shop demo needs Vault and an economy provider.
+The starter menus need no other plugins. Open `/imenu` and check the configuration with `/im validate`. Set `install_examples: true` to add missing demo menus and functions at startup, on config reload or with `/im reload`. Existing files are preserved. Set it back to `false` after installation to keep deleted examples from returning. The shop demo needs Vault and an economy provider.
 
 ## Optional Dependencies (install as needed)
 

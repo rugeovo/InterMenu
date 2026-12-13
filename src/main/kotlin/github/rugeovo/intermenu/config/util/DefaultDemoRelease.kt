@@ -1,6 +1,8 @@
 package github.rugeovo.intermenu.config.util
 
 import java.io.File
+import java.nio.file.Files
+import java.nio.file.LinkOption.NOFOLLOW_LINKS
 import java.util.jar.JarFile
 
 object DefaultDemoRelease {
@@ -14,16 +16,33 @@ object DefaultDemoRelease {
             return
         }
 
-        listResourceFiles(resourceRoot).forEach { resourcePath ->
+        installMissing(resourceRoot, targetDir)
+    }
+
+    // 菜单按文件名注册，函数按相对路径加载。保留移动过的同 ID 菜单。
+    internal fun installMissing(resourceRoot: String, targetDir: File, byMenuId: Boolean = false) {
+        val ids = if (byMenuId) targetDir.walkTopDown()
+            .onEnter { !Files.isSymbolicLink(it.toPath()) }
+            .onFail { _, error -> throw error }
+            .filter { it.isFile && it.extension.equals("yml", ignoreCase = true) }
+            .map { it.nameWithoutExtension }.toSet() else emptySet()
+        val resources = listResourceFiles(resourceRoot)
+        check(resources.isNotEmpty()) { "Missing bundled resources: $resourceRoot" }
+        resources.forEach { resourcePath ->
             val relativePath = resourcePath.removePrefix("$resourceRoot/")
             val targetFile = File(targetDir, relativePath)
-            targetFile.parentFile?.mkdirs()
-            copyResource(resourcePath, targetFile)
+            if (targetFile.nameWithoutExtension in ids) return@forEach
+            var parent = targetFile.parentFile
+            while (parent != null && parent != targetDir) {
+                if (Files.isSymbolicLink(parent.toPath())) return@forEach
+                parent = parent.parentFile
+            }
+            releaseFileIfMissing(resourcePath, targetFile)
         }
     }
 
     fun releaseFileIfMissing(resourcePath: String, targetFile: File) {
-        if (targetFile.exists()) {
+        if (Files.exists(targetFile.toPath(), NOFOLLOW_LINKS)) {
             return
         }
         targetFile.parentFile?.mkdirs()
@@ -32,9 +51,8 @@ object DefaultDemoRelease {
 
     private fun listResourceFiles(resourceRoot: String): List<String> {
         val resourceUrl = DefaultDemoRelease::class.java.classLoader.getResource(resourceRoot)
-            ?: return emptyList()
 
-        return if (resourceUrl.protocol.equals("file", ignoreCase = true)) {
+        return if (resourceUrl != null && resourceUrl.protocol.equals("file", ignoreCase = true)) {
             val rootDir = File(resourceUrl.toURI())
             if (!rootDir.exists()) {
                 emptyList()
@@ -72,9 +90,7 @@ object DefaultDemoRelease {
             ?: error("Default demo resource not found: $resourcePath")
 
         inputStream.use { input ->
-            targetFile.outputStream().use { output ->
-                input.copyTo(output)
-            }
+            Files.copy(input, targetFile.toPath())
         }
     }
 }

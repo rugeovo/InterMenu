@@ -97,7 +97,7 @@
   },
   {
     "name": "Selected-slot control",
-    "label": "主手快捷栏对照"
+    "label": "选中和未选中的快捷栏物品都可放入输入格"
   },
   {
     "name": "Material return close",
@@ -122,6 +122,10 @@
   {
     "name": "Crafting result",
     "label": "按图鉴合成黄玉"
+  },
+  {
+    "name": "Consume source book",
+    "label": "多附魔书消耗原书，重复点击和关窗不多发"
   },
   {
     "name": "Exorcism book and boots",

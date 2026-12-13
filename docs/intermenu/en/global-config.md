@@ -15,7 +15,7 @@ The `config.yml` file is located under `plugins/InterMenu/` and controls the plu
 ```yaml
 config-version: 2
 language: "ch"  # Set to en for English
-install_examples: false  # Set true for the full demo pack in empty folders at startup
+install_examples: false  # Fill missing example files at startup or global reload
 # Task scheduler settings
 task:
   # Minimum task period (unit: ticks, 20 ticks = 1 second)

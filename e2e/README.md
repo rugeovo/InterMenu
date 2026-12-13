@@ -25,7 +25,7 @@ npm test --prefix e2e
 
 ## 结果
 
-[checks.json](checks.json) 包含 74 项检查，覆盖菜单交互、示例、权限、配置验证、清理和公共 API。通过 `-PapiTest` 加载单独编译的 Java 示例与测试插件。API 场景先验证服务发现、取消、变量、物品、重载和会话隔离，再停用示例插件检查自动注销。测试插件仅在隔离服中运行。
+[checks.json](checks.json) 包含 75 项检查，覆盖菜单交互、示例、权限、配置验证、清理和公共 API。通过 `-PapiTest` 加载单独编译的 Java 示例与测试插件。API 场景先验证服务发现、取消、变量、物品、重载和会话隔离，再停用示例插件检查自动注销。测试插件仅在隔离服中运行。
 
 [field.js](field.js) 通过 Mineflayer 操作窗口，用服务端背包数据、经济余额、玩家消息和日志交叉核对。出现失败、漏跑、重复执行或未预期的测试组错误时进程返回非零。无效 YAML、缺失材质和关闭事件异常用例会刻意触发日志，用于验证隔离与清理。报告在 build/reports/field-时间戳 下，包括 index.html、field-cases.json、服务端日志和测试日志。客户端材质贴图和字体效果仍需图形客户端检查。
 
@@ -35,12 +35,13 @@ npm test --prefix e2e
 
 ```powershell
 $env:INTERMENU_LOAD = '100'
+$env:INTERMENU_EXAMPLES = '1'
 $env:INTERMENU_GESTURES = '1'
 $env:INTERMENU_CYCLES = '1'
 node e2e/load.js
 ```
 
-默认使用中文。设置 `$env:INTERMENU_LANGUAGE = "en"` 可验证英文安装。依次接入 10、50、100 个协议客户端，验证默认菜单打开和关闭。启用 `INTERMENU_GESTURES` 后，使用生存模式验证数字键交换、副手、丢弃、双击收集和拖拽，关闭后核对服务端背包。启用循环后，每个客户端通过定时脚本打开 100 次测试菜单，再校验活动窗口为零、任务计数不再增长。`/im info` 显示各操作累计次数和最近最多 256 次采样的 P95（微秒）。这里测的是简化负载，不代表生产服容量。报告在 `build/reports/smoke-时间戳`。
+默认使用中文。设置 `$env:INTERMENU_LANGUAGE = "en"` 可验证英文安装。依次接入 10、50、100 个协议客户端，验证默认菜单打开和关闭。启用 `INTERMENU_EXAMPLES` 后，在负载测试结束时切换到完整演示包，验证自动补齐、手动重载和自定义文件保留。启用 `INTERMENU_GESTURES` 后，使用生存模式验证数字键交换、副手、丢弃、双击收集和拖拽，关闭后核对服务端背包。启用循环后，每个客户端通过定时脚本打开 100 次测试菜单，再校验活动窗口为零、任务计数不再增长。`/im info` 显示各操作累计次数和最近最多 256 次采样的 P95（微秒）。这里测的是简化负载，不代表生产服容量。报告在 `build/reports/smoke-时间戳`。
 
 ## 升级已有菜单
 

@@ -16,6 +16,22 @@ module.exports = async ({
     count,
     transfer,
 }) => {
+    await group('consume enchanted book', async () => {
+        await clear()
+        await cmd('minecraft:give IMFieldA minecraft:enchanted_book[minecraft:stored_enchantments={levels:{"minecraft:unbreaking":2,"minecraft:mending":1}}] 1')
+        await open(a, 'Exorcism')
+        await transfer('enchanted_book', 13)
+        await click(a, 16)
+        const consumed = !item(a, 13) && [37, 38].every(i => item(a, i)?.name === 'enchanted_book')
+        await click(a, 16)
+        const unchanged = !item(a, 13) && !item(a, 39)
+        await close(a)
+        const info = (await cmd('minecraft:data get entity IMFieldA Inventory')).find(l => l.includes('entity data')) || ''
+        verify('Consume source book', consumed && unchanged &&
+            (info.match(/id: "minecraft:enchanted_book"/g) || []).length === 2 &&
+            /unbreaking.?:\s*2/.test(info) && /mending.?:\s*1/.test(info), info.slice(0, 420))
+    })
+
     await group('no output space', async () => {
         await clear()
         await give('dirt', 7)

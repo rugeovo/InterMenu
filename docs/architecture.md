@@ -74,12 +74,12 @@
 | 布局与图标 | 1 至 6 行，每行最多 9 个字符。图标键只能有一个字符，并且需要 display 节点。子图标需要整数优先级、condition 和 display。 |
 | 打开命令 | 玩家和控制台都走 TabooLib 权限检查。控制台必须指定玩家，with 后必须成对写键和值。命令绑定不能占用 im 或 intermenu。 |
 | 变量 | 跨事件使用 menu.setVar / menu.getVar 或 menu-set / menu-get。写入 null 等同删除。JS 全局变量不跨调用保留。 |
-| 重载 | 菜单默认保留打开时的定义，`on-reload: reopen` 会携带原变量重新打开并执行打开脚本，`close` 会关闭窗口。删除菜单会关闭正在显示的对应窗口。默认示例只在启动且目标目录为空时释放。 |
+| 重载 | 菜单默认保留打开时的定义，`on-reload: reopen` 会携带原变量重新打开并执行打开脚本，`close` 会关闭窗口。删除菜单会关闭正在显示的对应窗口。精简菜单仅在启动时向空目录写入。启用 `install_examples` 后，启动或全局重载时按菜单 ID 和函数相对路径补齐示例。 |
 | 物品 | 旧版整数 customModelData 在新版组件中映射到第一个 float。colors 使用 RGB 整数。保留原有物品提供者和占位符扩展入口。 |
 | 物品代码包名 | 新代码使用 `item.provider.ItemProviders`、`item.MenuItemFactory` 和 `item.ItemStackCodec`。旧的 `metrics.ItemBaseProviders`、`metrics.ItemsUtility` 仍可调用。直接依赖 `CustomModelDataValue`、`CustomModelDataStrategy`、`ItemMetaCapabilities` 的扩展需将这三者的导入从 `metrics` 改为 `item.meta` 后重新编译。 |
 | 第三方 Kotlin 代码 | Menu、Icon、SubIcon、Task 等内部模型和 MenuConfig 的返回类型已变化。直接依赖这些类型的扩展需重新编译并核对调用点。 |
 
-现有服主的配置不会被示例覆盖。旧版商店示例若包含 `if (result > 64) result = 640`，请同步修正上限为 64。
+旧版祛魔示例的中英文原始脚本按 SHA-256 匹配。启动时保留同目录 `ExorcismFun.yml.bak` 备份后更新。若备份与原文件不一致则停止迁移并记录错误。自定义文件需手动合并 `extractEnchantments`，确认附魔书成功提取后会清空原件槽位。旧版商店示例若包含 `if (result > 64) result = 640`，请同步修正上限为 64。
 
 ## 验证
 

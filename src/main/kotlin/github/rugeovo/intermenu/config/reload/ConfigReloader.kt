@@ -8,6 +8,7 @@ import github.rugeovo.intermenu.config.Lang
 import github.rugeovo.intermenu.config.function.FunctionLibrary
 import github.rugeovo.intermenu.config.util.DefaultDemoRelease
 import github.rugeovo.intermenu.config.util.LanguageResources
+import github.rugeovo.intermenu.config.util.ExorcismUpgrade
 import github.rugeovo.intermenu.config.yaml.loadYaml
 import github.rugeovo.intermenu.menu.MenuConfig
 import github.rugeovo.intermenu.menu.loading.MenuReloader
@@ -36,15 +37,22 @@ internal class ConfigReloader(private val watch: (File, File, File) -> Unit) {
         }
         val menuDir = data.resolve(Config.menuFolder).normalize()
         val functionDir = data.resolve("functions")
-        if (startup) {
+        if (scope.global && Config.installExamples) {
             failures.attempt(menuDir) {
-                val menus = if (Config.installExamples) LanguageResources.menuResourcePath(language)
-                    else "starter/$language/menus"
-                DefaultDemoRelease.releaseDirectoryIfEmpty(menus, menuDir)
+                DefaultDemoRelease.installMissing(LanguageResources.menuResourcePath(language), menuDir, byMenuId = true)
             }
             failures.attempt(functionDir) {
-                if (Config.installExamples) {
-                    DefaultDemoRelease.releaseDirectoryIfEmpty(LanguageResources.functionResourcePath(language), functionDir)
+                DefaultDemoRelease.installMissing(LanguageResources.functionResourcePath(language), functionDir)
+            }
+        } else if (startup) {
+            failures.attempt(menuDir) {
+                DefaultDemoRelease.releaseDirectoryIfEmpty("starter/$language/menus", menuDir)
+            }
+        }
+        if (startup) {
+            failures.attempt(functionDir) {
+                if (ExorcismUpgrade.apply(functionDir)) {
+                    taboolib.common.platform.function.info("Updated ExorcismFun.yml, previous file saved as ExorcismFun.yml.bak")
                 }
             }
         }

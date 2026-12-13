@@ -94,8 +94,14 @@ functions: |-
           if (previous == null) menu.removeVar("enchant");
           else menu.setVar("enchant", previous);
       }
-      if (!item.setItemMeta(meta)) return false;
-      menu.setSlotItem(source, item);
+      if (stored) {
+          var ItemStack = Java.type("org.bukkit.inventory.ItemStack");
+          var Material = Java.type("org.bukkit.Material");
+          menu.setSlotItem(source, new ItemStack(Material.AIR));
+      } else {
+          if (!item.setItemMeta(meta)) return false;
+          menu.setSlotItem(source, item);
+      }
       books.forEach(function(book, index) { menu.setSlotItem(free[index], book); });
       return true;
   }

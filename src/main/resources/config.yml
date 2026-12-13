@@ -1,7 +1,8 @@
 # Language Configuration
 config-version: 2
 language: "ch"
-# Only used for empty folders at startup. Enable for the full demo pack (shop requires Vault).
+# Add missing demo menus and functions on startup or config reload. Existing files stay intact.
+# Set back to false after installation to keep intentionally deleted examples removed.
 install_examples: false
 
 # Task Configuration

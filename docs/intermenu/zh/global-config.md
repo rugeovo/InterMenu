@@ -15,7 +15,7 @@ order: 5
 ```yaml
 config-version: 2
 language: "ch"  # 内置 ch 和 en
-install_examples: false  # 仅启动时向空目录释放完整示例
+install_examples: false  # 启用时在启动或全局重载时补齐示例，保留已有文件
 # 任务调度配置
 task:
   # 最小任务周期（单位：tick，1秒=20tick）

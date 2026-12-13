@@ -12,7 +12,7 @@ order: 1
 
 仅支持 **Paper 1.21.4 和 Java 21**。未适配 Folia。首次启动可能需要联网下载 TabooLib 运行库。
 
-基础菜单无需其他插件。启动后用 `/imenu` 打开主菜单，用 `/im validate` 检查配置。完整示例需在首次启动前设置 `install_examples: true`。商店示例需要 Vault 和经济提供方。
+基础菜单无需其他插件。启动后用 `/imenu` 打开主菜单，用 `/im validate` 检查配置。设置 `install_examples: true` 后，启动、重载全局配置或执行 `/im reload` 时会补齐缺失的示例菜单和函数，保留已有文件。安装后可设回 `false`，避免下次重载时恢复已删除的示例。商店示例需要 Vault 和经济提供方。
 
 ## 可选依赖（按需安装）
 

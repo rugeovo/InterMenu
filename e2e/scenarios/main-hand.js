@@ -35,7 +35,7 @@ module.exports = async ({
             own2 = await count('stone')
         verify(
             'Selected-slot control',
-            hand1 === 0 && own1 === 4 && hand2 === 4 && own2 === 0,
+            hand1 === 4 && own1 === 0 && hand2 === 4 && own2 === 0,
             `same slot 0: selected=0 inventory/menu ${own1}/${hand1}, selected=8 inventory/menu ${own2}/${hand2}`,
         )
     })

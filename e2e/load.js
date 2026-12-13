@@ -133,6 +133,30 @@ async function test() {
             throw Error('Residual task or session: '+after)
         console.log('CYCLES CLOSED active=0, stable task count',taskCount(after))
     }
+    if (process.env.INTERMENU_EXAMPLES === '1') {
+        const data = path.dirname(menus)
+        const config = path.join(data, 'config.yml')
+        const setting = fs.readFileSync(config, 'utf8')
+        const mainPath = path.join(menus, 'main.yml')
+        const edited = main + '\n# local changes\n'
+        fs.writeFileSync(mainPath, edited)
+        fs.writeFileSync(config, setting.replace(/install_examples:\s*false/, 'install_examples: true'))
+        const shop = path.join(menus, 'shop/shop.yml')
+        const fn = path.join(data, 'functions/shop/shop.yml')
+        await until(() => fs.existsSync(shop) && fs.existsSync(fn), 'Enable example pack on config reload')
+        const local = fs.readFileSync(fn, 'utf8') + '\n# local function\n'
+        fs.writeFileSync(fn, local)
+        fs.unlinkSync(shop)
+        await command('im reload', 1000)
+        const count = dir => fs.readdirSync(dir, {recursive:true}).filter(f => f.endsWith('.yml')).length
+        const expected = process.env.INTERMENU_CYCLES === '1' ? 12 : 11
+        if (!fs.existsSync(shop) || count(menus) !== expected || count(path.join(data, 'functions')) !== 7 ||
+            fs.readFileSync(mainPath, 'utf8') !== edited || fs.readFileSync(fn, 'utf8') !== local)
+            throw Error('Incomplete example pack or overwritten edits')
+        const loaded = await command('im list', 600)
+        if (!loaded.includes('shop') || !loaded.includes('online_players')) throw Error(loaded)
+        console.log('PASS example installation, reload recovery, preserved edits', expected, 'menus, 7 functions')
+    }
     console.log('PASS standalone')
 }
 test().catch(e=>{console.error(e);process.exitCode=1}).finally(async()=>{

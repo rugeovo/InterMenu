@@ -27,6 +27,7 @@ internal class ChestView(private val session: ChestMenu) {
             PlaceholderContext.display(session.menu.title) { it.replacePlaceholder(player) }.colored()
         }
         inventory = buildMenu<Chest>(title) {
+            handLocked(false)
             helper = JSHelper(this, session)
             holder { CustomMenuHolder(it, session) }
             map(*session.menu.layout.toTypedArray())

@@ -42,7 +42,7 @@ icons:
 - 顶栏默认锁定。输入格必须显式配置 `interaction.input-slots`。关闭时框架归还剩余输入物品。不要再手动复制一份物品给玩家。
 - `on-reload` 默认 `keep`，可选 `close`、`reopen`。旧脚本依赖重新打开时，需要明确设置 `reopen`。删除菜单或更改访问权限会关闭旧窗口。
 - 内部表达式只从可信模板解析。脚本中保留 `{node:...}` 读取可信配置，动态值使用 `menu-get`、`papi` 或 JS 绑定变量。
-- 完整演示位于 `src/main/resources/defaults/{ch,en}/`。在隔离服首次启动前设置 `install_examples: true`，仅向空目录释放。已有服请从同一版本配套合并菜单与函数，尤其是交易菜单。商店依赖 Vault 及经济提供方，黄玉示例使用 CraftEngine。
+- 完整演示位于 `src/main/resources/defaults/{ch,en}/`。设置 `install_examples: true` 后，启动、重载全局配置或执行 `/im reload` 时会补齐缺失的示例菜单和函数，保留已有文件。安装后可设回 `false`，避免下次重载时恢复已删除的示例。已有服请从同一版本配套合并菜单与函数，尤其是交易菜单。商店依赖 Vault 及经济提供方，黄玉示例使用 CraftEngine。
 - 默认语言为 `ch`，可改为 `en`。切换语言不会重写已有菜单。详细说明见[迁移指南](docs/architecture.md)、[菜单配置](docs/intermenu/zh/menu-config.md)和[权限节点](docs/intermenu/zh/perms.md)。
 
 ### 统计

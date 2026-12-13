@@ -15,3 +15,6 @@ bin
 .cursor
 
 e2e/node_modules/
+
+# Private copies of optional server plugins
+libs/local/

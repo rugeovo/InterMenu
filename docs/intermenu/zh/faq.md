@@ -12,6 +12,8 @@ A:
 2. 插件会自动重载菜单文件 (`.yml`)。`config.yml` 与 当前语言文件（`lang/ch.yml` 或 `lang/en.yml`） 也支持自动重载；如未生效可执行 `/im reload`。
 3. 重命名会更改菜单 ID，请同步修改引用旧 ID 的脚本。
 
+默认 `on-reload: keep` 保留当前窗口。关闭后重开，或设置 `on-reload: reopen`。运行 `/im validate` 定位被拒绝的修改。
+
 ## Q: 为什么点击图标没有任何反应？
 A:
 1. 检查 `actions` 是否正确配置。
@@ -19,17 +21,8 @@ A:
 3. 检查后台是否有报错，脚本语法错误会导致动作终止。
 
 ## Q: 如何制作一个只展示、不能拿取的菜单？
-A:
-InterMenu 默认**不阻止**点击事件（例如玩家可以点击自己的背包物品）。
-*   若需要禁止所有点击行为，请在 `events.click` 中添加 `clickEvent.setCancelled(true)`。
-    ```YAML
-    events:
-      click: |-
-        menu-js """
-          clickEvent.setCancelled(true)
-        """
-    ```
-*   **注意**：配置在 `icons` 节点下的物品，InterMenu 会**默认阻止**玩家拿取，无需额外配置。
+
+顶栏默认锁定，包括空位。只展示时无需编写取消事件的脚本。仅为需要接收物品的菜单配置 `interaction.input-slots`。玩家背包点击不会触发菜单动作。
 
 ## Q: `menu update` 和 `menu refresh` 到底用哪个？
 A: 

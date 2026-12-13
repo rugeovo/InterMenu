@@ -12,6 +12,8 @@ A:
 2. The plugin automatically reloads menu files (`.yml`). `config.yml` and the active language file (`lang/en.yml` or `lang/ch.yml`) also support auto-reload; if it didn't take effect, run `/im reload`.
 3. Renaming a file changes the menu ID. Update any scripts that refer to the old ID.
 
+The default `on-reload: keep` preserves existing windows. Close and open the menu again or set `on-reload: reopen`. Run `/im validate` to find rejected changes.
+
 ## Q: Why is nothing happening when I click an icon?
 A:
 1. Check that `actions` is configured correctly.
@@ -19,17 +21,8 @@ A:
 3. Check the console for errors — a script syntax error will stop the action from executing.
 
 ## Q: How do I make a display-only menu that players can't take items from?
-A:
-InterMenu **does not block** click events by default (e.g., players can click items in their own inventory).
-*   To block all click behavior, add `clickEvent.setCancelled(true)` in `events.click`:
-    ```YAML
-    events:
-      click: |-
-        menu-js """
-          clickEvent.setCancelled(true)
-        """
-    ```
-*   **Note**: Items configured under the `icons` node are **blocked by default** — players cannot take them, no extra configuration needed.
+
+The top inventory, including empty slots, is locked by default. Display-only menus need no cancellation script. Declare `interaction.input-slots` only for menus that accept items. Clicks in the player inventory do not trigger menu actions.
 
 ## Q: When should I use `menu update` vs. `menu refresh`?
 A:

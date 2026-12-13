@@ -10,10 +10,9 @@ This chapter guides you through installing the InterMenu plugin and creating you
 
 ## Requirements
 
-*   **Server Software**: Spigot, Paper, Purpur, or other mainstream server implementations.
-*   **Game Version**: 1.16+ (1.21+ recommended for the best experience).
-*   **Java Version**: Java 8+ (Java 21 recommended).
-*   **Dependencies**: **None** (the plugin is built on TabooLib, which bundles all required dependencies).
+Use **Paper 1.21.4 and Java 21**. Folia is unsupported. The first start may download TabooLib libraries.
+
+The starter menus need no other plugins. Open `/imenu` and check the configuration with `/im validate`. To install the full demo pack, set `install_examples: true` before the first start. The shop demo needs Vault and an economy provider.
 
 ## Optional Dependencies (install as needed)
 
@@ -25,7 +24,7 @@ This chapter guides you through installing the InterMenu plugin and creating you
 1.  **Download**: Obtain the `InterMenu.jar` file.
 2.  **Install**: Place the jar into your server's `plugins` folder.
 3.  **Start**: Start or restart the server.
-4.  **Verify**: If you see `InterMenu started successfully!` in the console, the installation succeeded.
+4.  Run `/imenu` and check that you can open and close the menu.
 
 ## Quick Start: Your First Menu
 

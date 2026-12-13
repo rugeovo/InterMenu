@@ -1,0 +1,16 @@
+title: "&3Example"
+layout: ["  A   B  "]
+icons:
+  A:
+    cooldown: 1
+    display:
+      material: PAPER
+      name: "&aClick to say hello"
+    actions:
+      left: 'tell "Hello, InterMenu!"'
+  B:
+    display:
+      material: ARROW
+      name: "&eBack to main menu"
+    actions:
+      left: 'menu open main'

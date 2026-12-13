@@ -22,6 +22,11 @@ object PlaceholderMethods {
         methods[name] = method
     }
 
+    internal fun registerOwned(name: String, method: PlaceholderMethod): () -> Unit {
+        require(methods.putIfAbsent(name, method) == null) { "Placeholder already registered: $name" }
+        return { methods.remove(name, method) }
+    }
+
     /**
      * 执行占位符方法
      *

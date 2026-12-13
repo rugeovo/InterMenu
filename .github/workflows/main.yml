@@ -19,8 +19,22 @@ jobs:
           java-version: '21'
       - uses: gradle/actions/setup-gradle@v4
       - run: bash ./gradlew build --no-daemon
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test e2e/test/results.test.js
       - uses: actions/upload-artifact@v4
         with:
           name: InterMenu
           path: build/libs/*.jar
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        with:
+          name: InterMenu-API
+          path: build/api/*-api.jar
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        with:
+          name: InterMenu-Paper-1.21.4
+          path: build/distributions/*.zip
           if-no-files-found: error

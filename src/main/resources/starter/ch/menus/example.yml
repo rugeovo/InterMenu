@@ -1,0 +1,16 @@
+title: "&3交互示例"
+layout: ["  A   B  "]
+icons:
+  A:
+    cooldown: 1
+    display:
+      material: PAPER
+      name: "&a点击发送消息"
+    actions:
+      left: 'tell "你好，InterMenu！"'
+  B:
+    display:
+      material: ARROW
+      name: "&e返回主菜单"
+    actions:
+      left: 'menu open main'

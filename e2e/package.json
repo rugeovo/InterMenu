@@ -3,10 +3,12 @@
   "version": "1.0.0",
   "private": true,
   "dependencies": {
+    "minecraft-protocol": "1.68.0",
     "mineflayer": "4.39.0",
     "prismarine-nbt": "2.8.0"
   },
   "scripts": {
-    "test": "node paper.js"
+    "test": "node paper.js",
+    "smoke": "node load.js"
   }
 }

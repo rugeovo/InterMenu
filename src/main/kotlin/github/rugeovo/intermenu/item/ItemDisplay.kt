@@ -1,8 +1,8 @@
 package github.rugeovo.intermenu.item
 
-import github.rugeovo.intermenu.metrics.CustomModelDataStrategy
-import github.rugeovo.intermenu.metrics.CustomModelDataValue
-import github.rugeovo.intermenu.metrics.ItemMetaCapabilities
+import github.rugeovo.intermenu.item.meta.CustomModelDataStrategy
+import github.rugeovo.intermenu.item.meta.CustomModelDataValue
+import github.rugeovo.intermenu.item.meta.ItemMetaCapabilities
 import org.bukkit.Color
 import org.bukkit.NamespacedKey
 import org.bukkit.enchantments.Enchantment

@@ -13,7 +13,9 @@ order: 5
 ## 配置详解
 
 ```yaml
-language: "en"  # 中文使用 ch
+config-version: 2
+language: "ch"  # 内置 ch 和 en
+install_examples: false  # 仅启动时向空目录释放完整示例
 # 任务调度配置
 task:
   # 最小任务周期（单位：tick，1秒=20tick）

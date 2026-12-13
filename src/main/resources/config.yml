@@ -1,5 +1,8 @@
 # Language Configuration
+config-version: 2
 language: "ch"
+# Only used for empty folders at startup. Enable for the full demo pack (shop requires Vault).
+install_examples: false
 
 # Task Configuration
 task:

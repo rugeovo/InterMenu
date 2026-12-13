@@ -2,10 +2,11 @@ package github.rugeovo.intermenu
 
 import github.rugeovo.intermenu.config.FileWatcher
 import github.rugeovo.intermenu.config.Lang
-import github.rugeovo.intermenu.menu.MenuSessions
+import github.rugeovo.intermenu.integration.ApiLifecycle
 import github.rugeovo.intermenu.menu.placeholder.PlaceholderMethods
 import github.rugeovo.intermenu.menu.placeholder.method.KetherMethod
 import github.rugeovo.intermenu.menu.placeholder.method.NodeMethod
+import github.rugeovo.intermenu.menu.session.MenuSessions
 import github.rugeovo.intermenu.metrics.Metrics
 import org.bukkit.Bukkit
 import taboolib.common.platform.Plugin
@@ -22,6 +23,7 @@ object InterMenu : Plugin() {
         PlaceholderMethods.register("kether", KetherMethod)
         MenuSessions.start()
         FileWatcher.init()
+        ApiLifecycle.start(bukkitPlugin)
         metrics = Metrics(bukkitPlugin, METRICS_ID).apply {
             addCustomChart(Metrics.SingleLineChart("players") { Bukkit.getOnlinePlayers().size })
         }
@@ -32,6 +34,7 @@ object InterMenu : Plugin() {
         try {
             MenuSessions.close()
         } finally {
+            ApiLifecycle.stop()
             metrics?.shutdown()
             metrics = null
             FileWatcher.close()

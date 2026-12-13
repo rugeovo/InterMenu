@@ -1,7 +1,7 @@
 package github.rugeovo.intermenu.menu.placeholder.method
 
 import github.rugeovo.intermenu.menu.ChestMenu
-import github.rugeovo.intermenu.menu.immediateValue
+import github.rugeovo.intermenu.menu.script.immediateValue
 import github.rugeovo.intermenu.menu.placeholder.PlaceholderContext
 import github.rugeovo.intermenu.menu.placeholder.PlaceholderMethod
 import taboolib.common.platform.function.adaptCommandSender

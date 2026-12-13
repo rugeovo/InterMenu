@@ -9,6 +9,7 @@ layout:
 events:
   open: |-
     menu-set amount to type int 1
+    menu-js "utils.selectProduct()"
   click: |-
     menu-js """
       clickEvent.setCancelled(true)

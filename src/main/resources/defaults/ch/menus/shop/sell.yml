@@ -1,4 +1,8 @@
 title: "&{#FFD87A}&l资源回收"
+on-reload: reopen
+interaction:
+  mode: input
+  input-slots: ['@']
 layout:
   - "####A####"
   - "#@@@@@@@#"
@@ -7,6 +11,7 @@ layout:
   - "#@@@@@@@#"
   - "####B####"
 events:
+  open: 'menu-js "utils.selectProduct()"'
   close: |-
     menu-js """
       closeEvent.returnItems(menu.getSlots("@"))

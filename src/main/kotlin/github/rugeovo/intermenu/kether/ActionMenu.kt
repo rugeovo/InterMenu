@@ -3,10 +3,9 @@ package github.rugeovo.intermenu.kether
 import github.rugeovo.intermenu.menu.ChestMenu
 import github.rugeovo.intermenu.menu.CustomMenuHolder
 import github.rugeovo.intermenu.menu.MenuConfig
-import github.rugeovo.intermenu.menu.onServerThread
-import github.rugeovo.intermenu.menu.topInventory
+import github.rugeovo.intermenu.platform.onServerThread
+import github.rugeovo.intermenu.platform.topInventory
 import org.bukkit.entity.Player
-import taboolib.common.platform.function.submit
 import taboolib.library.kether.ParsedAction
 import taboolib.module.kether.*
 import java.util.concurrent.CompletableFuture
@@ -27,6 +26,7 @@ class ActionMenu(
             }
             return resolved.thenCompose {
                 onServerThread {
+                    if (session != null && !session.scripts.owns(frame.script())) return@onServerThread false
                     val menu = value?.let { MenuConfig[it] } ?: return@onServerThread false
                     ChestMenu(player, menu).openChestMenu(variables)
                     true
@@ -34,16 +34,14 @@ class ActionMenu(
             }
         }
         return onServerThread {
+            if (session != null && !session.scripts.owns(frame.script())) return@onServerThread null
             val current = session ?: (player.topInventory().holder as? CustomMenuHolder)?.chestMenu
             when (property) {
-                "close" -> player.closeInventory()
+                "close" -> current?.requestClose()
                 "title" -> return@onServerThread current?.menu?.title
                 "reopen" -> if (current != null) {
-                    val variables = current.vars.toMap()
-                    submit {
-                        val menu = MenuConfig[current.menu.menuId] ?: return@submit
-                        ChestMenu(player, menu).openChestMenu(variables)
-                    }
+                    val menu = MenuConfig[current.menu.menuId] ?: return@onServerThread null
+                    ChestMenu(player, menu).openChestMenu(current.vars.toMap())
                 }
                 "update" -> if (value == null) current?.update() else current?.update(value)
                 "refresh" -> if (value == null) current?.refresh() else current?.refresh(value)

@@ -1,5 +1,25 @@
 [
   {
+    "name": "API service",
+    "label": "第三方服务查询、注册冲突、菜单缺失及打开取消"
+  },
+  {
+    "name": "API menu",
+    "label": "重载后打开第三方内存菜单，显示提供者物品和占位符"
+  },
+  {
+    "name": "API click",
+    "label": "第三方监听点击、取消默认动作并更新会话"
+  },
+  {
+    "name": "API isolation",
+    "label": "延时请求被替代，旧会话无法操作新的同名窗口"
+  },
+  {
+    "name": "API cleanup",
+    "label": "关闭会话并停用示例插件，自动释放扩展"
+  },
+  {
     "name": "Sell two diamonds",
     "label": "左键回收菜单中的 2 颗钻石"
   },
@@ -222,5 +242,57 @@
   {
     "name": "Uncapped shift dispatch",
     "label": "无冷却时单次 Shift 左键发包、事件、动作、扣款和发货各一次"
+  },
+  {
+    "name": "Bottom isolation",
+    "label": "背包与跨库存转移不会触发顶栏脚本或移动物品"
+  },
+  {
+    "name": "Locked blanks",
+    "label": "普通菜单空白槽锁定且物品守恒"
+  },
+  {
+    "name": "Input fallback",
+    "label": "无关闭脚本的显式输入槽也能归还物品"
+  },
+  {
+    "name": "Menu permission",
+    "label": "绑定命令与控制台指定目标共用菜单权限"
+  },
+  {
+    "name": "Click guard",
+    "label": "点击时检查条件"
+  },
+  {
+    "name": "No reentry",
+    "label": "动作执行期间不重入"
+  },
+  {
+    "name": "Cancel delayed action",
+    "label": "关闭后旧动作不能关闭新窗口"
+  },
+  {
+    "name": "Reload keep",
+    "label": "默认重载保留已打开的会话"
+  },
+  {
+    "name": "Tampered offer",
+    "label": "交易忽略外部价格，拒绝缺少商品编号的请求"
+  },
+  {
+    "name": "Admin diagnostics",
+    "label": "管理命令可执行且校验不重开窗口"
+  },
+  {
+    "name": "Reject material",
+    "label": "无效材质保留上次有效菜单并报告路径"
+  },
+  {
+    "name": "Cancel recurring action",
+    "label": "窗口关闭取消周期任务中尚未结束的脚本"
+  },
+  {
+    "name": "Close cleanup",
+    "label": "关闭流程失败时回收物品一次"
   }
 ]

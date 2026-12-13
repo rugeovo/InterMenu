@@ -10,6 +10,9 @@ plugin:
 
 # Command Related
 command:
+  validation: "{prefix} Checked {count} menus, found {errors} errors"
+  info: "{prefix} {count} menus, {active} active windows. Total calls / p95 of the last 256 samples"
+  denied: "{prefix} Missing permission {node}"
   conflict: "{prefix} Command conflict: /{command} is already bound to menu {existingMenuId}, skipping binding to menu {menuId}"
 
 # Task Related

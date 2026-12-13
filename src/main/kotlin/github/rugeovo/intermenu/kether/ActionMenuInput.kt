@@ -30,11 +30,11 @@ class ActionMenuInput(
             ?: return CompletableFuture.completedFuture(null)
 
         if (defaultAction == null) {
-            return chestMenu.openAnvilInput(varName, "").thenApply { null }
+            return chestMenu.openAnvilInput(varName, "", frame.script()).thenApply { null }
         }
 
         return frame.run(defaultAction).thenCompose { defaultText ->
-            chestMenu.openAnvilInput(varName, defaultText?.toString() ?: "").thenApply { null }
+            chestMenu.openAnvilInput(varName, defaultText?.toString() ?: "", frame.script()).thenApply { null }
         }
     }
 

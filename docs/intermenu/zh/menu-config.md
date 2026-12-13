@@ -14,11 +14,38 @@ order: 6
 title: "主菜单 &8Main Menu" # 菜单标题，支持颜色代码
 ```
 
+### 访问控制、重载与输入格
+
+下面的菜单只允许有 `example.deposit` 权限的玩家打开。仅 `@` 两格接收物品。关闭后剩余物品由框架归还。不要在关闭脚本中复制一份再发给玩家。
+
+```yaml
+title: "Deposit"
+permission: example.deposit
+on-reload: keep
+layout: ["   @@ X  "]
+interaction:
+  mode: input
+  input-slots: ["@"]
+icons:
+  X:
+    cooldown: 0.5
+    prevent-reentry: true
+    click-condition: "perm example.deposit"
+    display: {material: BARRIER}
+    actions:
+      left: "menu close"
+```
+
+- 顶栏默认 `locked`。输入字符必须出现在布局中且不能同时用作图标。声明 `input-slots` 即可推断 `input` 模式。
+- `keep` 保留当前菜单定义，函数库仍会全局更新。`close` 关闭窗口，`reopen` 用新定义重开。删除菜单或更改访问权限会关闭旧窗口。
+- `condition` 选择展示状态。`click-condition` 在点击时检查，可以同时用于根图标和子状态。`cooldown` 单位为秒，按会话和图标字符共享。`prevent-reentry` 默认开启，上次动作未完成时忽略该图标的新请求。
+- `bindings.require-tag: true` 要求绑定物品含有由 `/im item` 写入的菜单及索引标记。物品标记不能替代权限判断。
+
 ## 2. 布局 (Layout)
 
 使用字符画定义菜单外观。
 *   每一行代表菜单的一行（最多 6 行）。
-*   每一行必须包含 9 个字符（对应 9 个槽位）。
+*   每一行最多 9 个字符，末尾不足的格子保持锁定。
 *   空格表示该位置为空。
 *   其他字符对应 `icons` 节点下的键。
 
@@ -66,8 +93,8 @@ events:
   
   # 在 refresh 之后、正式打开之前执行
   # 适合做 per-slot 的动态更新（不会被初始 refresh 覆盖）
-  postOpen: |-
-    # 您的脚本逻辑
+  post_open: |-
+    tell "Ready"
 
   
   # 关闭菜单时执行
@@ -75,7 +102,7 @@ events:
     tell "再见!"
     # 可以在这里处理返还物品逻辑，详见 [脚本与高级用法] 章节
   
-  # 点击任意位置时执行
+  # 点击菜单顶栏时执行
   click: |
     menu-js """
       var slot = clickEvent.getSlot();
@@ -83,7 +110,7 @@ events:
     """
 ```
 
-*   `events.click` 只在普通点击时触发，其他复杂操作会被取消。
+*   `events.click` 仅接收顶栏允许的点击。玩家背包内的普通操作不会触发回调，背包向上 Shift 快移、跨栏收集和拖拽受限。
 
 ## 5. 定时任务 (Task)
 
@@ -96,6 +123,8 @@ task:
     # 每秒刷新一次图标 A（例如显示倒计时）
     menu update A
 ```
+
+第一个周期结束后首次执行。任务未完成时跳过下一次调度，连续失败三次停止。关闭窗口时取消任务。
 
 ## 6. 图标定义 (Icons)
 
@@ -146,6 +175,7 @@ icons:
       # 优先级 100：拥有 vip 权限且没有 day 权限
       100:
         condition: all [ perm server.vip not perm day ]
+        click-condition: all [ perm server.vip not perm day ]
         display:
           material: "EMERALD"
           name: "&aVIP 每日礼包"
@@ -153,12 +183,8 @@ icons:
             - "&7点击领取"
         actions:
           all: |-
-            command papi "give %player_name% diamond 1" as console
-            command papi "lp user %player_name% permission settemp day true 1d" as console
-            tell color "&a领取成功!"
-            # 刷新菜单以更新图标状态
-            menu refresh
-      
+            tell "资格校验通过。实际领取请交给奖励插件核验和发放。"
+
       # 优先级 50：拥有 vip 权限
       50:
         condition: perm server.vip

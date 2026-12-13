@@ -1,0 +1,24 @@
+name: InterMenu
+version: '${version}'
+main: github.rugeovo.intermenu.boot.BukkitPlugin
+api-version: '1.21.4'
+folia-supported: false
+authors: [ruge, Star_Xun]
+softdepend: [PlaceholderAPI, CraftEngine, MythicMobs, MMOItems, ItemsAdder, Oraxen, Vault]
+permissions:
+  intermenu.user:
+    default: true
+  intermenu.open:
+    default: op
+  intermenu.open.others:
+    default: op
+  intermenu.open.arguments:
+    default: op
+  intermenu.item:
+    default: op
+  intermenu.reload:
+    default: op
+  intermenu.validate:
+    default: op
+  intermenu.info:
+    default: op

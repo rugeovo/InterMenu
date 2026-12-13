@@ -8,6 +8,8 @@ order: 8
 
 InterMenu not only supports standard Kether scripts but also introduces a powerful JavaScript execution environment (`menu-js`), letting you write menu logic just like writing a plugin.
 
+> JavaScript can call server code through `Java.type`. Run trusted scripts only. Script source expands trusted `{node:...}` and `@icon@` values. Read player input and PAPI values as data via `menu-get`, `papi` or JS variables. External placeholder output is never parsed again as internal expressions. Check permissions, fix command names and validate arguments before console execution. Finish item cleanup synchronously on close.
+
 ## 1. Placeholders
 
 InterMenu provides several built-in placeholders for dynamically fetching data in configurations.

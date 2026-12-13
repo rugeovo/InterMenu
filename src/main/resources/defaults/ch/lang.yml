@@ -10,6 +10,9 @@ plugin:
 
 # 命令相关
 command:
+  validation: "{prefix} 已检查 {count} 个菜单，发现 {errors} 处错误"
+  info: "{prefix} 菜单 {count} 个，活动窗口 {active} 个。下列为累计次数与最近 256 次的 P95 耗时"
+  denied: "{prefix} 缺少权限 {node}"
   conflict: "{prefix} 命令冲突: /{command} 已绑定到菜单 {existingMenuId}，跳过绑定到菜单 {menuId}"
 
 # 任务相关

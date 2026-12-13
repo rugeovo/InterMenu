@@ -1,0 +1,11 @@
+title: "&3Main menu"
+layout: ["    A    "]
+bindings:
+  commands: [imenu]
+icons:
+  A:
+    display:
+      material: COMPASS
+      name: "&bView example"
+    actions:
+      left: 'menu open example'

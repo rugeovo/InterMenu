@@ -1,0 +1,9 @@
+name: InterMenuExample
+main: example.intermenu.InterMenuExample
+version: 1.0.0
+api-version: '1.21.4'
+depend: [InterMenu]
+commands:
+  imdemo:
+    description: Open the InterMenu counter example
+    usage: /imdemo

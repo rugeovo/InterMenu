@@ -1,0 +1,13 @@
+name: InterMenuProbe
+main: probe.ApiProbe
+version: 1.0.0
+api-version: '1.21.4'
+depend: [InterMenu]
+softdepend: [InterMenuExample]
+commands:
+  improbe:
+    description: InterMenu isolated integration checks
+    permission: intermenu.probe
+permissions:
+  intermenu.probe:
+    default: op

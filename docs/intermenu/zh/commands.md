@@ -12,6 +12,12 @@ InterMenu 的主命令为 `/intermenu`，别名为 `/im`。
 
 > **权限提示**：必须先授予 `intermenu.user`，子命令权限才会生效。
 
+## 检查菜单
+
+- `/im validate [菜单ID]` 检查磁盘上的配置并列出错误，不替换正在运行的菜单。无法预判第三方数据或脚本运行结果。
+- `/im list` 列出已加载的菜单。`/im info` 显示活动窗口数和各操作的耗时统计。
+- `/im open` 为其他玩家打开需另授 `intermenu.open.others`。使用 `with` 还需 `intermenu.open.arguments`。目标玩家必须满足菜单的 `permission`。
+
 ## 基础命令
 
 ### 打开菜单

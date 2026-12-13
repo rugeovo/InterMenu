@@ -1,0 +1,10 @@
+title: "InterMenu Demo"
+layout:
+  - "    S    "
+icons:
+  S:
+    display:
+      itembase: "imdemo:counter:star"
+      name: "Count {imdemo:count}"
+    actions:
+      all: 'tell "Fallback action"'

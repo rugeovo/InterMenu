@@ -12,6 +12,12 @@ All commands support Tab completion.
 
 > **Permission Note**: Players must have `intermenu.user` first before sub-command permissions take effect.
 
+## Diagnostics
+
+- `/im validate [menuID]` checks files on disk without replacing loaded menus. It cannot predict third-party data or script results.
+- `/im list` shows loaded menus. `/im info` reports active windows and operation timings.
+- Opening for another player requires `intermenu.open.others`. Using `with` requires `intermenu.open.arguments`. The target player must have the menu's `permission`.
+
 ## Basic Commands
 
 ### Open Menu

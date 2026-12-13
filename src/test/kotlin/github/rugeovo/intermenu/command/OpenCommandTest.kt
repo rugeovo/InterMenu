@@ -7,7 +7,7 @@ import taboolib.common.platform.command.component.CommandBase
 
 /** 使用 TabooLib 的真实命令树，在无服务端环境分发命令。 */
 class OpenCommandTest {
-    private class Sender(var allowed: Boolean = true) : ProxyCommandSender {
+    private class Sender(var allowed: Boolean = true, val extra: MutableSet<String> = mutableSetOf(OTHERS_PERMISSION, ARGUMENTS_PERMISSION)) : ProxyCommandSender {
         override val origin: Any = this
         override val name = "test"
         override var isOp = false
@@ -15,7 +15,7 @@ class OpenCommandTest {
         override fun isOnline() = true
         override fun sendMessage(message: String) { messages.add(message) }
         override fun performCommand(command: String) = false
-        override fun hasPermission(permission: String) = allowed && permission == OPEN_PERMISSION
+        override fun hasPermission(permission: String) = allowed && (permission == OPEN_PERMISSION || permission in extra)
     }
 
     private val sender = Sender()
@@ -36,6 +36,28 @@ class OpenCommandTest {
             "shop" to OpenArguments(null, mapOf("page" to "2")),
             "shop" to OpenArguments("Alex", mapOf("page" to "3", "category" to "food"))
         ), calls)
+    }
+
+    @Test
+    fun `target and variables require independent grants`() {
+        sender.extra.clear()
+        fun dispatch(tail: String) = command.dispatch(sender, "open shop $tail".split(" ").toTypedArray())
+        dispatch("Alex")
+        dispatch("with page 1")
+        assertTrue(calls.isEmpty())
+        dispatch("test")
+        assertEquals(1, calls.size)
+        sender.extra.add(OTHERS_PERMISSION)
+        dispatch("Alex with page 2")
+        assertEquals(1, calls.size)
+        dispatch("Alex")
+        assertEquals(2, calls.size)
+        sender.extra.clear()
+        sender.extra.add(ARGUMENTS_PERMISSION)
+        dispatch("Alex with page 3")
+        assertEquals(2, calls.size)
+        dispatch("with page 3")
+        assertEquals(3, calls.size)
     }
 
     @Test

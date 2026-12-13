@@ -1,6 +1,8 @@
 package github.rugeovo.intermenu.config
 
 import github.rugeovo.intermenu.config.util.LanguageResources
+import github.rugeovo.intermenu.config.yaml.loadYaml
+import github.rugeovo.intermenu.platform.replacePlaceholder
 import org.bukkit.entity.Player
 import taboolib.common.platform.ProxyCommandSender
 import taboolib.common.platform.ProxyPlayer
@@ -11,7 +13,6 @@ import taboolib.module.chat.ComponentText
 import taboolib.module.chat.Components
 import taboolib.module.chat.colored
 import taboolib.module.configuration.Configuration
-import github.rugeovo.intermenu.kether.replacePlaceholder
 
 object Lang {
 
@@ -24,16 +25,17 @@ object Lang {
         LanguageResources.ensureLanguageFile(language)
         val file = LanguageResources.langFile(language)
         val resource = LanguageResources.langResourcePath(language)
-        defaults = requireNotNull(javaClass.classLoader.getResourceAsStream(resource)).use {
+        val bundled = requireNotNull(javaClass.classLoader.getResourceAsStream(resource)).use {
             Configuration.loadFromInputStream(it)
         }
         lang = try {
-            file.bufferedReader().use { Configuration.loadFromReader(it) }
+            file.loadYaml()
         } catch (error: Exception) {
             if (::lang.isInitialized) throw error
             warning("Cannot load $file, using bundled messages: ${error.message}")
-            defaults
+            bundled
         }
+        defaults = bundled
     }
 
     private fun buildMessage(

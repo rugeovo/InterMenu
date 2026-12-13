@@ -1,4 +1,8 @@
 title: "&{#B388FF}Dis&{#7C4DFF}&lenchant Menu"
+on-reload: reopen
+interaction:
+  mode: input
+  input-slots: ['A', '@']
 layout:
   - "#########"
   - "####A##B#"

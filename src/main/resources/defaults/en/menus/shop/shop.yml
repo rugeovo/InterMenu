@@ -38,9 +38,9 @@ icons:
         - "&{#4A3520}[&{#FF9A3C}Right Click&{#4A3520}] &{#8C7355}Open sell menu"
     actions: &actions
       left: |-
-        menu open buy with buy {node:icons.@icon@.buy} with material {node:icons.@icon@.material}
+        menu open buy with product "@icon@"
       right: |-
-        menu open sell with sell {node:icons.@icon@.sell} with material {node:icons.@icon@.material}
+        menu open sell with product "@icon@"
   "B":
     buy: "100"
     sell: "80"

@@ -14,11 +14,38 @@ Each `.yml` file represents an independent menu. The file structure is clean and
 title: "Main Menu &8Main Menu" # Menu title, supports color codes
 ```
 
+### Access, reloads and input slots
+
+Only players with `example.deposit` can open this menu. Only the two `@` slots accept items. The framework returns remaining items on close. Do not give players a second copy in a close script.
+
+```yaml
+title: "Deposit"
+permission: example.deposit
+on-reload: keep
+layout: ["   @@ X  "]
+interaction:
+  mode: input
+  input-slots: ["@"]
+icons:
+  X:
+    cooldown: 0.5
+    prevent-reentry: true
+    click-condition: "perm example.deposit"
+    display: {material: BARRIER}
+    actions:
+      left: "menu close"
+```
+
+- The top inventory defaults to `locked`. Input keys must occur in the layout and cannot also identify icons. The mode defaults to `input` if `input-slots` is present and nonempty.
+- `keep` preserves the open menu definition. Shared functions still reload globally. `close` closes the menu and `reopen` opens its new definition. Removing a menu or changing its access permission closes old windows.
+- `condition` selects a display state. `click-condition` runs on click for both the root icon and the selected state. `cooldown` is in seconds per icon character per session. `prevent-reentry` defaults to true and ignores another click while the action is running.
+- `bindings.require-tag: true` checks the menu and index tag written by `/im item`. Always check permissions separately.
+
 ## 2. Layout
 
 Defines the menu's appearance using ASCII art.
 *   Each line represents one row of the menu (up to 6 rows).
-*   Each line must contain exactly 9 characters (corresponding to 9 slots).
+*   Each row has at most 9 characters. Unused positions stay locked.
 *   A space means that position is empty.
 *   Other characters correspond to keys under the `icons` node.
 
@@ -69,7 +96,7 @@ events:
     tell "Goodbye!"
     # You can handle item return logic here; see the [Scripting & Advanced Usage] chapter
 
-  # Executes when any position is clicked
+  # Runs on accepted top inventory clicks
   click: |
     menu-js """
       var slot = clickEvent.getSlot();
@@ -77,7 +104,7 @@ events:
     """
 ```
 
-*   `events.click` only fires on normal clicks; other complex operations are cancelled.
+*   `events.click` handles accepted top clicks only. The player inventory does not trigger menu callbacks. Shift transfers from below, collect-to-cursor and drag operations are restricted.
 
 ## 5. Scheduled Task (Task)
 
@@ -90,6 +117,8 @@ task:
     # Refresh icon A every second (e.g., to display a countdown)
     menu update A
 ```
+
+The first run follows the first period. A pending run skips the next tick of the schedule. Three consecutive failures stop the task. Closing the window cancels it.
 
 ## 6. Icon Definitions (Icons)
 
@@ -140,6 +169,7 @@ icons:
       # Priority 100: has vip permission but not day permission
       100:
         condition: all [ perm server.vip not perm day ]
+        click-condition: all [ perm server.vip not perm day ]
         display:
           material: "EMERALD"
           name: "&aVIP Daily Gift"
@@ -147,11 +177,7 @@ icons:
             - "&7Click to claim"
         actions:
           all: |-
-            command papi "give %player_name% diamond 1" as console
-            command papi "lp user %player_name% permission settemp day true 1d" as console
-            tell color "&aClaimed successfully!"
-            # Refresh the menu to update the icon state
-            menu refresh
+            tell "Eligible. Use a reward plugin to verify and issue the gift."
 
       # Priority 50: has vip permission
       50:

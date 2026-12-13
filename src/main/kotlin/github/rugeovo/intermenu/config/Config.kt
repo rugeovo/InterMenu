@@ -19,9 +19,10 @@ object Config {
     val taskMinPeriod: Long
         get() = config.getLong("task.min_period", 5L).coerceAtLeast(1)
 
-    /**
-     * 菜单文件夹名称
-     */
+    /** 仅启动且目录为空时，按需安装完整演示。 */
+    val installExamples: Boolean
+        get() = config.getBoolean("install_examples", false)
+
     val menuFolder: String
         get() = config.getString("menu.folder", "menus") ?: "menus"
 

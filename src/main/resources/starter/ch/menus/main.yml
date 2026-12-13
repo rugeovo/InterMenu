@@ -1,0 +1,11 @@
+title: "&3主菜单"
+layout: ["    A    "]
+bindings:
+  commands: [imenu]
+icons:
+  A:
+    display:
+      material: COMPASS
+      name: "&b查看示例"
+    actions:
+      left: 'menu open example'

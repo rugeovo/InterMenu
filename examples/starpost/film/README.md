@@ -2,7 +2,9 @@
 
 ## 安装
 
-目标环境为 Paper 1.21.11、Java 21、支持 menu-js 的 InterMenu 和 CraftEngine。拍摄版不依赖 InterData。
+> 这是历史示例，尚未在当前 Paper 1.21.4 目标环境中复测。部署前请单独核对依赖和资源包版本。
+
+原示例目标环境为 Paper 1.21.11、Java 21、支持 menu-js 的 InterMenu 和 CraftEngine。拍摄版不依赖 InterData。
 压缩包只包含配置及美术音频资源，不包含插件本体。
 
 1. 备份原配置，将压缩包的 plugins 目录合并到服务器根目录。两版共用 CraftEngine/resources/git_pack，已有定制版时先比对差异，只需安装一次。

@@ -1,4 +1,8 @@
 title: "&{#B388FF}祛&{#7C4DFF}&l魔菜单"
+on-reload: reopen
+interaction:
+  mode: input
+  input-slots: ['A', '@']
 layout:
   - "#########"
   - "####A##B#"

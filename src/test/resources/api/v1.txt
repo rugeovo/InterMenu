@@ -1,0 +1,118 @@
+public interface InterMenuAPI {
+  public static java.util.Optional<InterMenuAPI> get();
+  public abstract int getApiVersion();
+  public abstract java.util.Set<java.lang.String> getMenuIds();
+  public abstract java.util.Optional<MenuInfo> getMenu(java.lang.String);
+  public abstract java.util.Optional<MenuSession> getSession(org.bukkit.entity.Player);
+  public default java.util.concurrent.CompletableFuture<OpenResult> openMenu(org.bukkit.entity.Player, java.lang.String);
+  public abstract java.util.concurrent.CompletableFuture<OpenResult> openMenu(org.bukkit.entity.Player, java.lang.String, java.util.Map<java.lang.String, ?>);
+  public abstract extension.Registration registerMenu(org.bukkit.plugin.Plugin, java.lang.String, java.lang.String);
+  public abstract extension.Registration registerItemProvider(org.bukkit.plugin.Plugin, java.lang.String, extension.ItemProvider);
+  public abstract extension.Registration registerPlaceholder(org.bukkit.plugin.Plugin, java.lang.String, extension.PlaceholderResolver);
+  public abstract java.util.Optional<org.bukkit.inventory.ItemStack> getItem(java.lang.String, org.bukkit.entity.Player);
+}
+public final class MenuInfo {
+  public MenuInfo(java.lang.String, java.lang.String, java.util.List<java.lang.String>, java.util.List<java.lang.String>);
+  public java.lang.String getId();
+  public java.lang.String getTitle();
+  public java.util.List<java.lang.String> getLayout();
+  public java.util.List<java.lang.String> getCommands();
+}
+public interface MenuSession {
+  public abstract java.util.UUID getPlayerId();
+  public abstract java.lang.String getMenuId();
+  public abstract boolean isActive();
+  public abstract java.util.Map<java.lang.String, java.lang.Object> getVariables();
+  public abstract java.util.Optional<java.lang.Object> getVariable(java.lang.String);
+  public abstract boolean setVariable(java.lang.String, java.lang.Object);
+  public abstract boolean refresh();
+  public abstract boolean refresh(int);
+  public abstract boolean refresh(char);
+  public abstract boolean update();
+  public abstract boolean update(int);
+  public abstract boolean update(char);
+  public abstract boolean close();
+}
+public final class OpenResult$Status extends java.lang.Enum<OpenResult$Status> {
+  public static final OpenResult$Status OPENED;
+  public static final OpenResult$Status MENU_NOT_FOUND;
+  public static final OpenResult$Status PLAYER_OFFLINE;
+  public static final OpenResult$Status CANCELLED;
+  public static final OpenResult$Status SUPERSEDED;
+  public static final OpenResult$Status DISABLED;
+  public static final OpenResult$Status FAILED;
+  public static OpenResult$Status[] values();
+  public static OpenResult$Status valueOf(java.lang.String);
+}
+public final class OpenResult {
+  public static OpenResult opened(MenuSession);
+  public static OpenResult rejected(OpenResult$Status);
+  public OpenResult$Status getStatus();
+  public boolean isOpened();
+  public java.util.Optional<MenuSession> getSession();
+}
+public final class event.MenuClickEvent extends org.bukkit.event.Event implements org.bukkit.event.Cancellable {
+  public event.MenuClickEvent(org.bukkit.entity.Player, MenuSession, int, java.lang.Character, org.bukkit.event.inventory.ClickType, org.bukkit.event.inventory.InventoryAction);
+  public org.bukkit.entity.Player getPlayer();
+  public MenuSession getSession();
+  public int getRawSlot();
+  public java.lang.Character getIcon();
+  public org.bukkit.event.inventory.ClickType getClick();
+  public org.bukkit.event.inventory.InventoryAction getAction();
+  public boolean isCancelled();
+  public void setCancelled(boolean);
+  public org.bukkit.event.HandlerList getHandlers();
+  public static org.bukkit.event.HandlerList getHandlerList();
+}
+public final class event.MenuCloseEvent extends org.bukkit.event.Event {
+  public event.MenuCloseEvent(org.bukkit.entity.Player, java.lang.String, java.util.Map<java.lang.String, java.lang.Object>, boolean);
+  public org.bukkit.entity.Player getPlayer();
+  public java.lang.String getMenuId();
+  public java.util.Map<java.lang.String, java.lang.Object> getVariables();
+  public boolean isSwitchingToInput();
+  public org.bukkit.event.HandlerList getHandlers();
+  public static org.bukkit.event.HandlerList getHandlerList();
+}
+public final class event.MenuOpenEvent extends org.bukkit.event.Event {
+  public event.MenuOpenEvent(org.bukkit.entity.Player, MenuSession);
+  public org.bukkit.entity.Player getPlayer();
+  public MenuSession getSession();
+  public org.bukkit.event.HandlerList getHandlers();
+  public static org.bukkit.event.HandlerList getHandlerList();
+}
+public final class event.MenuPreOpenEvent extends org.bukkit.event.Event implements org.bukkit.event.Cancellable {
+  public event.MenuPreOpenEvent(org.bukkit.entity.Player, java.lang.String, java.util.Map<java.lang.String, java.lang.Object>);
+  public org.bukkit.entity.Player getPlayer();
+  public java.lang.String getMenuId();
+  public java.util.Map<java.lang.String, java.lang.Object> getVariables();
+  public boolean isCancelled();
+  public void setCancelled(boolean);
+  public org.bukkit.event.HandlerList getHandlers();
+  public static org.bukkit.event.HandlerList getHandlerList();
+}
+public final class event.MenusReloadedEvent extends org.bukkit.event.Event {
+  public event.MenusReloadedEvent(java.util.Set<java.lang.String>, java.util.Set<java.lang.String>, java.util.Set<java.lang.String>);
+  public java.util.Set<java.lang.String> getAdded();
+  public java.util.Set<java.lang.String> getUpdated();
+  public java.util.Set<java.lang.String> getRemoved();
+  public org.bukkit.event.HandlerList getHandlers();
+  public static org.bukkit.event.HandlerList getHandlerList();
+}
+public interface extension.ItemProvider {
+  public abstract org.bukkit.inventory.ItemStack getItem(java.lang.String, org.bukkit.entity.Player);
+}
+public final class extension.PlaceholderRequest {
+  public extension.PlaceholderRequest(java.lang.String, org.bukkit.entity.Player, java.lang.String, java.lang.Character, java.util.Map<java.lang.String, ?>);
+  public java.lang.String getArguments();
+  public java.util.Optional<org.bukkit.entity.Player> getPlayer();
+  public java.util.Optional<java.lang.String> getMenuId();
+  public java.util.Optional<java.lang.Character> getIcon();
+  public java.util.Map<java.lang.String, java.lang.Object> getVariables();
+}
+public interface extension.PlaceholderResolver {
+  public abstract java.lang.String resolve(extension.PlaceholderRequest);
+}
+public interface extension.Registration extends java.lang.AutoCloseable {
+  public abstract java.lang.String getKey();
+  public abstract void close();
+}

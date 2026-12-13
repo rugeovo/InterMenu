@@ -2,48 +2,132 @@ title: "&f<shift:-8><image:git_pack:reward_preview>"
 layout:
   - "         "
   - "       X "
-  - "  ABCDE  "
+  - " LABCDER "
   - "    G    "
-  - "    G    "
+  - "         "
 events:
   click: |-
     menu-js """
       clickEvent.setCancelled(true)
     """
   open: |-
+    menu-set mailRecord to idata get player starpost.v1.progress
     menu-js """
-      if (!menu.hasVar("step")) menu.setVar("step", 2)
+      var raw = menu.getVar("mailRecord")
+      var record = raw == null ? {count: 0, date: -1} : JSON.parse(String(raw))
+      var today = Math.floor((Date.now() + 28800000) / 86400000)
+      var waiting = record.date >= today
+      menu.setVar("step", record.count + 1)
+      menu.setVar("waiting", waiting ? 1 : 0)
+      menu.setVar("unlock", waiting ? "北京时间零点后继续签收" : "请先签收前一天的礼物")
+      if (!menu.hasVar("day")) menu.setVar("day", 1)
+      var rewards = menu.getItemStacks("rewards.day" + menu.getVar("day"))
+      menu.setVar("total", rewards.length)
+      var pages = Math.max(1, Math.ceil(rewards.length / 5))
+      var page = Number(menu.getVar("rewardPage")) || 1
+      menu.setVar("rewards", rewards)
+      menu.setVar("pages", pages)
+      menu.setVar("rewardPage", Math.max(1, Math.min(page, pages)))
     """
   post_open: |-
     menu-js """
+      var cue = menu.hasVar("flipped") ? "git_pack:starpost.turn" : "git_pack:starpost.letter"
+      player.playSound(player.getLocation(), cue, 0.75, 1.0)
       var day = Number(menu.getVar("day")) || 1
       var step = Number(menu.getVar("step"))
+      var rewards = menu.getVar("rewards")
+      var start = (Number(menu.getVar("rewardPage")) - 1) * 5
       for (var i = 0; i < 5; i++) {
-        menu.setCharItem("ABCDE".charAt(i), menu.getItemStack("rewards.day" + day, i))
+        var item = start + i < rewards.length ? rewards[start + i] : menu.getItemStack("buttons.empty")
+        menu.setCharItem("ABCDE".charAt(i), item)
       }
-      var state = day < step ? "claimed" : day === step ? "ready" : "locked"
+      if (Number(menu.getVar("pages")) === 1) {
+        menu.setCharItem("L", menu.getItemStack("buttons.empty"))
+        menu.setCharItem("R", menu.getItemStack("buttons.empty"))
+      }
+      var state = day < step ? "claimed" : day === step && Number(menu.getVar("waiting")) === 0 ? "ready" : "locked"
       menu.setCharItem("G", menu.getItemStack("buttons." + state))
     """
 buttons:
+  empty:
+    material: "craftengine:git_pack:air"
+    hideTooltip: true
   claimed:
     material: "craftengine:git_pack:air"
-    name: "&7已领取 · 点击返回"
+    name: "&{#FFCB78}✦  &{#BAF7FF}&l已&{#A8D9FF}&l盖&{#95BBFF}&l邮&{#839DFF}&l戳"
+    lore:
+      - "&{#8997BA}  第 {kether:menu-get day} 天  /  &{#FFCB78}{kether:menu-get total} 项礼物"
+      - ""
+      - "&{#D9E1F4}  这封信已经签收。"
+      - ""
+      - "&{#FFCB78}  左键  &{#8997BA}›  &{#FFF3D3}返回邮册"
   locked:
     material: "craftengine:git_pack:air"
-    name: "&c尚未解锁 · 点击返回"
+    name: "&{#FFCB78}✦  &{#FFD4B3}&l信&{#FFB9A9}&l封&{#FF9D9F}&l未&{#FF8295}&l启"
+    lore:
+      - "&{#8997BA}  第 {kether:menu-get day} 天  /  &{#FFCB78}{kether:menu-get total} 项礼物"
+      - ""
+      - "&{#D9E1F4}  {kether:menu-get unlock}"
+      - ""
+      - "&{#FFCB78}  左键  &{#8997BA}›  &{#FFF3D3}返回邮册"
   ready:
     material: "craftengine:git_pack:air"
-    name: "&a点击领取第 {kether:menu-get day} 天礼包"
-    lore: ["&7演示模式，不发放实际物品"]
+    name: "&{#FFCB78}✦  &{#C5FFCE}&l签&{#9CF4CD}&l收&{#72EACC}&l礼&{#49DFCB}&l物"
+    lore:
+      - "&{#8997BA}  第 {kether:menu-get day} 天  /  &{#FFCB78}{kether:menu-get total} 项礼物"
+      - ""
+      - "&{#D9E1F4}  签收后，全部礼物放入背包。"
+      - ""
+      - "&{#FFCB78}  左键  &{#8997BA}›  &{#FFF3D3}盖上星印"
 icons:
-  X:
+  L:
     display:
       material: "craftengine:git_pack:air"
-      name: "&e返回礼包列表"
+      name: "&{#FFCB78}✦  &{#BAF7FF}&l上&{#9ECAFF}&l一&{#839DFF}&l页"
+      lore:
+        - "&{#8997BA}  第 {kether:menu-get day} 天  /  &{#FFCB78}{kether:menu-get total} 项礼物"
+        - ""
+        - "&{#D9E1F4}  当前页   &{#87EBD9}{kether:menu-get rewardPage} / {kether:menu-get pages}"
+        - "&{#FFCB78}  左键  &{#8997BA}›  &{#FFF3D3}翻到上一页"
     actions:
       left: |-
         menu-js """
-          menu.open("GiftDemo", {step: menu.getVar("step")})
+          var pages = Number(menu.getVar("pages"))
+          if (pages > 1) {
+            var target = (Number(menu.getVar("rewardPage")) - 1 + pages - 1) % pages + 1
+            menu.open("GiftPreview", {day: menu.getVar("day"), rewardPage: target, flipped: 1})
+          }
+        """
+  R:
+    display:
+      material: "craftengine:git_pack:air"
+      name: "&{#FFCB78}✦  &{#BAF7FF}&l下&{#9ECAFF}&l一&{#839DFF}&l页"
+      lore:
+        - "&{#8997BA}  第 {kether:menu-get day} 天  /  &{#FFCB78}{kether:menu-get total} 项礼物"
+        - ""
+        - "&{#D9E1F4}  当前页   &{#87EBD9}{kether:menu-get rewardPage} / {kether:menu-get pages}"
+        - "&{#FFCB78}  左键  &{#8997BA}›  &{#FFF3D3}翻到下一页"
+    actions:
+      left: |-
+        menu-js """
+          var pages = Number(menu.getVar("pages"))
+          if (pages > 1) {
+            var target = (Number(menu.getVar("rewardPage")) - 1 + 1) % pages + 1
+            menu.open("GiftPreview", {day: menu.getVar("day"), rewardPage: target, flipped: 1})
+          }
+        """
+  X:
+    display:
+      material: "craftengine:git_pack:air"
+      name: "&{#FFCB78}✦  &{#FFF1AB}&l返&{#FFD492}&l回&{#FFB678}&l邮&{#FF995F}&l册"
+      lore:
+        - "&{#8997BA}  第 {kether:menu-get day} 天  /  &{#FFCB78}{kether:menu-get total} 项礼物"
+        - ""
+        - "&{#FFCB78}  左键  &{#8997BA}›  &{#FFF3D3}收起信件"
+    actions:
+      left: |-
+        menu-js """
+          menu.open("GiftDemo", {page: Math.ceil(Number(menu.getVar("day")) / 5), arrival: "back"})
         """
   G:
     display:
@@ -51,12 +135,119 @@ icons:
     actions:
       left: |-
         menu-js """
-          var step = Number(menu.getVar("step"))
-          if (Number(menu.getVar("day")) === step) {
-            player.sendMessage("§6已模拟领取第 " + step + " 天礼包！")
-            step++
-          }
-          menu.open("GiftDemo", {step: step})
+          (function () {
+            var day = Number(menu.getVar("day"))
+            var page = Math.ceil(day / 5)
+            var key = "starpost.v1.claim." + day
+            var prefix = "§6✦ §e星穹邮局  §8›  §f"
+            function sound(id) {
+              if (player.isOnline()) player.playSound(player.getLocation(), "git_pack:starpost." + id, 0.8, 1.0)
+            }
+            function tell(text) {
+              if (text === full || text.indexOf("§c") === 0) sound("notice")
+              if (player.isOnline()) player.sendMessage(prefix + text)
+            }
+            function back() {
+              if (player.isOnline() && player.getOpenInventory().getTopInventory().equals(inventory)) {
+                menu.open("GiftDemo", {page: page})
+              }
+            }
+            if (menu.hasVar("sending")) return
+            if (day !== Number(menu.getVar("step")) || Number(menu.getVar("waiting")) === 1) {
+              sound(day < Number(menu.getVar("step")) ? "back" : "notice")
+              back()
+              return
+            }
+            var data = menu.runKether("idata-api player")
+            var rewards = menu.getVar("rewards")
+            var entries = config.getMapList("rewards.day" + day)
+            if (!data || !rewards || !rewards.length || entries.length !== rewards.length) {
+              tell("§c信件暂不可用，请联系管理员。")
+              return
+            }
+            for (var i = 0; i < rewards.length; i++) {
+              var id = String(entries[i].display.material)
+              if (id.indexOf("craftengine:git_pack:starpost_") !== 0 || !menu.getItemFromBase(id) ||
+                  rewards[i].getType().isAir() || rewards[i].getAmount() > rewards[i].getMaxStackSize()) {
+                tell("§c礼物尚未备齐，请联系管理员。")
+                return
+              }
+            }
+            // 在背包快照中先合并同类物品，再填空位。全部放得下才提交。
+            function pack() {
+              var slots = player.getInventory().getStorageContents()
+              for (var i = 0; i < rewards.length; i++) {
+                var item = rewards[i].clone()
+                var left = item.getAmount()
+                for (var j = 0; j < slots.length && left > 0; j++) {
+                  var old = slots[j]
+                  if (!old || !old.isSimilar(item)) continue
+                  var n = Math.min(left, old.getMaxStackSize() - old.getAmount())
+                  if (n <= 0) continue
+                  var stack = old.clone()
+                  stack.setAmount(old.getAmount() + n)
+                  slots[j] = stack
+                  left -= n
+                }
+                if (left === 0) continue
+                for (var k = 0; k < slots.length; k++) {
+                  if (!slots[k] || slots[k].getType().isAir()) break
+                }
+                if (k === slots.length) return null
+                item.setAmount(left)
+                slots[k] = item
+              }
+              return slots
+            }
+            var full = "§c背包空间不足，请整理后再签收。"
+            if (!pack()) { tell(full); return }
+            menu.setVar("sending", 1)
+            function review() {
+              player.getServer().getLogger().warning("[Starpost] Check " + player.getUniqueId() + " " + key)
+              tell("§c签收记录待核对，请联系管理员。")
+            }
+            function fail() {
+              menu.removeVar("sending")
+              tell("§c邮局暂时繁忙，请稍后重试。")
+            }
+            data.done(data.get("starpost.v1.progress"), function (raw, error) {
+              if (error != null) { fail(); return }
+              var rec = raw == null ? {count: 0, date: -1} : JSON.parse(String(raw))
+              var today = Math.floor((Date.now() + 28800000) / 86400000)
+              if (day !== rec.count + 1 || rec.date >= today || day < 1 || day > 10) {
+                back()
+                return
+              }
+              if (!player.isOnline()) return
+              data.done(data.create(key, "integer", String(today)), function (won, error) {
+                if (error != null) { fail(); return }
+                if (String(won) !== "true") {
+                  tell("这封信已在处理中，请稍后查看邮册。")
+                  back()
+                  return
+                }
+                var slots = player.isOnline() ? pack() : null
+                if (!slots) {
+                  data.done(data.remove(key), function (removed, error) {
+                    if (error != null || String(removed) !== "true") { review(); return }
+                    menu.removeVar("sending")
+                    tell(full)
+                  })
+                  return
+                }
+                try {
+                  player.getInventory().setStorageContents(slots)
+                  var progress = JSON.stringify({count: day, date: today})
+                  data.done(data.set("starpost.v1.progress", "json", progress), function (saved, error) {
+                    if (error != null) { review(); return }
+                    sound(day === 10 ? "complete" : "claim")
+                    tell("第 §e" + day + " §f天的礼物已放入背包。§b" + (day === 10 ? "十封信已全部签收！" : "明日再会！"))
+                    back()
+                  })
+                } catch (e) { review() }
+              })
+            })
+          })()
         """
   A:
     display:
@@ -75,32 +266,293 @@ icons:
       material: "craftengine:git_pack:air"
 rewards:
   day1:
-    - display: {material: bread, amount: 8}
-    - display: {material: torch, amount: 16}
-    - display: {material: oak_log, amount: 12}
-    - display: {material: apple, amount: 4}
-    - display: {material: leather_boots, amount: 1}
+    - display: &cheese_1
+        material: "craftengine:git_pack:starpost_cheese"
+        amount: 1
+        name: "&{#FFCB78}✦  &{#FFF1AB}&l奶&{#FF995F}&l酪"
+        lore:
+          - "&{#8997BA}  星穹邮局  /  &{#FFF1AB}田园食笺"
+          - ""
+          - "&{#D9E1F4}  牧场的晨光，藏在金黄的切面里。"
+          - ""
+          - "&{#FFCB78}  ◆  &{#FFF3D3}随信附赠  &{#87EBD9}× 1"
+    - display: &sweet_berries_1
+        material: "craftengine:git_pack:starpost_sweet_berries"
+        amount: 1
+        name: "&{#FFCB78}✦  &{#FFF1AB}&l甜&{#FFC585}&l浆&{#FF995F}&l果"
+        lore:
+          - "&{#8997BA}  星穹邮局  /  &{#FFF1AB}田园食笺"
+          - ""
+          - "&{#D9E1F4}  摘自林间小径，指尖还留着莓香。"
+          - ""
+          - "&{#FFCB78}  ◆  &{#FFF3D3}随信附赠  &{#87EBD9}× 1"
+    - display: &iron_shovel_1
+        material: "craftengine:git_pack:starpost_iron_shovel"
+        amount: 1
+        name: "&{#FFCB78}✦  &{#C5FFCE}&l铁&{#49DFCB}&l锹"
+        lore:
+          - "&{#8997BA}  星穹邮局  /  &{#C5FFCE}工坊器具"
+          - ""
+          - "&{#D9E1F4}  铲尖还带着河岸的红泥。"
+          - ""
+          - "&{#FFCB78}  ◆  &{#FFF3D3}随信附赠  &{#87EBD9}× 1"
+    - display: &shears_1
+        material: "craftengine:git_pack:starpost_shears"
+        amount: 1
+        name: "&{#FFCB78}✦  &{#C5FFCE}&l剪&{#49DFCB}&l刀"
+        lore:
+          - "&{#8997BA}  星穹邮局  /  &{#C5FFCE}工坊器具"
+          - ""
+          - "&{#D9E1F4}  咔嚓一声，羊毛落成一朵云。"
+          - ""
+          - "&{#FFCB78}  ◆  &{#FFF3D3}随信附赠  &{#87EBD9}× 1"
+    - display: &gold_nuggets_1
+        material: "craftengine:git_pack:starpost_gold_nuggets"
+        amount: 1
+        name: "&{#FFCB78}✦  &{#F2CAFF}&l金&{#A794FF}&l粒"
+        lore:
+          - "&{#8997BA}  星穹邮局  /  &{#F2CAFF}矿脉珍藏"
+          - ""
+          - "&{#D9E1F4}  溪水淘尽细沙，留下点点金光。"
+          - ""
+          - "&{#FFCB78}  ◆  &{#FFF3D3}随信附赠  &{#87EBD9}× 1"
   day2:
-    - display: {material: iron_ingot, amount: 6}
-    - display: {material: coal, amount: 16}
-    - display: {material: iron_pickaxe, amount: 1}
-    - display: {material: cooked_beef, amount: 8}
-    - display: {material: emerald, amount: 2}
+    - display: &lapis_pickaxe_1
+        material: "craftengine:git_pack:starpost_lapis_pickaxe"
+        amount: 1
+        name: "&{#FFCB78}✦  &{#C5FFCE}&l青&{#9CF4CD}&l金&{#72EACC}&l石&{#49DFCB}&l镐"
+        lore:
+          - "&{#8997BA}  星穹邮局  /  &{#C5FFCE}工坊器具"
+          - ""
+          - "&{#D9E1F4}  镐柄上的蓝纹，描着矿道的走向。"
+          - ""
+          - "&{#FFCB78}  ◆  &{#FFF3D3}随信附赠  &{#87EBD9}× 1"
+    - display: &miners_lantern_1
+        material: "craftengine:git_pack:starpost_miners_lantern"
+        amount: 1
+        name: "&{#FFCB78}✦  &{#C5FFCE}&l矿&{#9CF4CD}&l工&{#72EACC}&l提&{#49DFCB}&l灯"
+        lore:
+          - "&{#8997BA}  星穹邮局  /  &{#C5FFCE}工坊器具"
+          - ""
+          - "&{#D9E1F4}  灯芯里，守着一小簇日光。"
+          - ""
+          - "&{#FFCB78}  ◆  &{#FFF3D3}随信附赠  &{#87EBD9}× 1"
+    - display: &prospecting_hammer_1
+        material: "craftengine:git_pack:starpost_prospecting_hammer"
+        amount: 1
+        name: "&{#FFCB78}✦  &{#C5FFCE}&l勘&{#87EFCC}&l探&{#49DFCB}&l锤"
+        lore:
+          - "&{#8997BA}  星穹邮局  /  &{#C5FFCE}工坊器具"
+          - ""
+          - "&{#D9E1F4}  轻敲三下，听岩层深处的回声。"
+          - ""
+          - "&{#FFCB78}  ◆  &{#FFF3D3}随信附赠  &{#87EBD9}× 1"
+    - display: &hematite_1
+        material: "craftengine:git_pack:starpost_hematite"
+        amount: 1
+        name: "&{#FFCB78}✦  &{#F2CAFF}&l赤&{#CCAFFF}&l铁&{#A794FF}&l矿"
+        lore:
+          - "&{#8997BA}  星穹邮局  /  &{#F2CAFF}矿脉珍藏"
+          - ""
+          - "&{#D9E1F4}  赤红的纹路，像炉中未熄的炭。"
+          - ""
+          - "&{#FFCB78}  ◆  &{#FFF3D3}随信附赠  &{#87EBD9}× 1"
+    - display: &malachite_1
+        material: "craftengine:git_pack:starpost_malachite"
+        amount: 1
+        name: "&{#FFCB78}✦  &{#F2CAFF}&l孔&{#CCAFFF}&l雀&{#A794FF}&l石"
+        lore:
+          - "&{#8997BA}  星穹邮局  /  &{#F2CAFF}矿脉珍藏"
+          - ""
+          - "&{#D9E1F4}  一圈一圈，藏着森林的年轮。"
+          - ""
+          - "&{#FFCB78}  ◆  &{#FFF3D3}随信附赠  &{#87EBD9}× 1"
+    - display: *gold_nuggets_1
+    - display: &amethyst_cluster_1
+        material: "craftengine:git_pack:starpost_amethyst_cluster"
+        amount: 1
+        name: "&{#FFCB78}✦  &{#F2CAFF}&l紫&{#CCAFFF}&l晶&{#A794FF}&l簇"
+        lore:
+          - "&{#8997BA}  星穹邮局  /  &{#F2CAFF}矿脉珍藏"
+          - ""
+          - "&{#D9E1F4}  迎着月光，能听见细微的和弦。"
+          - ""
+          - "&{#FFCB78}  ◆  &{#FFF3D3}随信附赠  &{#87EBD9}× 1"
+    - display: &abyss_crystal_1
+        material: "craftengine:git_pack:starpost_abyss_crystal"
+        amount: 1
+        name: "&{#FFCB78}✦  &{#F2CAFF}&l深&{#D9B8FF}&l渊&{#C0A6FF}&l水&{#A794FF}&l晶"
+        lore:
+          - "&{#8997BA}  星穹邮局  /  &{#F2CAFF}矿脉珍藏"
+          - ""
+          - "&{#D9E1F4}  越是黑暗，晶心的蓝光越亮。"
+          - ""
+          - "&{#FFCB78}  ◆  &{#FFF3D3}随信附赠  &{#87EBD9}× 1"
   day3:
-    - display: {material: wheat_seeds, amount: 16}
-    - display: {material: carrot, amount: 12}
-    - display: {material: bone_meal, amount: 16}
-    - display: {material: honey_bottle, amount: 3}
-    - display: {material: golden_apple, amount: 1}
+    - display: &honey_pie_1
+        material: "craftengine:git_pack:starpost_honey_pie"
+        amount: 1
+        name: "&{#FFCB78}✦  &{#FFF1AB}&l蜂&{#FFC585}&l蜜&{#FF995F}&l派"
+        lore:
+          - "&{#8997BA}  星穹邮局  /  &{#FFF1AB}田园食笺"
+          - ""
+          - "&{#D9E1F4}  酥皮一裂，蜂蜜便流了出来。"
+          - ""
+          - "&{#FFCB78}  ◆  &{#FFF3D3}随信附赠  &{#87EBD9}× 1"
+    - display: &roasted_drumstick_1
+        material: "craftengine:git_pack:starpost_roasted_drumstick"
+        amount: 1
+        name: "&{#FFCB78}✦  &{#FFF1AB}&l烤&{#FFC585}&l鸡&{#FF995F}&l腿"
+        lore:
+          - "&{#8997BA}  星穹邮局  /  &{#FFF1AB}田园食笺"
+          - ""
+          - "&{#D9E1F4}  炭火烤得焦脆，撒了点迷迭香。"
+          - ""
+          - "&{#FFCB78}  ◆  &{#FFF3D3}随信附赠  &{#87EBD9}× 1"
+    - display: &golden_apple_1
+        material: "craftengine:git_pack:starpost_golden_apple"
+        amount: 1
+        name: "&{#FFCB78}✦  &{#FFF1AB}&l金&{#FFC585}&l苹&{#FF995F}&l果"
+        lore:
+          - "&{#8997BA}  星穹邮局  /  &{#FFF1AB}田园食笺"
+          - ""
+          - "&{#D9E1F4}  薄薄的金箔下，果肉清甜。"
+          - ""
+          - "&{#FFCB78}  ◆  &{#FFF3D3}随信附赠  &{#87EBD9}× 1"
+    - display: &healing_potion_1
+        material: "craftengine:git_pack:starpost_healing_potion"
+        amount: 1
+        name: "&{#FFCB78}✦  &{#BAF7FF}&l治&{#A8D9FF}&l疗&{#95BBFF}&l药&{#839DFF}&l水"
+        lore:
+          - "&{#8997BA}  星穹邮局  /  &{#BAF7FF}远行珍物"
+          - ""
+          - "&{#D9E1F4}  轻摇瓶身，浮起一圈玫瑰色泡沫。"
+          - ""
+          - "&{#FFCB78}  ◆  &{#FFF3D3}随信附赠  &{#87EBD9}× 1"
+    - display: &homeward_compass_1
+        material: "craftengine:git_pack:starpost_homeward_compass"
+        amount: 1
+        name: "&{#FFCB78}✦  &{#BAF7FF}&l归&{#A8D9FF}&l乡&{#95BBFF}&l罗&{#839DFF}&l盘"
+        lore:
+          - "&{#8997BA}  星穹邮局  /  &{#BAF7FF}远行珍物"
+          - ""
+          - "&{#D9E1F4}  走得再远，指针也认得家门。"
+          - ""
+          - "&{#FFCB78}  ◆  &{#FFF3D3}随信附赠  &{#87EBD9}× 1"
+    - display: *sweet_berries_1
   day4:
-    - display: {material: compass, amount: 1}
-    - display: {material: spyglass, amount: 1}
-    - display: {material: ender_pearl, amount: 4}
-    - display: {material: experience_bottle, amount: 8}
-    - display: {material: diamond, amount: 3}
+    - display: *amethyst_cluster_1
+    - display: *abyss_crystal_1
+    - display: &lunar_scroll_1
+        material: "craftengine:git_pack:starpost_lunar_scroll"
+        amount: 1
+        name: "&{#FFCB78}✦  &{#BAF7FF}&l月&{#A8D9FF}&l光&{#95BBFF}&l卷&{#839DFF}&l轴"
+        lore:
+          - "&{#8997BA}  星穹邮局  /  &{#BAF7FF}远行珍物"
+          - ""
+          - "&{#D9E1F4}  墨迹要等到月升才会显现。"
+          - ""
+          - "&{#FFCB78}  ◆  &{#FFF3D3}随信附赠  &{#87EBD9}× 1"
+    - display: &talisman_1
+        material: "craftengine:git_pack:starpost_talisman"
+        amount: 1
+        name: "&{#FFCB78}✦  &{#BAF7FF}&l护&{#839DFF}&l符"
+        lore:
+          - "&{#8997BA}  星穹邮局  /  &{#BAF7FF}远行珍物"
+          - ""
+          - "&{#D9E1F4}  背面刻着一句小小的平安祝词。"
+          - ""
+          - "&{#FFCB78}  ◆  &{#FFF3D3}随信附赠  &{#87EBD9}× 1"
+    - display: &amethyst_staff_1
+        material: "craftengine:git_pack:starpost_amethyst_staff"
+        amount: 1
+        name: "&{#FFCB78}✦  &{#FFD4B3}&l紫&{#FFB9A9}&l晶&{#FF9D9F}&l法&{#FF8295}&l杖"
+        lore:
+          - "&{#8997BA}  星穹邮局  /  &{#FFD4B3}星辉遗珍"
+          - ""
+          - "&{#D9E1F4}  杖顶的紫晶，映着昨夜的星云。"
+          - ""
+          - "&{#FFCB78}  ◆  &{#FFF3D3}随信附赠  &{#87EBD9}× 1"
   day5:
-    - display: {material: diamond, amount: 8}
-    - display: {material: emerald, amount: 16}
-    - display: {material: golden_apple, amount: 3}
-    - display: {material: netherite_scrap, amount: 2}
-    - display: {material: totem_of_undying, amount: 1}
+    - display: *homeward_compass_1
+    - display: *healing_potion_1
+    - display: &star_key_1
+        material: "craftengine:git_pack:starpost_star_key"
+        amount: 1
+        name: "&{#FFCB78}✦  &{#BAF7FF}&l星&{#A8D9FF}&l辰&{#95BBFF}&l钥&{#839DFF}&l匙"
+        lore:
+          - "&{#8997BA}  星穹邮局  /  &{#BAF7FF}远行珍物"
+          - ""
+          - "&{#D9E1F4}  钥齿恰好吻合天上的北斗七星。"
+          - ""
+          - "&{#FFCB78}  ◆  &{#FFF3D3}随信附赠  &{#87EBD9}× 1"
+    - display: &crescent_axe_1
+        material: "craftengine:git_pack:starpost_crescent_axe"
+        amount: 1
+        name: "&{#FFCB78}✦  &{#FFD4B3}&l新&{#FFABA4}&l月&{#FF8295}&l斧"
+        lore:
+          - "&{#8997BA}  星穹邮局  /  &{#FFD4B3}星辉遗珍"
+          - ""
+          - "&{#D9E1F4}  弧光如钩，映出一弯新月。"
+          - ""
+          - "&{#FFCB78}  ◆  &{#FFF3D3}随信附赠  &{#87EBD9}× 1"
+    - display: &duskflame_bow_1
+        material: "craftengine:git_pack:starpost_duskflame_bow"
+        amount: 1
+        name: "&{#FFCB78}✦  &{#FFD4B3}&l暮&{#FFABA4}&l焰&{#FF8295}&l弓"
+        lore:
+          - "&{#8997BA}  星穹邮局  /  &{#FFD4B3}星辉遗珍"
+          - ""
+          - "&{#D9E1F4}  弓弦微颤，暮色中飞出几点流火。"
+          - ""
+          - "&{#FFCB78}  ◆  &{#FFF3D3}随信附赠  &{#87EBD9}× 1"
+    - display: &tidal_trident_1
+        material: "craftengine:git_pack:starpost_tidal_trident"
+        amount: 1
+        name: "&{#FFCB78}✦  &{#FFD4B3}&l潮&{#FFC0AC}&l汐&{#FFABA4}&l三&{#FF969C}&l叉&{#FF8295}&l戟"
+        lore:
+          - "&{#8997BA}  星穹邮局  /  &{#FFD4B3}星辉遗珍"
+          - ""
+          - "&{#D9E1F4}  潮声退去，银蓝的水纹仍在流动。"
+          - ""
+          - "&{#FFCB78}  ◆  &{#FFF3D3}随信附赠  &{#87EBD9}× 1"
+    - display: *amethyst_staff_1
+  day6:
+    - display: *cheese_1
+    - display: *honey_pie_1
+    - display: *roasted_drumstick_1
+    - display: *sweet_berries_1
+    - display: *golden_apple_1
+  day7:
+    - display: *iron_shovel_1
+    - display: *shears_1
+    - display: *lapis_pickaxe_1
+    - display: *miners_lantern_1
+    - display: *prospecting_hammer_1
+  day8:
+    - display: *gold_nuggets_1
+    - display: *hematite_1
+    - display: *malachite_1
+    - display: *amethyst_cluster_1
+    - display: *abyss_crystal_1
+  day9:
+    - display: *healing_potion_1
+    - display: *homeward_compass_1
+    - display: *lunar_scroll_1
+    - display: *talisman_1
+    - display: *star_key_1
+  day10:
+    - display: *crescent_axe_1
+    - display: *duskflame_bow_1
+    - display: *tidal_trident_1
+    - display: *amethyst_staff_1
+    - display: &star_key_2
+        material: "craftengine:git_pack:starpost_star_key"
+        amount: 2
+        name: "&{#FFCB78}✦  &{#BAF7FF}&l星&{#A8D9FF}&l辰&{#95BBFF}&l钥&{#839DFF}&l匙"
+        lore:
+          - "&{#8997BA}  星穹邮局  /  &{#BAF7FF}远行珍物"
+          - ""
+          - "&{#D9E1F4}  钥齿恰好吻合天上的北斗七星。"
+          - ""
+          - "&{#FFCB78}  ◆  &{#FFF3D3}随信附赠  &{#87EBD9}× 2"

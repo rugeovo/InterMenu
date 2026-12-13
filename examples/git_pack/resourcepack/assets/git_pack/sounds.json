@@ -1,0 +1,37 @@
+{
+  "starpost.open": {
+    "sounds": [
+      "git_pack:starpost/open"
+    ]
+  },
+  "starpost.turn": {
+    "sounds": [
+      "git_pack:starpost/turn"
+    ]
+  },
+  "starpost.letter": {
+    "sounds": [
+      "git_pack:starpost/letter"
+    ]
+  },
+  "starpost.back": {
+    "sounds": [
+      "git_pack:starpost/back"
+    ]
+  },
+  "starpost.notice": {
+    "sounds": [
+      "git_pack:starpost/notice"
+    ]
+  },
+  "starpost.claim": {
+    "sounds": [
+      "git_pack:starpost/claim"
+    ]
+  },
+  "starpost.complete": {
+    "sounds": [
+      "git_pack:starpost/complete"
+    ]
+  }
+}

@@ -1,0 +1,146 @@
+# 重新执行 /starfilm 重置镜头。拍摄不写入进度。
+title: "&f<shift:-8><image:git_pack:gift_pack_menu>"
+layout:
+  - "         "
+  - "   A B   "
+  - " L     R "
+  - "  C D E  "
+  - "         "
+bindings:
+  commands:
+    - starfilm
+events:
+  click: |-
+    menu-js """
+      clickEvent.setCancelled(true)
+    """
+  open: |-
+    menu-js """
+      if (!menu.hasVar("step")) menu.setVar("step", 2)
+      menu.setVar("waiting", 0)
+      menu.setVar("unlock", "请先签收前一天的礼物")
+      if (!menu.hasVar("page")) menu.setVar("arrival", "open")
+      if (!menu.hasVar("page")) menu.setVar("page", Number(menu.getVar("step")) > 5 ? 2 : 1)
+    """
+  post_open: |-
+    menu-js """
+      if (menu.hasVar("arrival")) {
+        player.playSound(player.getLocation(), "git_pack:starpost." + menu.getVar("arrival"), 0.75, 1.0)
+      }
+      var step = Number(menu.getVar("step"))
+      var start = (Number(menu.getVar("page")) - 1) * 5
+      var themes = ["麦田初晴", "矿井星火", "林间野餐", "紫晶之夜", "远海来信", "丰收晚宴", "工坊晨钟", "地底星河", "月下归途", "群星终章"]
+      var stories = ["麦穗还沾着清晨的露水。", "提灯照亮了第一道矿脉。", "沿着莓果香，走进松林深处。", "钟声一响，晶簇便亮了起来。", "潮水送来一封烫金的信。", "长桌尽头，为你留了一席。", "第一声锤响惊醒了屋檐的雀。", "岩壁上，另一条银河缓缓亮起。", "罗盘的指针停在故乡的方向。", "十枚邮戳，拼成一整片星空。"]
+      for (var i = 1; i <= 5; i++) {
+        var day = start + i
+        var state = day < step ? "claimed" : day === step && Number(menu.getVar("waiting")) === 0 ? "unclaimed" : "locked"
+        menu.setVar("letter", day)
+        menu.setVar("theme", themes[day - 1])
+        menu.setVar("story", stories[day - 1])
+        var item = menu.getItemStack("states." + state)
+        menu.setCharItem("ABCDE".charAt(i - 1), item)
+      }
+    """
+states:
+  claimed:
+    material: "craftengine:git_pack:claimed"
+    name: "&{#FFCB78}✦  &{#BAF7FF}&l星&{#B2EAFF}&l邮&{#AADDFF}&l &{#A2D0FF}&l·&{#9BC4FF}&l &{#93B7FF}&l已&{#8BAAFF}&l签&{#839DFF}&l收"
+    lore:
+      - "&{#8997BA}  星穹邮局  /  第 {kether:menu-get letter} 天"
+      - ""
+      - "&{#FFF3D3}  {kether:menu-get theme}"
+      - "&{#D9E1F4}  {kether:menu-get story}"
+      - ""
+      - "&{#FFCB78}  左键  &{#8997BA}›  &{#FFF3D3}回顾礼物"
+  unclaimed:
+    material: "craftengine:git_pack:unclaimed"
+    name: "&{#FFCB78}✦  &{#C5FFCE}&l星&{#B3FACE}&l邮&{#A2F6CD}&l &{#90F1CD}&l·&{#7EEDCC}&l &{#6CE8CC}&l待&{#5BE4CB}&l签&{#49DFCB}&l收"
+    lore:
+      - "&{#8997BA}  星穹邮局  /  第 {kether:menu-get letter} 天"
+      - ""
+      - "&{#FFF3D3}  {kether:menu-get theme}"
+      - "&{#D9E1F4}  {kether:menu-get story}"
+      - ""
+      - "&{#FFCB78}  左键  &{#8997BA}›  &{#FFF3D3}拆开信封"
+  locked:
+    material: "craftengine:git_pack:locked"
+    name: "&{#FFCB78}✦  &{#FFD4B3}&l星&{#FFC8AF}&l邮&{#FFBDAA}&l &{#FFB1A6}&l·&{#FFA5A2}&l &{#FF999E}&l未&{#FF8E99}&l解&{#FF8295}&l锁"
+    lore:
+      - "&{#8997BA}  星穹邮局  /  第 {kether:menu-get letter} 天"
+      - ""
+      - "&{#FFF3D3}  {kether:menu-get theme}"
+      - "&{#D9E1F4}  {kether:menu-get story}"
+      - ""
+      - "&{#8997BA}  {kether:menu-get unlock}"
+      - "&{#FFCB78}  左键  &{#8997BA}›  &{#FFF3D3}提前预览"
+icons:
+  L:
+    display:
+      material: "craftengine:git_pack:air"
+      name: "&{#FFCB78}✦  &{#BAF7FF}&l上&{#9ECAFF}&l一&{#839DFF}&l页"
+      lore:
+        - "&{#8997BA}  星穹邮局  /  十日邮册"
+        - ""
+        - "&{#D9E1F4}  当前页   &{#87EBD9}{kether:menu-get page} / 2"
+        - "&{#FFCB78}  左键  &{#8997BA}›  &{#FFF3D3}翻到上一页"
+    actions:
+      left: |-
+        menu-js """
+          var target = (Number(menu.getVar("page")) - 1 + 1) % 2 + 1
+          menu.open("StarFilm", {step: menu.getVar("step"), page: target, arrival: "turn"})
+        """
+  R:
+    display:
+      material: "craftengine:git_pack:air"
+      name: "&{#FFCB78}✦  &{#BAF7FF}&l下&{#9ECAFF}&l一&{#839DFF}&l页"
+      lore:
+        - "&{#8997BA}  星穹邮局  /  十日邮册"
+        - ""
+        - "&{#D9E1F4}  当前页   &{#87EBD9}{kether:menu-get page} / 2"
+        - "&{#FFCB78}  左键  &{#8997BA}›  &{#FFF3D3}翻到下一页"
+    actions:
+      left: |-
+        menu-js """
+          var target = (Number(menu.getVar("page")) - 1 + 1) % 2 + 1
+          menu.open("StarFilm", {step: menu.getVar("step"), page: target, arrival: "turn"})
+        """
+  A:
+    display:
+      material: "craftengine:git_pack:air"
+    actions:
+      left: |-
+        menu-js """
+          menu.open("StarFilmPreview", {step: menu.getVar("step"), day: (Number(menu.getVar("page")) - 1) * 5 + 1})
+        """
+  B:
+    display:
+      material: "craftengine:git_pack:air"
+    actions:
+      left: |-
+        menu-js """
+          menu.open("StarFilmPreview", {step: menu.getVar("step"), day: (Number(menu.getVar("page")) - 1) * 5 + 2})
+        """
+  C:
+    display:
+      material: "craftengine:git_pack:air"
+    actions:
+      left: |-
+        menu-js """
+          menu.open("StarFilmPreview", {step: menu.getVar("step"), day: (Number(menu.getVar("page")) - 1) * 5 + 3})
+        """
+  D:
+    display:
+      material: "craftengine:git_pack:air"
+    actions:
+      left: |-
+        menu-js """
+          menu.open("StarFilmPreview", {step: menu.getVar("step"), day: (Number(menu.getVar("page")) - 1) * 5 + 4})
+        """
+  E:
+    display:
+      material: "craftengine:git_pack:air"
+    actions:
+      left: |-
+        menu-js """
+          menu.open("StarFilmPreview", {step: menu.getVar("step"), day: (Number(menu.getVar("page")) - 1) * 5 + 5})
+        """

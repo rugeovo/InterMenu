@@ -9,7 +9,7 @@ plugins {
     id("org.jetbrains.kotlin.jvm") version "2.5.0"
 }
 
-val frameworkVersion = "6.5.0-816d13a"
+val frameworkVersion = "6.5.0-3d05d45"
 
 taboolib {
     env {

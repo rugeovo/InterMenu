@@ -1,0 +1,45 @@
+functions: |-
+  // 仅由 reward 调用。物品 ID 与数量均来自参数，不访问任何预览节点。
+  function starpostParcel(goods) {
+    menu.setVar("parcelStatus", "running")
+    var keys = Object.keys(goods)
+    if (!keys.length) { menu.setVar("parcelStatus", "missing"); return }
+    var slots = player.getInventory().getStorageContents()
+    for (var i = 0; i < keys.length; i++) {
+      var id = keys[i]
+      var left = Number(goods[id])
+      var item = menu.getItemFromBase("craftengine:git_pack:starpost_" + id)
+      if (!item || item.getType().isAir() || !(left > 0 && left <= 2304 && left === Math.floor(left))) {
+        menu.setVar("parcelStatus", "missing")
+        return
+      }
+      for (var j = 0; j < slots.length && left > 0; j++) {
+        var old = slots[j]
+        if (!old || !old.isSimilar(item)) continue
+        var n = Math.min(left, old.getMaxStackSize() - old.getAmount())
+        if (n <= 0) continue
+        var stack = old.clone()
+        stack.setAmount(old.getAmount() + n)
+        slots[j] = stack
+        left -= n
+      }
+      for (var k = 0; k < slots.length && left > 0; k++) {
+        if (slots[k] && !slots[k].getType().isAir()) continue
+        var part = item.clone()
+        var size = Math.min(left, item.getMaxStackSize())
+        part.setAmount(size)
+        slots[k] = part
+        left -= size
+      }
+      if (left > 0) { menu.setVar("parcelStatus", "full"); return }
+    }
+    player.getInventory().setStorageContents(slots)
+    menu.setVar("parcelStatus", "sent")
+  }
+
+  function starpostBadge() {
+    var tag = "starpost.collector"
+    if (!player.getScoreboardTags().contains(tag) && !player.addScoreboardTag(tag)) {
+      menu.setVar("parcelStatus", "error")
+    }
+  }

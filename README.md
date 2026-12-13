@@ -196,7 +196,7 @@ menu:
 ## 依赖
 
 - Bukkit 系服务端，版本说明见[安装文档](docs/intermenu/zh/install.md)
-- TabooLib 6.5.0-816d13a（由构建插件管理）
+- TabooLib 6.5.0-3d05d45（由构建插件管理）
 - PlaceholderAPI（可选）
 
 ## 许可证

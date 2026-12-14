@@ -10,7 +10,9 @@ const { project, folder, base } = require('./support/environment')
 const port = 25672
 const language = process.env.INTERMENU_LANGUAGE || 'ch'
 if (!['ch', 'en'].includes(language)) throw Error('INTERMENU_LANGUAGE must be ch or en')
-const noWindows = language === 'en' ? '0 active windows' : '活动窗口 0'
+const noWindows = language === 'en' ? 'Active windows 0' : '活动窗口 0'
+const colorLevel = process.env.INTERMENU_COLOR_LEVEL
+if (colorLevel && !['indexed16', 'truecolor', 'none'].includes(colorLevel)) throw Error('Invalid INTERMENU_COLOR_LEVEL')
 const target = Number(process.env.INTERMENU_LOAD || 10)
 if (![10, 50, 100].includes(target)) throw Error('INTERMENU_LOAD must be 10, 50 or 100')
 const lab = path.join(project, 'build', 'starter-paper-1.21.4')
@@ -75,11 +77,28 @@ async function connect(index) {
 async function test() {
     stage()
     console.log(report)
-    server=spawn('java',['-Xms512m','-Xmx3g','-XX:ActiveProcessorCount=4','-Dfile.encoding=UTF-8','-jar',base,'--nogui'],
+    const colorArgs = colorLevel ? ['-Dnet.kyori.ansi.colorLevel=' + colorLevel] : []
+    server=spawn('java',['-Xms512m','-Xmx3g','-XX:ActiveProcessorCount=4','-Dfile.encoding=UTF-8',...colorArgs,'-jar',base,'--nogui'],
         {cwd:lab,windowsHide:true,stdio:'pipe'})
     ended=once(server,'exit')
-    for(const stream of [server.stdout, server.stderr]) createInterface({input:stream}).on('line',s=>log.push(s.replace(/\x1b\[[0-9;]*m/g,'')))
+    const styledBanner = []
+    for(const stream of [server.stdout, server.stderr]) createInterface({input:stream}).on('line',s=>{
+        if (s.includes('███')) styledBanner.push(s)
+        log.push(s.replace(/\x1b\[[0-9;]*m/g,''))
+    })
     await until(()=>log.some(s=>s.includes('Done (')),'server startup',140000)
+    const banner = log.filter(line => line.includes('███'))
+    const summary = language === 'en' ? 'Available menus 2' : '2 个可用菜单'
+    const ready = language === 'en' ? 'Ready' : '启动完成'
+    if (banner.length !== 6 || banner.some(line => !/^  [█▀▄ ][█▀▄ ]{12}█    \S/.test(line) || /[{}§]/.test(line)) ||
+        !/InterMenu +v\S+/.test(banner[0]) || !/Paper 1\.21\.4 +· +Java \d+/.test(banner[3]) ||
+        !banner[4].includes(summary) || !/\d+ ms/.test(banner[4]) || !banner[5].includes(ready))
+        throw Error('Unexpected startup banner: ' + banner.join('\n'))
+    if (colorLevel === 'indexed16' && (!styledBanner[0].includes('\x1b[96m███        \x1b[97m███') ||
+        !styledBanner[2].includes('\x1b[37m'))) throw Error('Lost console color contrast')
+    if (colorLevel === 'truecolor' && (!styledBanner[0].includes('\x1b[38;2;54;230;178m███        \x1b[38;2;239;245;244m███') ||
+        !styledBanner[2].includes('\x1b[38;2;156;175;170m'))) throw Error('Lost RGB palette')
+    if (colorLevel === 'none' && styledBanner.some(line => line.includes('\x1b'))) throw Error('Unexpected ANSI codes')
     const menus=path.join(plugins,'InterMenu','menus')
     if (fs.readdirSync(menus).sort().join(',')!=='example.yml,main.yml') throw Error('Unexpected starter menus')
     const main = fs.readFileSync(path.join(menus,'main.yml'),'utf8')

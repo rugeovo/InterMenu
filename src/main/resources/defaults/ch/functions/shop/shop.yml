@@ -60,7 +60,27 @@ functions: |-
       return totalAmount * unitPrice;
   }
 
+  function shopReject(message) {
+      menu.setVar("tradeError", message);
+      return false;
+  }
+
+  function shopMoney(value) {
+      return String(Number(Number(value).toPrecision(15)));
+  }
+
+  function shopOrderTotal() {
+      return shopMoney(Number(menu.getVar("buy")) * Number(menu.getVar("amount")));
+  }
+
+  function shopReceipt(count, total) {
+      menu.setVar("tradeCount", String(count));
+      menu.setVar("tradeTotal", shopMoney(total));
+      return true;
+  }
+
   function shopPayment(total, purchase) {
+      menu.setVar("tradeError", "结算未完成，请稍后再试。");
       if (!isFinite(total) || total <= 0) return false;
       var server = player.getServer();
       var vault = server.getPluginManager().getPlugin("Vault");
@@ -72,7 +92,8 @@ functions: |-
           var economy = service.getProvider();
           if (purchase) {
               var balance = economy["getBalance(org.bukkit.OfflinePlayer)"](player);
-              if (!isFinite(balance) || balance < total) return false;
+              if (!isFinite(balance)) return false;
+              if (balance < total) return shopReject("余额不足，请减少购买数量。");
               return economy["withdrawPlayer(org.bukkit.OfflinePlayer,double)"](player, total).transactionSuccess();
           }
           return economy["depositPlayer(org.bukkit.OfflinePlayer,double)"](player, total).transactionSuccess();
@@ -92,14 +113,17 @@ functions: |-
       var buy = Number(shop.getString(path + "buy"));
       var sell = Number(shop.getString(path + "sell"));
       if (!id || !isFinite(buy) || !isFinite(sell) || buy <= 0 || sell <= 0) return null;
-      return {id:String(id), buy:buy, sell:sell};
+      return {id:String(id), buy:buy, sell:sell, label: String(shop.getString(path + "label") || id)};
   }
 
   function selectProduct() {
       var product = shopProduct();
+      menu.setVar("productName", product ? product.label : "商品暂不可用");
       menu.setVar("material", product ? product.id : "minecraft:barrier");
       menu.setVar("buy", product ? product.buy : 0);
       menu.setVar("sell", product ? product.sell : 0);
+      menu.setVar("buyText", shopMoney(product ? product.buy : 0));
+      menu.setVar("sellText", shopMoney(product ? product.sell : 0));
   }
 
   function checkedProduct() {
@@ -112,12 +136,12 @@ functions: |-
   function buy() {
       var amount = Number(menu.getVar("amount"));
       var offer = checkedProduct();
-      if (!offer) return false;
+      if (!offer) return shopReject("商品已更新，请返回商店重新选择。");
       var price = offer.buy;
       var id = offer.id;
-      if (!id || !(amount >= 1 && amount <= 64) || Math.floor(amount) !== amount) return false;
+      if (!id || !(amount >= 1 && amount <= 64) || Math.floor(amount) !== amount) return shopReject("请选择 1 至 64 件商品。");
       var product = menu.getItemFromBase(String(id));
-      if (!product || product.getType().isAir()) return false;
+      if (!product || product.getType().isAir()) return shopReject("这件商品暂时不可用。");
 
       var bag = player.getInventory();
       var contents = bag.getStorageContents();
@@ -138,17 +162,18 @@ functions: |-
               remaining -= added;
           }
       }
-      if (remaining > 0 || !shopPayment(price * amount, true)) return false;
+      if (remaining > 0) return shopReject("背包空间不足，请先腾出空格。");
+      if (!shopPayment(price * amount, true)) return false;
       changes.forEach(function(change) { bag.setItem(change.slot, change.item); });
-      return true;
+      return shopReceipt(amount, price * amount);
   }
 
   function sell(fromBackpack) {
       var offer = checkedProduct();
-      if (!offer) return false;
+      if (!offer) return shopReject("商品已更新，请返回商店重新选择。");
       var id = offer.id;
       var target = id && menu.getItemFromBase(String(id));
-      if (!target || target.getType().isAir()) return false;
+      if (!target || target.getType().isAir()) return shopReject("这件商品暂时不可用。");
       var source = fromBackpack ? player.getInventory() : inventory;
       var slots = fromBackpack ? null : menu.getSlots("@");
       var size = fromBackpack ? source.getStorageContents().length : slots.length;
@@ -162,7 +187,10 @@ functions: |-
               count += item.getAmount();
           }
       }
-      if (!count || !shopPayment(count * offer.sell, false)) return false;
+      if (!count) return shopReject(fromBackpack
+          ? "背包里没有与样品相同的物品。"
+          : "请先把与样品相同的物品放入窗口。");
+      if (!shopPayment(count * offer.sell, false)) return false;
       matched.forEach(function(slot) { source.clear(slot); });
-      return true;
+      return shopReceipt(count, count * offer.sell);
   }

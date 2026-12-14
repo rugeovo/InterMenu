@@ -1,0 +1,4 @@
+interface:
+  display_name: "InterMenu 菜单工坊"
+  short_description: "用精简的 YAML、Kether 与 JavaScript 编写和验证 InterMenu 菜单"
+  default_prompt: "用 $intermenu 为我制作一个可翻页的服务器指南，数据只写一份，点击可查看详情。"

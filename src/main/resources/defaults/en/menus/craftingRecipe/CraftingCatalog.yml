@@ -1,5 +1,5 @@
-title: "Crafting Catalog"
-
+title: "&{#07574D}&lRecipe book"
+on-reload: reopen
 layout:
   - "#########"
   - "#ABCDEFH#"
@@ -27,14 +27,13 @@ icons:
       "A": "minecraft:diamond"
       "B": "minecraft:stone"
     display:
-      name: "Topaz"
       material: "craftengine:default:topaz"
+      name: "&{#FFCA78}&lTopaz"
       lore:
+        - "&{#9CAFAA}Shaped recipe  &{#64857F}·  &{#EFF5F4}3 × 3"
         - ""
-        - "&{#FFD87A}◆ Instructions"
-        - ""
-        - "&{#4A3520}[&{#FF9A3C}Left Click&{#4A3520}] &{#8C7355}View crafting recipe"
-        - "&{#4A3520}[&{#FF9A3C}Right Click&{#4A3520}] &{#8C7355}Start crafting"
+        - "&{#36E6B2}Left-click  &{#64857F}›  &{#EFF5F4}View ingredients and layout"
+        - "&{#89CEFF}Right-click  &{#64857F}›  &{#EFF5F4}Open the crafting grid"
     actions:
       left: |-
         menu-js """

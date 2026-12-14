@@ -45,11 +45,18 @@ Some clients repeatedly request a quick move while Shift and the left mouse butt
 
 ## Language File (lang/en.yml or lang/ch.yml)
 
-`lang/en.yml` or `lang/ch.yml` contains all plugin notification messages. You can modify them to match your server's style. Supports `&` color codes and Hex colors (e.g., `&#FFFFFF`).
+InterMenu reloads the active language file when you save it. The console displays the logo and startup summary once when the plugin starts. Running `/im reload` displays the reload result.
 
-Common items to modify:
-*   `prefix`: Plugin message prefix.
-*   `command.conflict`: Command conflict notification.
-*   `error.*`: Various error messages.
+| Setting | Purpose |
+| --- | --- |
+| `colors` | The logo and messages share a palette. Use `&` color codes or hex colors such as `&{#36E6B2}`. |
+| `prefix` | Replaces `{prefix}` in messages. Reference the palette with `{accent}`, `{text}`, `{muted}`, `{warning}` and `{danger}`. |
+| `plugin.banner.*` | Plugin name, version, description, authors, runtime, available menu count and startup time. |
+| `plugin.enabled`, `plugin.enabled_partial` | Final status line. If configuration loading reports errors, the second message shows the count in `{errors}`. |
+| `command.*`, `plugin.reload_*` | Command feedback and reload results. Keep the placeholders when editing messages. |
 
-Changes take effect automatically after saving.
+Upgrades preserve existing language files. Missing entries use the bundled defaults for the active language. To adopt all new messages, move the active file out of `lang/` as a backup, then run `/im reload` to generate a fresh copy. Logo alignment and color fidelity depend on the terminal font and color support.
+
+### Console colors
+
+In 16-color mode the default theme uses bright cyan for accents, white for body text and gray for labels. In-game messages keep the original RGB palette. If your terminal supports true color, add `-Dnet.kyori.ansi.colorLevel=truecolor` before `-jar` in the server startup command and restart to display the mint accent. This option affects the entire Paper console.

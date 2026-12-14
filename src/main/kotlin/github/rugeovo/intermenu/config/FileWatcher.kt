@@ -20,8 +20,8 @@ object FileWatcher : AutoCloseable {
     private var watcher: DirectoryWatcher? = null
     private var polling: PlatformExecutor.PlatformTask? = null
 
-    fun init() {
-        reloader.load(data, null, startup = true)
+    fun init(): Result {
+        val result = reloader.load(data, null, startup = true)
         polling = submit(period = 3) {
             try {
                 val changes = watcher?.poll().orEmpty()
@@ -30,6 +30,7 @@ object FileWatcher : AutoCloseable {
                 warning("InterMenu reload failed: ${error.message}")
             }
         }
+        return result
     }
 
     fun reload(): Result = reloader.load(data, null)

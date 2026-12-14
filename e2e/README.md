@@ -31,6 +31,8 @@ npm test --prefix e2e
 
 ## 独立运行与负载测试
 
+脚本会核对六行启动图标、语言和实际加载结果。设置 `$env:INTERMENU_COLOR_LEVEL` 为 `indexed16`、`truecolor` 或 `none` 后运行 `node e2e/load.js`，还会检查对应模式下的原始颜色代码。不设置时使用 Paper 自动检测的色彩模式。
+
 先运行上面的完整回归，准备好 Paper、已接受的 EULA 和缓存，再从项目根目录执行以下命令。测试使用 `build/starter-paper-1.21.4` 和 `127.0.0.1:25672`，加载当前插件和默认的两个菜单，不安装其他插件。
 
 ```powershell

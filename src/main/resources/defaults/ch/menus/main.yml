@@ -1,0 +1,16 @@
+title: "&{#07574D}&lInterMenu  &{#47716C}·  &{#243D3C}主菜单"
+on-reload: reopen
+layout: ["    A    "]
+bindings:
+  commands: [imenu]
+icons:
+  A:
+    display:
+      material: COMPASS
+      name: "&{#36E6B2}&l交互体验"
+      lore:
+        - "&{#9CAFAA}点击示例中的纸张，接收一条问候。"
+        - ""
+        - "&{#36E6B2}左键  &{#64857F}›  &{#EFF5F4}打开示例"
+    actions:
+      left: 'menu open example'

@@ -62,10 +62,10 @@ functions: |-
       var curHp = targetPlayer.getHealth();
       var filled = Math.round((curHp / maxHp) * 10);
       var hpBar = "";
-      for (var i = 0; i < 10; i++) { hpBar += (i < filled ? "§c" : "§8") + "❤"; }
+      for (var i = 0; i < 10; i++) { hpBar += (i === 0 || i === filled ? (i < filled ? "&{#FF8585}" : "&{#64857F}") : "") + "❤"; }
       menu.setVar("p_healthBar", hpBar);
-      menu.setVar("p_health",    Math.round(curHp * 10) / 10);
-      menu.setVar("p_maxHealth", Math.round(maxHp * 10) / 10);
+      menu.setVar("p_health",    String(Math.round(curHp * 10) / 10));
+      menu.setVar("p_maxHealth", String(Math.round(maxHp * 10) / 10));
 
       // Food & Experience
       menu.setVar("p_food",  targetPlayer.getFoodLevel());
@@ -87,7 +87,7 @@ functions: |-
       menu.setVar("p_pk",          targetPlayer.getStatistic(Stat.PLAYER_KILLS));
       menu.setVar("p_playtime",    Math.floor(ticks / 72000) + "h " + Math.floor((ticks % 72000) / 1200) + "m");
       menu.setVar("p_mobKills",    targetPlayer.getStatistic(Stat.MOB_KILLS));
-      menu.setVar("p_walkDist",    (Math.floor(targetPlayer.getStatistic(Stat.WALK_ONE_CM) / 10000) / 10) + "km");
+      menu.setVar("p_walkDist",    (Math.floor(targetPlayer.getStatistic(Stat.WALK_ONE_CM) / 10000) / 10) + " km");
       menu.setVar("p_damageDealt", Math.floor(targetPlayer.getStatistic(Stat.DAMAGE_DEALT) / 10));
       menu.setVar("p_damageTaken", Math.floor(targetPlayer.getStatistic(Stat.DAMAGE_TAKEN) / 10));
   }

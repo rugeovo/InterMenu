@@ -1,4 +1,5 @@
-title: "&{#E0E0E0}玩家 &{#B388FF}&l{kether:set name to menu-get name if check &name == null then papi %player_name% else &name} &{#E0E0E0}的个人信息"
+title: "&{#07574D}&l档案  &{#47716C}·  &{#243D3C}{kether:set name to menu-get name if check &name == null then papi %player_name% else &name}"
+on-reload: reopen
 layout:
   - "#########"
   - "##@## A #"
@@ -39,44 +40,54 @@ icons:
       hideTooltip: true
   "A":
     display:
-      name: "&{#E0E0E0}&l{kether:menu-get name} 的档案"
       material: "player_head"
       texture:
         name: "{kether:menu-get name}"
+      name: "&{#36E6B2}&l{kether:menu-get name}"
       lore:
-        - "&{#E0E0E0}◆ 基础属性"
+        - "&{#9CAFAA}生命  {kether:menu-get p_healthBar}  &{#EFF5F4}{kether:menu-get p_health}&{#9CAFAA}/&{#EFF5F4}{kether:menu-get p_maxHealth}"
+        - "&{#9CAFAA}饱食  &{#EFF5F4}{kether:menu-get p_food}&{#9CAFAA}/20   &{#64857F}·   &{#9CAFAA}模式  &{#EFF5F4}{kether:menu-get p_gamemode}"
+        - "&{#9CAFAA}等级  &{#36E6B2}{kether:menu-get p_level}   &{#64857F}·   &{#9CAFAA}经验进度  &{#EFF5F4}{kether:type int menu-get p_exp}%"
         - ""
-        - " &{#666688}血量: {kether:menu-get p_healthBar} &{#B388FF}{kether:menu-get p_health}&{#666688}/{kether:menu-get p_maxHealth}"
-        - " &{#666688}饱食度: &{#B388FF}{kether:menu-get p_food} &{#666688}/ 20"
-        - " &{#666688}经验等级: &{#B388FF}Lv.{kether:menu-get p_level} &{#666688}({kether:menu-get p_exp}%)"
-        - " &{#666688}游戏模式: &{#B388FF}{kether:menu-get p_gamemode}"
-        - ""
-        - "&{#E0E0E0}◆ 当前位置"
-        - ""
-        - " &{#666688}世界: &{#B388FF}{kether:menu-get p_world}"
-        - " &{#666688}坐标: &{#B388FF}{kether:menu-get p_x}&{#666688}, &{#B388FF}{kether:menu-get p_y}&{#666688}, &{#B388FF}{kether:menu-get p_z}"
-        - " &{#666688}延迟: &{#B388FF}{kether:menu-get p_ping} &{#666688}ms"
+        - "&{#9CAFAA}世界  &{#EFF5F4}{kether:menu-get p_world}"
+        - "&{#9CAFAA}X &{#EFF5F4}{kether:type int menu-get p_x}   &{#9CAFAA}Y &{#EFF5F4}{kether:type int menu-get p_y}   &{#9CAFAA}Z &{#EFF5F4}{kether:type int menu-get p_z}"
+        - "&{#9CAFAA}延迟  &{#EFF5F4}{kether:menu-get p_ping} &{#9CAFAA}ms"
   "B":
     display:
-      name: "&{#FFD87A}&l击杀数量: {kether:menu-get p_mobKills} 个"
       material: "diamond_sword"
+      name: "&{#EFF5F4}&l击杀生物"
+      itemFlags: [HIDE_ATTRIBUTES]
+      lore:
+        - "&{#9CAFAA}累计  &{#36E6B2}{kether:menu-get p_mobKills}&{#9CAFAA} 只"
   "C":
     display:
-      name: "&{#FFD87A}&l造成伤害: {kether:menu-get p_damageDealt}"
       material: "arrow"
+      name: "&{#EFF5F4}&l造成伤害"
+      lore:
+        - "&{#9CAFAA}累计  &{#FFCA78}{kether:type int menu-get p_damageDealt}&{#9CAFAA} 点"
   "D":
     display:
-      name: "&{#A8FFD4}&l承受伤害: {kether:menu-get p_damageTaken}"
       material: "iron_chestplate"
+      name: "&{#EFF5F4}&l承受伤害"
+      itemFlags: [HIDE_ATTRIBUTES]
+      lore:
+        - "&{#9CAFAA}累计  &{#FF8585}{kether:type int menu-get p_damageTaken}&{#9CAFAA} 点"
   "E":
     display:
-      name: "&{#FFD87A}&l死亡次数: {kether:menu-get p_deaths} 次"
       material: "redstone"
+      name: "&{#EFF5F4}&l死亡次数"
+      lore:
+        - "&{#9CAFAA}累计  &{#FF8585}{kether:menu-get p_deaths}&{#9CAFAA} 次"
   "F":
     display:
-      name: "&{#B388FF}&l玩家击杀: {kether:menu-get p_pk} 次"
       material: "player_head"
+      name: "&{#EFF5F4}&l击杀玩家"
+      lore:
+        - "&{#9CAFAA}累计  &{#FFCA78}{kether:menu-get p_pk}&{#9CAFAA} 次"
   "G":
     display:
-      name: "&{#A8FFD4}&l游玩时长: {kether:menu-get p_playtime}"
       material: "compass"
+      name: "&{#EFF5F4}&l游戏时长"
+      lore:
+        - "&{#9CAFAA}累计  &{#36E6B2}{kether:menu-get p_playtime}"
+        - "&{#9CAFAA}步行距离  &{#EFF5F4}{kether:menu-get p_walkDist}"

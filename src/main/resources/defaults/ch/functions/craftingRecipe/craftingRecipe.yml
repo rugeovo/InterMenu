@@ -29,7 +29,7 @@ functions: |-
       var product = menu.getItemFromBase(material)
       var requiredItems = utils.convertLayoutToIndexMap(layout,itemMap)
       if (!requiredItems || !product || product.getType().isAir()) {
-          player.sendMessage("配方或产物无效，无法打开。")
+          menu.runKether('tell color "&{#9CAFAA}[&{#FFCA78}配方&{#9CAFAA}] &{#EFF5F4}这份配方暂时不可用，请检查原料与成品。"')
           return
       }
       menu.open(menuid,{"product":product,"requiredItems":requiredItems})
@@ -111,5 +111,3 @@ functions: |-
       
       return true;
   }
-  
-  

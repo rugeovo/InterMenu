@@ -1,4 +1,4 @@
-title: "&{#FFD87A}&l资源回收"
+title: "&{#07574D}&l资源回收"
 on-reload: reopen
 interaction:
   mode: input
@@ -25,33 +25,31 @@ icons:
   "A":
     display:
       material: "{kether: menu-get material}"
+      name: "&{#36E6B2}&l{kether:menu-get productName}"
       lore:
-        - "&{#FFD87A}◆ 回收信息"
+        - "&{#9CAFAA}回收价  &{#FFCA78}{kether:menu-get sellText} &{#9CAFAA}金币 / 件"
         - ""
-        - " &{#8C7355}回收价格: &{#FFE8A0}{kether: menu-get sell} &{#8C7355}金币/个"
-        - ""
-        - "&{#FFD87A}◆ 交易指引"
-        - "&{#8C7355}指引: &{#FFE8A0}请将对应物品放入下方槽位"
-        - "&{#8C7355}确认: &{#FFE8A0}点击下方按钮完成回收交易"
+        - "&{#9CAFAA}把要出售的物品放入下方空格。"
+        - "&{#9CAFAA}关闭窗口时，未售出的物品会退回。"
   "B":
     display:
-      name: "&{#FFD87A}&l一键资源回收"
       material: "paper"
+      name: "&{#36E6B2}&l确认出售"
       lore:
-        - "&{#FFD87A}◆ 功能说明"
+        - "&{#9CAFAA}仅回收与上方样品相同的物品。"
         - ""
-        - " &{#8C7355}说明: &{#FFE8A0}自动识别并回收指定资源并结算金币"
-        - ""
-        - "&{#4A3520}[&{#FF9A3C}左键点击&{#4A3520}] &{#8C7355}回收当前菜单槽位物品"
-        - "&{#4A3520}[&{#FF9A3C}右键点击&{#4A3520}] &{#8C7355}一键回收全背包指定物品"
-        - ""
-        - "&{#4A3520}[&{#FF9A3C}提示&{#4A3520}] &{#8C7355}关闭菜单将自动退还未回收的非指定物品"
+        - "&{#36E6B2}左键  &{#64857F}›  &{#EFF5F4}卖出窗口内的同类物品"
+        - "&{#89CEFF}右键  &{#64857F}›  &{#EFF5F4}卖出背包中的&{#FFCA78}全部&{#EFF5F4}同类物品"
     actions:
       left: |-
-        if check menu-js "utils.sell(false)" == false then {
-          tell color "&c回收失败，请检查物品和经济服务。"
+        if check menu-js "utils.sell(false)" == true then {
+          tell color join [ "&{#9CAFAA}[&{#36E6B2}回收&{#9CAFAA}] &{#EFF5F4}已售出 &{#36E6B2}" menu-get productName " × " menu-get tradeCount "&{#EFF5F4}，收到 &{#FFCA78}" menu-get tradeTotal " &{#EFF5F4}金币。" ]
+        } else {
+          tell color join [ "&{#9CAFAA}[&{#FFCA78}回收&{#9CAFAA}] &{#EFF5F4}" menu-get tradeError ]
         }
       right: |-
-        if check menu-js "utils.sell(true)" == false then {
-          tell color "&c回收失败，请检查物品和经济服务。"
+        if check menu-js "utils.sell(true)" == true then {
+          tell color join [ "&{#9CAFAA}[&{#36E6B2}回收&{#9CAFAA}] &{#EFF5F4}已售出 &{#36E6B2}" menu-get productName " × " menu-get tradeCount "&{#EFF5F4}，收到 &{#FFCA78}" menu-get tradeTotal " &{#EFF5F4}金币。" ]
+        } else {
+          tell color join [ "&{#9CAFAA}[&{#FFCA78}回收&{#9CAFAA}] &{#EFF5F4}" menu-get tradeError ]
         }

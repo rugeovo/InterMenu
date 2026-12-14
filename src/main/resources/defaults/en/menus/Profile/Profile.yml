@@ -1,4 +1,5 @@
-title: "&{#E0E0E0}Player &{#B388FF}&l{kether:set name to menu-get name if check &name == null then papi %player_name% else &name} &{#E0E0E0}Profile"
+title: "&{#07574D}&lProfile  &{#47716C}·  &{#243D3C}{kether:set name to menu-get name if check &name == null then papi %player_name% else &name}"
+on-reload: reopen
 layout:
   - "#########"
   - "##@## A #"
@@ -39,44 +40,54 @@ icons:
       hideTooltip: true
   "A":
     display:
-      name: "&{#E0E0E0}&l{kether:menu-get name}'s Profile"
       material: "player_head"
       texture:
         name: "{kether:menu-get name}"
+      name: "&{#36E6B2}&l{kether:menu-get name}"
       lore:
-        - "&{#E0E0E0}◆ Basic Attributes"
+        - "&{#9CAFAA}Health  {kether:menu-get p_healthBar}  &{#EFF5F4}{kether:menu-get p_health}&{#9CAFAA}/&{#EFF5F4}{kether:menu-get p_maxHealth}"
+        - "&{#9CAFAA}Food  &{#EFF5F4}{kether:menu-get p_food}&{#9CAFAA}/20   &{#64857F}·   &{#9CAFAA}Mode  &{#EFF5F4}{kether:menu-get p_gamemode}"
+        - "&{#9CAFAA}Level  &{#36E6B2}{kether:menu-get p_level}   &{#64857F}·   &{#9CAFAA}XP progress  &{#EFF5F4}{kether:type int menu-get p_exp}%"
         - ""
-        - " &{#666688}Health: {kether:menu-get p_healthBar} &{#B388FF}{kether:menu-get p_health}&{#666688}/{kether:menu-get p_maxHealth}"
-        - " &{#666688}Food: &{#B388FF}{kether:menu-get p_food} &{#666688}/ 20"
-        - " &{#666688}Experience: &{#B388FF}Lv.{kether:menu-get p_level} &{#666688}({kether:menu-get p_exp}%)"
-        - " &{#666688}Game Mode: &{#B388FF}{kether:menu-get p_gamemode}"
-        - ""
-        - "&{#E0E0E0}◆ Current Location"
-        - ""
-        - " &{#666688}World: &{#B388FF}{kether:menu-get p_world}"
-        - " &{#666688}Coords: &{#B388FF}{kether:menu-get p_x}&{#666688}, &{#B388FF}{kether:menu-get p_y}&{#666688}, &{#B388FF}{kether:menu-get p_z}"
-        - " &{#666688}Ping: &{#B388FF}{kether:menu-get p_ping} &{#666688}ms"
+        - "&{#9CAFAA}World  &{#EFF5F4}{kether:menu-get p_world}"
+        - "&{#9CAFAA}X &{#EFF5F4}{kether:type int menu-get p_x}   &{#9CAFAA}Y &{#EFF5F4}{kether:type int menu-get p_y}   &{#9CAFAA}Z &{#EFF5F4}{kether:type int menu-get p_z}"
+        - "&{#9CAFAA}Ping  &{#EFF5F4}{kether:menu-get p_ping} &{#9CAFAA}ms"
   "B":
     display:
-      name: "&{#FFD87A}&lMob Kills: {kether:menu-get p_mobKills}"
       material: "diamond_sword"
+      name: "&{#EFF5F4}&lMob kills"
+      itemFlags: [HIDE_ATTRIBUTES]
+      lore:
+        - "&{#9CAFAA}Total  &{#36E6B2}{kether:menu-get p_mobKills}"
   "C":
     display:
-      name: "&{#FFD87A}&lDamage Dealt: {kether:menu-get p_damageDealt}"
       material: "arrow"
+      name: "&{#EFF5F4}&lDamage dealt"
+      lore:
+        - "&{#9CAFAA}Total  &{#FFCA78}{kether:type int menu-get p_damageDealt}&{#9CAFAA} HP"
   "D":
     display:
-      name: "&{#A8FFD4}&lDamage Taken: {kether:menu-get p_damageTaken}"
       material: "iron_chestplate"
+      name: "&{#EFF5F4}&lDamage taken"
+      itemFlags: [HIDE_ATTRIBUTES]
+      lore:
+        - "&{#9CAFAA}Total  &{#FF8585}{kether:type int menu-get p_damageTaken}&{#9CAFAA} HP"
   "E":
     display:
-      name: "&{#FFD87A}&lDeaths: {kether:menu-get p_deaths}"
       material: "redstone"
+      name: "&{#EFF5F4}&lDeaths"
+      lore:
+        - "&{#9CAFAA}Total  &{#FF8585}{kether:menu-get p_deaths}"
   "F":
     display:
-      name: "&{#B388FF}&lPlayer Kills: {kether:menu-get p_pk}"
       material: "player_head"
+      name: "&{#EFF5F4}&lPlayer kills"
+      lore:
+        - "&{#9CAFAA}Total  &{#FFCA78}{kether:menu-get p_pk}"
   "G":
     display:
-      name: "&{#A8FFD4}&lPlay Time: {kether:menu-get p_playtime}"
       material: "compass"
+      name: "&{#EFF5F4}&lPlay time"
+      lore:
+        - "&{#9CAFAA}Total  &{#36E6B2}{kether:menu-get p_playtime}"
+        - "&{#9CAFAA}On foot  &{#EFF5F4}{kether:menu-get p_walkDist}"

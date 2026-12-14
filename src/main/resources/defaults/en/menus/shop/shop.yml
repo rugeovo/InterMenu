@@ -1,4 +1,5 @@
-title: "&{#FFD87A}&lItem Shop"
+title: "&{#07574D}&lItem shop"
+on-reload: reopen
 layout:
   - "#########"
   - "#AB     #"
@@ -25,17 +26,17 @@ icons:
   "A":
     buy: "100"
     sell: "80"
+    label: "Diamond"
     material: "minecraft:diamond"
     display: &display
       material: "{node:icons.@icon@.material}"
+      name: "&{#36E6B2}&l{node:icons.@icon@.label}"
       lore:
-        - "&{#FFD87A}◆ Item Info"
+        - "&{#9CAFAA}Buy   &{#FFCA78}{node:icons.@icon@.buy} &{#9CAFAA}coins each"
+        - "&{#9CAFAA}Sell    &{#FFCA78}{node:icons.@icon@.sell} &{#9CAFAA}coins each"
         - ""
-        - " &{#8C7355}Buy Price: &{#FFE8A0}{node:icons.@icon@.buy} &{#8C7355}coins/ea"
-        - " &{#8C7355}Sell Price: &{#FFE8A0}{node:icons.@icon@.sell} &{#8C7355}coins/ea"
-        - ""
-        - "&{#4A3520}[&{#FF9A3C}Left Click&{#4A3520}] &{#8C7355}Open buy menu"
-        - "&{#4A3520}[&{#FF9A3C}Right Click&{#4A3520}] &{#8C7355}Open sell menu"
+        - "&{#36E6B2}Left-click  &{#64857F}›  &{#EFF5F4}Choose quantity"
+        - "&{#89CEFF}Right-click  &{#64857F}›  &{#EFF5F4}Open sell menu"
     actions: &actions
       left: |-
         menu open buy with product "@icon@"
@@ -44,6 +45,7 @@ icons:
   "B":
     buy: "100"
     sell: "80"
+    label: "Topaz"
     material: "craftengine:default:topaz"
     display:
       <<: *display

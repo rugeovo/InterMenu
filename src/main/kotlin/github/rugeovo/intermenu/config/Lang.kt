@@ -3,6 +3,8 @@ package github.rugeovo.intermenu.config
 import github.rugeovo.intermenu.config.util.LanguageResources
 import github.rugeovo.intermenu.config.yaml.loadYaml
 import github.rugeovo.intermenu.platform.replacePlaceholder
+import net.kyori.ansi.ColorLevel
+import org.bukkit.command.ConsoleCommandSender
 import org.bukkit.entity.Player
 import taboolib.common.platform.ProxyCommandSender
 import taboolib.common.platform.ProxyPlayer
@@ -20,6 +22,9 @@ object Lang {
         private set
 
     private lateinit var defaults: Configuration
+    private lateinit var colors: Map<String, String>
+    private lateinit var consoleColors: Map<String, String>
+    private val basicColors = mapOf("text" to "&f", "muted" to "&7", "danger" to "&c")
 
     fun reload(language: String = Config.language) {
         LanguageResources.ensureLanguageFile(language)
@@ -36,28 +41,43 @@ object Lang {
             bundled
         }
         defaults = bundled
+        colors = listOf("accent", "text", "muted", "warning", "danger").associateWith { name ->
+            entry("colors.$name")
+        }
+        // Paper 在 16 色下会把默认的薄荷绿、冷白、浅灰都映射为亮青色。
+        consoleColors = when (ColorLevel.compute()) {
+            ColorLevel.INDEXED_8, ColorLevel.INDEXED_16 -> colors.mapValues { (name, color) ->
+                if (color == defaults.getString("colors.$name")) basicColors[name] ?: color else color
+            }
+            else -> colors
+        }
     }
+
+    private fun entry(path: String): String =
+        lang.getString(path) ?: defaults.getString(path) ?: "{prefix} Missing language entry: $path"
 
     private fun buildMessage(
         path: String,
         receiver: ProxyCommandSender?,
-        replacements: Array<out Pair<String, Any>>
+        replacements: Array<out Pair<String, Any>>,
+        decoration: String = ""
     ): String {
-        val raw = lang.getString(path) ?: defaults.getString(path) ?: "{prefix} Missing language entry: $path"
-        val prefix = lang.getString("prefix") ?: "&3[InterMenu]"
-        var message = raw.replace("{prefix}", prefix)
+        var message = decoration + entry(path).replace("{prefix}", entry("prefix"))
+        val palette = if (receiver?.origin is ConsoleCommandSender) consoleColors else colors
+        palette.forEach { (name, value) -> message = message.replace("{$name}", value) }
 
         replacements.forEach { (key, value) ->
             message = message.replace("{$key}", value.toString())
         }
 
-        message = when (receiver) {
+        return when (receiver) {
             is ProxyPlayer -> message.replacePlaceholder(receiver.cast())
             else -> message.replacePlaceholder()
         }
-
-        return message
     }
+
+    internal fun consoleLine(decoration: String, path: String, vararg replacements: Pair<String, Any>) =
+        buildMessage(path, console(), replacements, decoration).colored()
 
     fun send(
         path: String,

@@ -1,8 +1,9 @@
-title: "合成图鉴"
+title: "&{#07574D}&l配方预览"
+on-reload: reopen
 layout:
   - "#########"
   - "#@@@#+++#"
-  - "#@@@#+A+#"
+  - "#@@@Q+A+#"
   - "#@@@#+++#"
   - "####R####"
 
@@ -26,10 +27,21 @@ icons:
       name: " "
       material: "white_stained_glass_pane"
       hideTooltip: true
+  "Q":
+    display:
+      material: arrow
+      name: "&{#36E6B2}&l配方说明"
+      lore:
+        - "&{#9CAFAA}左侧  &{#EFF5F4}按图摆放材料，空格留空。"
+        - "&{#9CAFAA}右侧  &{#EFF5F4}预览合成后的成品。"
+        - ""
+        - "&{#9CAFAA}返回图鉴，&{#89CEFF}右键&{#9CAFAA}配方即可合成。"
   "R":
     display:
-      name: "&{#FFD87A}&l返回"
       material: "paper"
+      name: "&{#EFF5F4}&l返回图鉴"
+      lore:
+        - "&{#36E6B2}点击  &{#64857F}›  &{#EFF5F4}查看其他配方"
     actions:
       all: |-
         menu open CraftingCatalog

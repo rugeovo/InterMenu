@@ -1,0 +1,23 @@
+title: "&{#07574D}&lInterMenu  &{#47716C}·  &{#243D3C}交互示例"
+on-reload: reopen
+layout: ["  A   B  "]
+icons:
+  A:
+    cooldown: 1
+    display:
+      material: PAPER
+      name: "&{#36E6B2}&l打个招呼"
+      lore:
+        - "&{#9CAFAA}每秒可用一次。"
+        - ""
+        - "&{#36E6B2}左键  &{#64857F}›  &{#EFF5F4}在聊天栏接收问候"
+    actions:
+      left: 'tell color "&{#9CAFAA}[&{#36E6B2}InterMenu&{#9CAFAA}] &{#EFF5F4}你好，&{#36E6B2}@sender&{#EFF5F4}！欢迎体验 InterMenu。"'
+  B:
+    display:
+      material: ARROW
+      name: "&{#EFF5F4}&l返回主菜单"
+      lore:
+        - "&{#36E6B2}左键  &{#64857F}›  &{#EFF5F4}返回"
+    actions:
+      left: 'menu open main'

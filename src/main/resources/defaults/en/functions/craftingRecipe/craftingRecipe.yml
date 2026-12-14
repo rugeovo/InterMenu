@@ -29,7 +29,7 @@ functions: |-
       var product = menu.getItemFromBase(material)
       var requiredItems = utils.convertLayoutToIndexMap(layout,itemMap)
       if (!requiredItems || !product || product.getType().isAir()) {
-          player.sendMessage("Recipe or product unavailable.")
+          menu.runKether('tell color "&{#9CAFAA}[&{#FFCA78}Recipe&{#9CAFAA}] &{#EFF5F4}This recipe is unavailable. Check the ingredients and result."')
           return
       }
       menu.open(menuid,{"product":product,"requiredItems":requiredItems})

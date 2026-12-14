@@ -1,47 +1,59 @@
-prefix: "&3[InterMenu]"
+# 在消息中使用 {accent}、{text} 等标记引用下方颜色。
+colors:
+  accent: "&{#36E6B2}"
+  text: "&{#EFF5F4}"
+  muted: "&{#9CAFAA}"
+  warning: "&{#FFCA78}"
+  danger: "&{#FF8585}"
 
-# 插件生命周期
+prefix: "{muted}[{accent}InterMenu{muted}]{text}"
+
+# 插件启停与配置重载
 plugin:
-  starting: "{prefix} InterMenu 正在启动..."
-  enabled: "{prefix} InterMenu 启动完成！"
-  disabled: "{prefix} InterMenu 已关闭"
-  reload_success: "{prefix} &a重载完成！已重新加载 {count} 个菜单配置"
-  reload_partial: "{prefix} &e重载发现 {errors} 处错误，当前可用菜单 {count} 个。请查看控制台日志。"
+  starting: "{prefix} 正在加载菜单与函数…"
+  banner:
+    title: "{text}&l{name}  {accent}v{version}"
+    description: "{muted}交互式菜单框架"
+    authors: "{muted}作者    {text}{authors}"
+    runtime: "{muted}环境    {text}{server} {minecraft}  {muted}·  {text}Java {java}"
+    summary: "{muted}加载    {accent}{count} {text}个可用菜单  {muted}·  {text}耗时 {elapsed} ms"
+  enabled: "{muted}状态    {accent}启动完成"
+  enabled_partial: "{muted}状态    {warning}已启动，加载时发现 {errors} 处错误"
+  disabled: "{prefix} 插件已停用。"
+  reload_success: "{prefix} 配置已重载，当前有 {accent}{count} {text}个可用菜单。"
+  reload_partial: "{prefix} {warning}重载发现 {errors} 处错误。{text}当前有 {accent}{count} {text}个可用菜单，详情请查看控制台日志。"
 
-# 命令相关
+# 管理命令
 command:
-  validation: "{prefix} 已检查 {count} 个菜单，发现 {errors} 处错误"
-  info: "{prefix} 菜单 {count} 个，活动窗口 {active} 个。下列为累计次数与最近 256 次的 P95 耗时"
-  denied: "{prefix} 缺少权限 {node}"
-  conflict: "{prefix} 命令冲突: /{command} 已绑定到菜单 {existingMenuId}，跳过绑定到菜单 {menuId}"
+  validation: "{prefix} 校验完成  {muted}·  {text}已检查菜单 {accent}{count}  {muted}·  {text}错误 {errors}"
+  info: "{prefix} 可用菜单 {accent}{count}  {muted}·  {text}活动窗口 {accent}{active}\n{muted}累计调用次数 / P95 耗时（最近 256 次采样）"
+  denied: "{prefix} {danger}权限不足。{text}此操作需要权限 {accent}{node}{text}。"
+  conflict: "{prefix} {warning}命令绑定冲突。{text}命令 {accent}/{command} {text}已绑定至菜单 {accent}{existingMenuId}{text}，已跳过菜单 {accent}{menuId} {text}的绑定。"
 
-# 任务相关
+# 任务与脚本
 task:
-  period_adjusted: "{prefix} 任务周期 {period} ticks 小于最小值 {minPeriod} ticks，已自动调整为 {minPeriod} ticks 以防止性能问题"
+  period_adjusted: "{prefix} {warning}任务周期 {period} tick 低于允许的最小值，已调整为 {minPeriod} tick。"
 
-# 图标相关
 icon:
-  condition_failed: "{prefix} 子图标条件评估失败: {condition}，错误: {error}"
+  condition_failed: "{prefix} {danger}无法判断子图标条件 {accent}{condition} {muted}· {text}{error}"
 
-# JavaScript 相关
 javascript:
-  compile_failed: "{prefix} JavaScript 编译失败"
+  compile_failed: "{prefix} {danger}JavaScript 编译失败。"
 
-# 错误信息
 error:
-  javascript_execution: "{prefix} JavaScript 执行失败"
-  task_execution: "{prefix} 定时任务执行失败"
+  javascript_execution: "{prefix} {danger}JavaScript 执行失败。"
+  task_execution: "{prefix} {danger}定时任务执行失败。"
 
-# 文件监听
+# 菜单文件监听
 fileWatcher:
-  load_failed: "{prefix} &c文件 {file} 加载失败: {error}"
-  remove_rename: "{prefix} 文件 {file} 已被删除或重命名，已经从菜单列表中删除！"
-  reload_success: "{prefix} 文件 {file} 发生变动已自动重载!"
-  reload_failed: "{prefix} 文件 {file} 出现了异常: {error}"
+  load_failed: "{prefix} {danger}无法加载菜单文件 {text}{file} {muted}· {text}{error}"
+  remove_rename: "{prefix} 菜单文件 {accent}{file} {text}已删除或重命名，对应菜单已移除。"
+  reload_success: "{prefix} 已自动重载菜单文件 {accent}{file}{text}。"
+  reload_failed: "{prefix} {danger}无法重载菜单文件 {text}{file} {muted}· {text}{error}"
 
-# 函数监听
+# 函数文件监听
 functionWatcher:
-  load_failed: "{prefix} &c函数文件 {file} 加载失败: {error}"
-  remove_rename: "{prefix} 函数文件 {file} 已被删除或重命名，已从函数列表中移除！"
-  reload_success: "{prefix} 函数文件 {file} 发生变动已自动重载!"
-  reload_failed: "{prefix} 函数文件 {file} 出现了异常: {error}"
+  load_failed: "{prefix} {danger}无法加载函数文件 {text}{file} {muted}· {text}{error}"
+  remove_rename: "{prefix} 函数文件 {accent}{file} {text}已删除或重命名，对应函数已移除。"
+  reload_success: "{prefix} 已自动重载函数文件 {accent}{file}{text}。"
+  reload_failed: "{prefix} {danger}无法重载函数文件 {text}{file} {muted}· {text}{error}"

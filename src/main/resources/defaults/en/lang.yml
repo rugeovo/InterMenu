@@ -1,47 +1,59 @@
-prefix: "&3[InterMenu]"
+# Use {accent}, {text} and the other color names in messages.
+colors:
+  accent: "&{#36E6B2}"
+  text: "&{#EFF5F4}"
+  muted: "&{#9CAFAA}"
+  warning: "&{#FFCA78}"
+  danger: "&{#FF8585}"
 
-# Plugin Lifecycle
+prefix: "{muted}[{accent}InterMenu{muted}]{text}"
+
+# Plugin lifecycle and configuration
 plugin:
-  starting: "{prefix} InterMenu is starting..."
-  enabled: "{prefix} InterMenu enabled successfully!"
-  disabled: "{prefix} InterMenu disabled"
-  reload_success: "{prefix} &aReload complete! {count} menu configurations reloaded"
-  reload_partial: "{prefix} &eReload encountered {errors} errors. {count} menus available. See the console for details."
+  starting: "{prefix} Loading menus and functions…"
+  banner:
+    title: "{text}&l{name}  {accent}v{version}"
+    description: "{muted}Interactive menu framework"
+    authors: "{muted}Authors    {text}{authors}"
+    runtime: "{muted}Runtime    {text}{server} {minecraft}  {muted}·  {text}Java {java}"
+    summary: "{muted}Startup    {text}Available menus {accent}{count}  {muted}·  {text}{elapsed} ms"
+  enabled: "{muted}Status     {accent}Ready"
+  enabled_partial: "{muted}Status     {warning}Started with errors ({errors})"
+  disabled: "{prefix} Plugin disabled."
+  reload_success: "{prefix} Configuration reloaded  {muted}·  {text}Available menus {accent}{count}"
+  reload_partial: "{prefix} {warning}Reload completed with errors ({errors}). {text}See the console log for details.  {muted}·  {text}Available menus {accent}{count}"
 
-# Command Related
+# Administration
 command:
-  validation: "{prefix} Checked {count} menus, found {errors} errors"
-  info: "{prefix} {count} menus, {active} active windows. Total calls / p95 of the last 256 samples"
-  denied: "{prefix} Missing permission {node}"
-  conflict: "{prefix} Command conflict: /{command} is already bound to menu {existingMenuId}, skipping binding to menu {menuId}"
+  validation: "{prefix} Validation complete  {muted}·  {text}Menus checked {accent}{count}  {muted}·  {text}Errors {errors}"
+  info: "{prefix} Available menus {accent}{count}  {muted}·  {text}Active windows {accent}{active}\n{muted}Total calls / P95 duration (last 256 samples)"
+  denied: "{prefix} {danger}Permission denied. {text}This action requires {accent}{node}{text}."
+  conflict: "{prefix} {warning}Command conflict. {accent}/{command} {text}is already bound to {accent}{existingMenuId}{text}. Skipped the binding for {accent}{menuId}{text}."
 
-# Task Related
+# Tasks and scripts
 task:
-  period_adjusted: "{prefix} Task period {period} ticks is less than minimum {minPeriod} ticks, auto-adjusted to {minPeriod} ticks to prevent performance issues"
+  period_adjusted: "{prefix} {warning}The task interval ({period} ticks) was below the minimum and has been raised to {minPeriod} ticks."
 
-# Icon Related
 icon:
-  condition_failed: "{prefix} Sub-icon condition evaluation failed: {condition}, error: {error}"
+  condition_failed: "{prefix} {danger}Failed to evaluate sub-icon condition {accent}{condition} {muted}· {text}{error}"
 
-# JavaScript Related
 javascript:
-  compile_failed: "{prefix} JavaScript compilation failed"
+  compile_failed: "{prefix} {danger}JavaScript compilation failed."
 
-# Error Messages
 error:
-  javascript_execution: "{prefix} JavaScript execution failed"
-  task_execution: "{prefix} Scheduled task execution failed"
+  javascript_execution: "{prefix} {danger}JavaScript execution failed."
+  task_execution: "{prefix} {danger}Scheduled task failed."
 
-# File Watcher
+# Menu file changes
 fileWatcher:
-  load_failed: "{prefix} &cFile {file} failed to load: {error}"
-  remove_rename: "{prefix} File {file} has been deleted or renamed and removed from the menu list."
-  reload_success: "{prefix} File {file} changed and auto-reloaded!"
-  reload_failed: "{prefix} An exception occurred with file {file}: {error}"
+  load_failed: "{prefix} {danger}Failed to load menu file {text}{file} {muted}· {text}{error}"
+  remove_rename: "{prefix} Removed the menu because its file {accent}{file} {text}was deleted or renamed."
+  reload_success: "{prefix} Automatically reloaded menu file {accent}{file}{text}."
+  reload_failed: "{prefix} {danger}Failed to reload menu file {text}{file} {muted}· {text}{error}"
 
-# Function Watcher
+# Function file changes
 functionWatcher:
-  load_failed: "{prefix} &cFunction file {file} failed to load: {error}"
-  remove_rename: "{prefix} Function file {file} has been deleted or renamed and removed from the function list!"
-  reload_success: "{prefix} Function file {file} changed and auto-reloaded!"
-  reload_failed: "{prefix} An exception occurred with function file {file}: {error}"
+  load_failed: "{prefix} {danger}Failed to load function file {text}{file} {muted}· {text}{error}"
+  remove_rename: "{prefix} Removed the functions because their file {accent}{file} {text}was deleted or renamed."
+  reload_success: "{prefix} Automatically reloaded function file {accent}{file}{text}."
+  reload_failed: "{prefix} {danger}Failed to reload function file {text}{file} {muted}· {text}{error}"

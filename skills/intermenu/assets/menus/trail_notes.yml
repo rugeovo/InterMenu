@@ -1,0 +1,42 @@
+title: "&8野外手记"
+layout:
+  - "         "
+  - "  @ @ @  "
+  - "         "
+  - "  < i >  "
+bindings:
+  commands: [trail_notes]
+
+cards:
+  - display: {material: TORCH, name: "&6矿道 · 路标"}
+    tip: "进矿时把火把插在右侧，回程时沿左侧走。"
+  - display: {material: WATER_BUCKET, name: "&b峡谷 · 下行"}
+    tip: "先从崖边放水，等水流到底再顺流而下。"
+  - display: {material: LEATHER_BOOTS, name: "&f雪山 · 落脚"}
+    tip: "穿上皮革靴，就能走过细雪。"
+  - display: {material: OAK_BOAT, name: "&a水道 · 渡船"}
+    tip: "带上空船，遇到宽河时就能直接下水。"
+  - display: {material: GOLDEN_HELMET, name: "&e下界 · 猪灵"}
+    tip: "穿一件金甲，普通猪灵就不会主动攻击你。"
+
+events:
+  post_open: 'menu-js "utils.trailPage(0)"'
+
+icons:
+  "@":
+    display: {material: PAPER}
+    actions:
+      left: 'menu-js "utils.trailRead()"'
+  "<":
+    display: {material: ARROW, name: "&7上一页"}
+    actions:
+      left: 'menu-js "utils.trailPage(-1)"'
+  i:
+    display:
+      material: WRITABLE_BOOK
+      name: "&e{kether:menu-get note}"
+      lore: ["&7左键选一张卡片，在这里阅读手记。"]
+  ">":
+    display: {material: ARROW, name: "&7下一页"}
+    actions:
+      left: 'menu-js "utils.trailPage(1)"'

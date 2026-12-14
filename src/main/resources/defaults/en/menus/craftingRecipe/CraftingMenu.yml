@@ -1,4 +1,4 @@
-title: "Crafting Menu"
+title: "&{#07574D}&lCrafting table"
 on-reload: reopen
 interaction:
   mode: input
@@ -33,22 +33,31 @@ icons:
       hideTooltip: true
   "R":
     display:
-      name: "&{#FFD87A}&lBack"
       material: "paper"
+      name: "&{#EFF5F4}&lBack to recipes"
+      lore:
+        - "&{#9CAFAA}You keep unused materials and results."
+        - ""
+        - "&{#36E6B2}Click  &{#64857F}›  &{#EFF5F4}Return to recipes"
     actions:
       all: |-
         menu open CraftingCatalog
   "Q":
     display:
-      name: "&{#FFD87A}Click to &{#FF9A3C}&lCraft"
       material: "lime_stained_glass_pane"
+      name: "&{#36E6B2}&lCraft once"
+      lore:
+        - "&{#9CAFAA}Match the recipe in the left grid."
+        - "&{#9CAFAA}Uses &{#EFF5F4}1 &{#9CAFAA}item per filled slot."
+        - ""
+        - "&{#36E6B2}Click  &{#64857F}›  &{#EFF5F4}Craft into the slot on the right"
     actions:
       all: |-
         set result to menu-js """
           utils.craftItem("{node:materialChar}","{node:resultChar}")
         """
         if &result then {
-          tell color "&{#4A3520}[&{#FF9A3C}Success&{#4A3520}] &{#8C7355}Crafting successful!"
+          tell color "&{#9CAFAA}[&{#36E6B2}Crafting&{#9CAFAA}] &{#EFF5F4}Crafted! Collect the result on the &{#36E6B2}right&{#EFF5F4}."
         } else {
-          tell color "&{#4A3520}[&{#FF9A3C}Warning&{#4A3520}] &{#8C7355}Please place the correct materials in the correct slots to craft!"
+          tell color "&{#9CAFAA}[&{#FFCA78}Crafting&{#9CAFAA}] &{#EFF5F4}Check the recipe pattern and make room in the result slot."
         }

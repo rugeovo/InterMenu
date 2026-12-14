@@ -17,17 +17,18 @@ object InterMenu : Plugin() {
     private var metrics: Metrics? = null
 
     override fun onEnable() {
+        val start = System.nanoTime()
         Lang.reload()
         Lang.send("plugin.starting")
         PlaceholderMethods.register("node", NodeMethod)
         PlaceholderMethods.register("kether", KetherMethod)
         MenuSessions.start()
-        FileWatcher.init()
+        val loaded = FileWatcher.init()
         ApiLifecycle.start(bukkitPlugin)
         metrics = Metrics(bukkitPlugin, METRICS_ID).apply {
             addCustomChart(Metrics.SingleLineChart("players") { Bukkit.getOnlinePlayers().size })
         }
-        Lang.send("plugin.enabled")
+        showStartupBanner(loaded, (System.nanoTime() - start) / 1_000_000)
     }
 
     override fun onDisable() {

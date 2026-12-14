@@ -45,6 +45,8 @@ dependencies {
     implementation("ink.ptms.core:v12104:12104-minimize:mapped@jar")
     implementation("ink.ptms.core:v12104:12104-minimize:universal@jar")
     implementation("com.google.code.gson:gson:2.8.9")
+    // Use the same terminal color detection as Paper. The server provides this library.
+    compileOnly("net.kyori:ansi:1.1.1") { isTransitive = false }
 
     // ItemsAdder 依赖库
     compileOnly("beer.devs:itemsadder-api:4.0.18-beta-10")

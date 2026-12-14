@@ -17,7 +17,7 @@ functions: |-
         }
       }
     } catch (e) {
-      print("获取在线玩家失败: " + e)
+      print("[InterMenu] 无法读取在线玩家列表 · " + e)
     }
 
     return result

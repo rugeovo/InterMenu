@@ -1,0 +1,16 @@
+title: "&{#07574D}&lInterMenu  &{#47716C}·  &{#243D3C}Main menu"
+on-reload: reopen
+layout: ["    A    "]
+bindings:
+  commands: [imenu]
+icons:
+  A:
+    display:
+      material: COMPASS
+      name: "&{#36E6B2}&lButton demo"
+      lore:
+        - "&{#9CAFAA}See how a button sends a chat message."
+        - ""
+        - "&{#36E6B2}Left-click  &{#64857F}›  &{#EFF5F4}Open the example"
+    actions:
+      left: 'menu open example'

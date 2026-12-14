@@ -1,5 +1,5 @@
-title: "合成图鉴"
-
+title: "&{#07574D}&l合成图鉴"
+on-reload: reopen
 layout:
   - "#########"
   - "#ABCDEFH#"
@@ -27,14 +27,13 @@ icons:
       "A": "minecraft:diamond"
       "B": "minecraft:stone"
     display:
-      name: "黄玉"
       material: "craftengine:default:topaz"
+      name: "&{#FFCA78}&l黄玉"
       lore:
+        - "&{#9CAFAA}有序合成  &{#64857F}·  &{#EFF5F4}3 × 3"
         - ""
-        - "&{#FFD87A}◆ 操作说明"
-        - ""
-        - "&{#4A3520}[&{#FF9A3C}左键&{#4A3520}] &{#8C7355}查看合成表"
-        - "&{#4A3520}[&{#FF9A3C}右键&{#4A3520}] &{#8C7355}开始合成"
+        - "&{#36E6B2}左键  &{#64857F}›  &{#EFF5F4}查看材料和摆放位置"
+        - "&{#89CEFF}右键  &{#64857F}›  &{#EFF5F4}打开合成台"
     actions:
       left: |-
         menu-js """

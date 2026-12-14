@@ -1,4 +1,4 @@
-title: "&{#FFD87A}&lResource Recycling"
+title: "&{#07574D}&lSell items"
 on-reload: reopen
 interaction:
   mode: input
@@ -25,33 +25,31 @@ icons:
   "A":
     display:
       material: "{kether: menu-get material}"
+      name: "&{#36E6B2}&l{kether:menu-get productName}"
       lore:
-        - "&{#FFD87A}◆ Sell Info"
+        - "&{#9CAFAA}Sell price  &{#FFCA78}{kether:menu-get sellText} &{#9CAFAA}coins each"
         - ""
-        - " &{#8C7355}Sell Price: &{#FFE8A0}{kether: menu-get sell} &{#8C7355}coins/ea"
-        - ""
-        - "&{#FFD87A}◆ Trade Guide"
-        - "&{#8C7355}Guide: &{#FFE8A0}Place the corresponding items in the slots below"
-        - "&{#8C7355}Confirm: &{#FFE8A0}Click the button below to complete the trade"
+        - "&{#9CAFAA}Place items in the slots below."
+        - "&{#9CAFAA}Unsold items return when you close."
   "B":
     display:
-      name: "&{#FFD87A}&lOne-Click Sell"
       material: "paper"
+      name: "&{#36E6B2}&lConfirm sale"
       lore:
-        - "&{#FFD87A}◆ Feature Description"
+        - "&{#9CAFAA}Only items like the one above can be sold."
         - ""
-        - " &{#8C7355}Info: &{#FFE8A0}Automatically identifies and sells specified resources for coins"
-        - ""
-        - "&{#4A3520}[&{#FF9A3C}Left Click&{#4A3520}] &{#8C7355}Sell items in current menu slots"
-        - "&{#4A3520}[&{#FF9A3C}Right Click&{#4A3520}] &{#8C7355}One-click sell all matching items in inventory"
-        - ""
-        - "&{#4A3520}[&{#FF9A3C}Note&{#4A3520}] &{#8C7355}Closing the menu will automatically return unsold non-matching items"
+        - "&{#36E6B2}Left-click  &{#64857F}›  &{#EFF5F4}Sell matching items here"
+        - "&{#89CEFF}Right-click  &{#64857F}›  &{#EFF5F4}Sell &{#FFCA78}all &{#EFF5F4}matches in your bag"
     actions:
       left: |-
-        if check menu-js "utils.sell(false)" == false then {
-          tell color "&cSale failed. Check items and economy service."
+        if check menu-js "utils.sell(false)" == true then {
+          tell color join [ "&{#9CAFAA}[&{#36E6B2}Shop&{#9CAFAA}] &{#EFF5F4}Sold &{#36E6B2}" menu-get productName " × " menu-get tradeCount " &{#EFF5F4}for &{#FFCA78}" menu-get tradeTotal " &{#EFF5F4}coins." ]
+        } else {
+          tell color join [ "&{#9CAFAA}[&{#FFCA78}Shop&{#9CAFAA}] &{#EFF5F4}" menu-get tradeError ]
         }
       right: |-
-        if check menu-js "utils.sell(true)" == false then {
-          tell color "&cSale failed. Check items and economy service."
+        if check menu-js "utils.sell(true)" == true then {
+          tell color join [ "&{#9CAFAA}[&{#36E6B2}Shop&{#9CAFAA}] &{#EFF5F4}Sold &{#36E6B2}" menu-get productName " × " menu-get tradeCount " &{#EFF5F4}for &{#FFCA78}" menu-get tradeTotal " &{#EFF5F4}coins." ]
+        } else {
+          tell color join [ "&{#9CAFAA}[&{#FFCA78}Shop&{#9CAFAA}] &{#EFF5F4}" menu-get tradeError ]
         }

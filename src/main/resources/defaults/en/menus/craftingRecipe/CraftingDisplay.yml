@@ -1,8 +1,9 @@
-title: "Crafting Recipe"
+title: "&{#07574D}&lRecipe preview"
+on-reload: reopen
 layout:
   - "#########"
   - "#@@@#+++#"
-  - "#@@@#+A+#"
+  - "#@@@Q+A+#"
   - "#@@@#+++#"
   - "####R####"
 
@@ -26,10 +27,21 @@ icons:
       name: " "
       material: "white_stained_glass_pane"
       hideTooltip: true
+  "Q":
+    display:
+      material: arrow
+      name: "&{#36E6B2}&lRecipe layout"
+      lore:
+        - "&{#9CAFAA}Left  &{#EFF5F4}Match the pattern and gaps."
+        - "&{#9CAFAA}Right  &{#EFF5F4}Preview the result."
+        - ""
+        - "&{#9CAFAA}To craft, &{#89CEFF}right-click&{#9CAFAA} a recipe in the book."
   "R":
     display:
-      name: "&{#FFD87A}&lBack"
       material: "paper"
+      name: "&{#EFF5F4}&lBack to recipes"
+      lore:
+        - "&{#36E6B2}Click  &{#64857F}›  &{#EFF5F4}Browse recipes"
     actions:
       all: |-
         menu open CraftingCatalog

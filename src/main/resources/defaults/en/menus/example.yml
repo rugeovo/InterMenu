@@ -1,0 +1,23 @@
+title: "&{#07574D}&lInterMenu  &{#47716C}·  &{#243D3C}Example"
+on-reload: reopen
+layout: ["  A   B  "]
+icons:
+  A:
+    cooldown: 1
+    display:
+      material: PAPER
+      name: "&{#36E6B2}&lSay hello"
+      lore:
+        - "&{#9CAFAA}Available once per second."
+        - ""
+        - "&{#36E6B2}Left-click  &{#64857F}›  &{#EFF5F4}Get a greeting in chat"
+    actions:
+      left: 'tell color "&{#9CAFAA}[&{#36E6B2}InterMenu&{#9CAFAA}] &{#EFF5F4}Hello, &{#36E6B2}@sender&{#EFF5F4}! Welcome to InterMenu."'
+  B:
+    display:
+      material: ARROW
+      name: "&{#EFF5F4}&lMain menu"
+      lore:
+        - "&{#36E6B2}Left-click  &{#64857F}›  &{#EFF5F4}Go back"
+    actions:
+      left: 'menu open main'

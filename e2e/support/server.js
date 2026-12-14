@@ -44,7 +44,7 @@ module.exports = function createServer(say) {
         await until(() => log.some((l) => l.includes('Done (')), 'Paper startup', 155000)
         await sleep(1900)
         if (
-            !fs.readFileSync(path.join(folder, 'logs', 'latest.log'), 'utf8').includes('InterMenu 启动完成') ||
+            !/███ +状态 +启动完成/.test(fs.readFileSync(path.join(folder, 'logs', 'latest.log'), 'utf8')) ||
             !log.some((l) => l.includes('127.0.0.1:' + port))
         )
             throw Error('plugin or instance missing')

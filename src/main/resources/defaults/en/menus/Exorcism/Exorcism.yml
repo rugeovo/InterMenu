@@ -1,4 +1,4 @@
-title: "&{#B388FF}Dis&{#7C4DFF}&lenchant Menu"
+title: "&{#07574D}&lDisenchanting"
 on-reload: reopen
 interaction:
   mode: input
@@ -20,12 +20,9 @@ enchanted_book:
   material: "enchanted_book"
   enchants:
     - "{kether:menu-get enchant}"
-  name: "&{#B388FF}&lMagic Fragment"
+  name: "&{#36E6B2}&lEnchanted book"
   lore:
-    - "&{#E0E0E0}◆ Enchantment Info"
-    - "&{#666688}Enchantment: &{#B388FF}{kether:menu-get enchant}"
-    - ""
-    - "&{#2A2A44}· &{#666688}Pure energy stripped from equipment"
+    - "&{#9CAFAA}Use an anvil to apply this enchantment."
 
 events:
   close: |-
@@ -42,16 +39,20 @@ icons:
       hideTooltip: true
   "B":
     display:
-      name: "&{#B388FF}One&{#7C4DFF}&l-Click Disenchant"
       material: "paper"
+      name: "&{#36E6B2}&lExtract enchantments"
       lore:
-        - "&{#E0E0E0}◆ Ritual Description"
-        - "&{#666688}Function: &{#B388FF}Strip enchantments from items into books"
-        - "&{#666688}Cost: &{#B388FF}Completely removes enchantments from the original item"
+        - "&{#9CAFAA}Insert &{#EFF5F4}one&{#9CAFAA} enchanted item or book."
+        - "&{#9CAFAA}Leave one slot below per enchantment."
         - ""
-        - "&{#2A2A44}[&{#7C4DFF}Left Click&{#2A2A44}] &{#666688}Begin disenchantment ritual"
+        - "&{#36E6B2}Gear  &{#64857F}·  &{#EFF5F4}Kept without enchantments"
+        - "&{#FFCA78}Books  &{#64857F}·  &{#EFF5F4}The original book is consumed"
+        - ""
+        - "&{#36E6B2}Left-click  &{#64857F}›  &{#EFF5F4}Extract all enchantments"
     actions:
       left: |-
-        if check menu-js """utils.extractEnchantments(config.getString("itemChar"), config.getString("enchantingChar"))""" == false then {
-          tell color "&cInsert one enchanted item and leave enough empty slots."
+        if check menu-js """utils.extractEnchantments(config.getString("itemChar"), config.getString("enchantingChar"))""" == true then {
+          tell color "&{#9CAFAA}[&{#36E6B2}Disenchanting&{#9CAFAA}] &{#EFF5F4}Done. Collect your enchanted books &{#36E6B2}below&{#EFF5F4}."
+        } else {
+          tell color "&{#9CAFAA}[&{#FFCA78}Disenchanting&{#9CAFAA}] &{#EFF5F4}Use one enchanted item and leave one free slot per enchantment."
         }

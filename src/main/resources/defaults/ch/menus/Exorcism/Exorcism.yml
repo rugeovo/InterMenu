@@ -1,4 +1,4 @@
-title: "&{#B388FF}祛&{#7C4DFF}&l魔菜单"
+title: "&{#07574D}&l祛魔台"
 on-reload: reopen
 interaction:
   mode: input
@@ -20,12 +20,9 @@ enchanted_book:
   material: "enchanted_book"
   enchants:
     - "{kether:menu-get enchant}"
-  name: "&{#B388FF}&l魔法残页"
+  name: "&{#36E6B2}&l附魔书"
   lore:
-    - "&{#E0E0E0}◆ 附魔信息"
-    - "&{#666688}所含魔力: &{#B388FF}{kether:menu-get enchant}"
-    - ""
-    - "&{#2A2A44}· &{#666688}从装备中剥离的纯净能量"
+    - "&{#9CAFAA}使用铁砧将附魔转移到适用的物品上。"
 
 events:
   close: |-
@@ -42,16 +39,20 @@ icons:
       hideTooltip: true
   "B":
     display:
-      name: "&{#B388FF}一&{#7C4DFF}&l键祛魔"
       material: "paper"
+      name: "&{#36E6B2}&l提取附魔"
       lore:
-        - "&{#E0E0E0}◆ 仪式说明"
-        - "&{#666688}功能: &{#B388FF}将物品上的附魔剥离为书"
-        - "&{#666688}代价: &{#B388FF}完全清除原件魔力"
+        - "&{#9CAFAA}放入 &{#EFF5F4}1 件&{#9CAFAA}附魔装备或 &{#EFF5F4}1 本&{#9CAFAA}附魔书。"
+        - "&{#9CAFAA}每项附魔生成一本书，占用下方一格。"
         - ""
-        - "&{#2A2A44}[&{#7C4DFF}左键&{#2A2A44}] &{#666688}开始祛魔仪式"
+        - "&{#36E6B2}装备&{#64857F}  ·  &{#EFF5F4}保留原件，移除全部附魔"
+        - "&{#FFCA78}书籍&{#64857F}  ·  &{#EFF5F4}拆分后消耗原书"
+        - ""
+        - "&{#36E6B2}左键  &{#64857F}›  &{#EFF5F4}提取全部附魔"
     actions:
       left: |-
-        if check menu-js """utils.extractEnchantments(config.getString("itemChar"), config.getString("enchantingChar"))""" == false then {
-          tell color "&c请放入一件有附魔的物品，并留出足够的空格。"
+        if check menu-js """utils.extractEnchantments(config.getString("itemChar"), config.getString("enchantingChar"))""" == true then {
+          tell color "&{#9CAFAA}[&{#36E6B2}祛魔&{#9CAFAA}] &{#EFF5F4}提取完成。请从&{#36E6B2}下方&{#EFF5F4}取走附魔书。"
+        } else {
+          tell color "&{#9CAFAA}[&{#FFCA78}祛魔&{#9CAFAA}] &{#EFF5F4}请放入一件带附魔的物品，并为每项附魔留出一个空格。"
         }

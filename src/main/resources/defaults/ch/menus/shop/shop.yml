@@ -1,4 +1,5 @@
-title: "&{#FFD87A}&l精品商店"
+title: "&{#07574D}&l精品商店"
+on-reload: reopen
 layout:
   - "#########"
   - "#AB     #"
@@ -25,17 +26,17 @@ icons:
   "A":
     buy: "100"
     sell: "80"
+    label: "钻石"
     material: "minecraft:diamond"
     display: &display
       material: "{node:icons.@icon@.material}"
+      name: "&{#36E6B2}&l{node:icons.@icon@.label}"
       lore:
-        - "&{#FFD87A}◆ 商品信息"
+        - "&{#9CAFAA}买入价  &{#FFCA78}{node:icons.@icon@.buy} &{#9CAFAA}金币 / 件"
+        - "&{#9CAFAA}回收价  &{#FFCA78}{node:icons.@icon@.sell} &{#9CAFAA}金币 / 件"
         - ""
-        - " &{#8C7355}零售价格: &{#FFE8A0}{node:icons.@icon@.buy} &{#8C7355}金币/个"
-        - " &{#8C7355}回收价格: &{#FFE8A0}{node:icons.@icon@.sell} &{#8C7355}金币/个"
-        - ""
-        - "&{#4A3520}[&{#FF9A3C}左键&{#4A3520}] &{#8C7355}进入购买界面"
-        - "&{#4A3520}[&{#FF9A3C}右键&{#4A3520}] &{#8C7355}进入出售界面"
+        - "&{#36E6B2}左键  &{#64857F}›  &{#EFF5F4}选择购买数量"
+        - "&{#89CEFF}右键  &{#64857F}›  &{#EFF5F4}打开回收窗口"
     actions: &actions
       left: |-
         menu open buy with product "@icon@"
@@ -44,6 +45,7 @@ icons:
   "B":
     buy: "100"
     sell: "80"
+    label: "黄玉"
     material: "craftengine:default:topaz"
     display:
       <<: *display

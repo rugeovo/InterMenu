@@ -1,0 +1,27 @@
+functions: |-
+  function trailPage(step) {
+      var slots = menu.getSlots("@");
+      var count = config.getMapList("cards").length;
+      var pages = Math.max(1, Math.ceil(count / slots.length));
+      var page = (Number(menu.getVar("page") || 0) + step + pages) % pages;
+
+      menu.setVar("page", page);
+      for (var i = 0; i < slots.length; i++) {
+          menu.setSlotItem(slots[i], menu.getItemStack("cards", page * slots.length + i));
+      }
+      menu.setVar("note", count ? "第 " + (page + 1) + " / " + pages + " 页" : "暂时没有手记");
+      menu.update("i");
+  }
+
+  function trailRead() {
+      var slots = Java.from(menu.getSlots("@"));
+      var column = slots.indexOf(clickEvent.getRawSlot());
+      if (column < 0) return;
+
+      var cards = config.getMapList("cards");
+      var index = menu.getVar("page") * slots.length + column;
+      if (index >= cards.length) return;
+
+      menu.setVar("note", cards[index].tip);
+      menu.update("i");
+  }

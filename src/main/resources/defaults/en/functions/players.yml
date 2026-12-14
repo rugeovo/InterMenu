@@ -17,7 +17,7 @@ functions: |-
         }
       }
     } catch (e) {
-      print("Failed to get online players: " + e)
+      print("[InterMenu] Could not load the online player list · " + e)
     }
 
     return result

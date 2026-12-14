@@ -60,7 +60,27 @@ functions: |-
       return totalAmount * unitPrice;
   }
 
+  function shopReject(message) {
+      menu.setVar("tradeError", message);
+      return false;
+  }
+
+  function shopMoney(value) {
+      return String(Number(Number(value).toPrecision(15)));
+  }
+
+  function shopOrderTotal() {
+      return shopMoney(Number(menu.getVar("buy")) * Number(menu.getVar("amount")));
+  }
+
+  function shopReceipt(count, total) {
+      menu.setVar("tradeCount", String(count));
+      menu.setVar("tradeTotal", shopMoney(total));
+      return true;
+  }
+
   function shopPayment(total, purchase) {
+      menu.setVar("tradeError", "Payment could not be processed. Try again later.");
       if (!isFinite(total) || total <= 0) return false;
       var server = player.getServer();
       var vault = server.getPluginManager().getPlugin("Vault");
@@ -72,7 +92,8 @@ functions: |-
           var economy = service.getProvider();
           if (purchase) {
               var balance = economy["getBalance(org.bukkit.OfflinePlayer)"](player);
-              if (!isFinite(balance) || balance < total) return false;
+              if (!isFinite(balance)) return false;
+              if (balance < total) return shopReject("Not enough coins. Choose a smaller quantity.");
               return economy["withdrawPlayer(org.bukkit.OfflinePlayer,double)"](player, total).transactionSuccess();
           }
           return economy["depositPlayer(org.bukkit.OfflinePlayer,double)"](player, total).transactionSuccess();
@@ -92,14 +113,17 @@ functions: |-
       var buy = Number(shop.getString(path + "buy"));
       var sell = Number(shop.getString(path + "sell"));
       if (!id || !isFinite(buy) || !isFinite(sell) || buy <= 0 || sell <= 0) return null;
-      return {id:String(id), buy:buy, sell:sell};
+      return {id:String(id), buy:buy, sell:sell, label: String(shop.getString(path + "label") || id)};
   }
 
   function selectProduct() {
       var product = shopProduct();
+      menu.setVar("productName", product ? product.label : "Item unavailable");
       menu.setVar("material", product ? product.id : "minecraft:barrier");
       menu.setVar("buy", product ? product.buy : 0);
       menu.setVar("sell", product ? product.sell : 0);
+      menu.setVar("buyText", shopMoney(product ? product.buy : 0));
+      menu.setVar("sellText", shopMoney(product ? product.sell : 0));
   }
 
   function checkedProduct() {
@@ -112,12 +136,12 @@ functions: |-
   function buy() {
       var amount = Number(menu.getVar("amount"));
       var offer = checkedProduct();
-      if (!offer) return false;
+      if (!offer) return shopReject("This offer changed. Select the item again in the shop.");
       var price = offer.buy;
       var id = offer.id;
-      if (!id || !(amount >= 1 && amount <= 64) || Math.floor(amount) !== amount) return false;
+      if (!id || !(amount >= 1 && amount <= 64) || Math.floor(amount) !== amount) return shopReject("Choose a quantity from 1 to 64.");
       var product = menu.getItemFromBase(String(id));
-      if (!product || product.getType().isAir()) return false;
+      if (!product || product.getType().isAir()) return shopReject("This item is currently unavailable.");
 
       var bag = player.getInventory();
       var contents = bag.getStorageContents();
@@ -138,17 +162,18 @@ functions: |-
               remaining -= added;
           }
       }
-      if (remaining > 0 || !shopPayment(price * amount, true)) return false;
+      if (remaining > 0) return shopReject("Make room in your inventory and try again.");
+      if (!shopPayment(price * amount, true)) return false;
       changes.forEach(function(change) { bag.setItem(change.slot, change.item); });
-      return true;
+      return shopReceipt(amount, price * amount);
   }
 
   function sell(fromBackpack) {
       var offer = checkedProduct();
-      if (!offer) return false;
+      if (!offer) return shopReject("This offer changed. Select the item again in the shop.");
       var id = offer.id;
       var target = id && menu.getItemFromBase(String(id));
-      if (!target || target.getType().isAir()) return false;
+      if (!target || target.getType().isAir()) return shopReject("This item is currently unavailable.");
       var source = fromBackpack ? player.getInventory() : inventory;
       var slots = fromBackpack ? null : menu.getSlots("@");
       var size = fromBackpack ? source.getStorageContents().length : slots.length;
@@ -162,7 +187,10 @@ functions: |-
               count += item.getAmount();
           }
       }
-      if (!count || !shopPayment(count * offer.sell, false)) return false;
+      if (!count) return shopReject(fromBackpack
+          ? "No matching items in your inventory."
+          : "Place matching items in the window first.");
+      if (!shopPayment(count * offer.sell, false)) return false;
       matched.forEach(function(slot) { source.clear(slot); });
-      return true;
+      return shopReceipt(count, count * offer.sell);
   }

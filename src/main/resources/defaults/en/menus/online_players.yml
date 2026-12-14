@@ -1,4 +1,5 @@
-title: "&{#E0E0E0}Online &{#B388FF}&lPlayer List"
+title: "&{#07574D}&lOnline players"
+on-reload: reopen
 layout:
   - "#########"
   - "#@@@@@@@#"
@@ -6,7 +7,6 @@ layout:
   - "#@@@@@@@#"
   - "#@@@@@@@#"
   - "#<#####>#"
-
 
 onlinePlayerChar: "@"
 
@@ -26,21 +26,22 @@ icons:
       hideTooltip: true
   "@":
     display:
-      name: "&{#B388FF}&lPlayer: {kether:menu-get name}"
       material: "player_head"
-      lore:
-        - "&{#E0E0E0}◆ Player Actions"
-        - ""
-        - "&{#2A2A44}[&{#7C4DFF}Left Click&{#2A2A44}] &{#666688}Send tpa teleport request"
-        - "&{#2A2A44}[&{#7C4DFF}Right Click&{#2A2A44}] &{#666688}View player profile"
       texture:
         name: "{kether:menu-get name}"
+      name: "&{#36E6B2}&l{kether:menu-get name}"
+      lore:
+        - "&{#36E6B2}Left-click  &{#64857F}›  &{#EFF5F4}Request a teleport"
+        - "&{#89CEFF}Right-click  &{#64857F}›  &{#EFF5F4}View profile"
     actions:
       left: |-
         menu-js """
           var target = utils.getClickedPageItem(config.getString("onlinePlayerChar"))
           var other = target && player.getServer().getPlayerExact(String(target))
-          if (other && player.canSee(other) && !player.equals(other)) player.performCommand("tpa " + other.getName())
+          if (other && player.canSee(other)) {
+            if (player.equals(other)) menu.runKether('tell color "&{#9CAFAA}[&{#FFCA78}Teleport&{#9CAFAA}] &{#EFF5F4}That’s you. &{#36E6B2}Right-click&{#EFF5F4} to view your profile."')
+            else player.performCommand("tpa " + other.getName())
+          }
         """
       right: |-
         menu-js """
@@ -57,7 +58,9 @@ icons:
   "<":
     display:
       material: arrow
-      name: "&{#E0E0E0}Pre&{#B388FF}&lvious Page"
+      name: "&{#EFF5F4}&lPrevious page"
+      lore:
+        - "&{#9CAFAA}Page  &{#36E6B2}{kether:if menu-has pagination_currentPage then type int menu-get pagination_currentPage else 1} &{#64857F}/ &{#EFF5F4}{kether:if menu-has pagination_maxPage then type int menu-get pagination_maxPage else 1}"
     actions:
       left: |-
         menu-js """
@@ -67,7 +70,9 @@ icons:
   ">":
     display:
       material: arrow
-      name: "&{#E0E0E0}Ne&{#B388FF}&lxt Page"
+      name: "&{#EFF5F4}&lNext page"
+      lore:
+        - "&{#9CAFAA}Page  &{#36E6B2}{kether:if menu-has pagination_currentPage then type int menu-get pagination_currentPage else 1} &{#64857F}/ &{#EFF5F4}{kether:if menu-has pagination_maxPage then type int menu-get pagination_maxPage else 1}"
     actions:
       left: |-
         menu-js """

@@ -1,0 +1,20 @@
+title: "&8营地 · 夜灯"
+layout: ["    L    "]
+bindings:
+  commands: [camp_lamp]
+
+icons:
+  L:
+    display: {material: GRAY_CANDLE, name: "&7点亮夜灯"}
+    actions:
+      left: |-
+        menu-set lit to true
+        menu refresh L
+    icons:
+      1:
+        condition: menu-has lit
+        display: {material: LANTERN, name: "&6熄灭夜灯"}
+        actions:
+          left: |-
+            menu-del lit
+            menu refresh L

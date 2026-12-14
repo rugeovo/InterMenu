@@ -1,4 +1,5 @@
-title: "&{#E0E0E0}在线&{#B388FF}&l玩家列表"
+title: "&{#07574D}&l在线玩家"
+on-reload: reopen
 layout:
   - "#########"
   - "#@@@@@@@#"
@@ -6,7 +7,6 @@ layout:
   - "#@@@@@@@#"
   - "#@@@@@@@#"
   - "#<#####>#"
-
 
 onlinePlayerChar: "@"
 
@@ -26,21 +26,22 @@ icons:
       hideTooltip: true
   "@":
     display:
-      name: "&{#B388FF}&l玩家名称: {kether:menu-get name}"
       material: "player_head"
-      lore:
-        - "&{#E0E0E0}◆ 玩家操作"
-        - ""
-        - "&{#2A2A44}[&{#7C4DFF}左键&{#2A2A44}] &{#666688}发送 tpa 传送请求"
-        - "&{#2A2A44}[&{#7C4DFF}右键&{#2A2A44}] &{#666688}查看玩家个人资料"
       texture:
         name: "{kether:menu-get name}"
+      name: "&{#36E6B2}&l{kether:menu-get name}"
+      lore:
+        - "&{#36E6B2}左键  &{#64857F}›  &{#EFF5F4}发送传送请求"
+        - "&{#89CEFF}右键  &{#64857F}›  &{#EFF5F4}查看玩家档案"
     actions:
       left: |-
         menu-js """
           var target = utils.getClickedPageItem(config.getString("onlinePlayerChar"))
           var other = target && player.getServer().getPlayerExact(String(target))
-          if (other && player.canSee(other) && !player.equals(other)) player.performCommand("tpa " + other.getName())
+          if (other && player.canSee(other)) {
+            if (player.equals(other)) menu.runKether('tell color "&{#9CAFAA}[&{#FFCA78}传送&{#9CAFAA}] &{#EFF5F4}你选中了自己。&{#36E6B2}右键&{#EFF5F4}可查看自己的档案。"')
+            else player.performCommand("tpa " + other.getName())
+          }
         """
       right: |-
         menu-js """
@@ -57,7 +58,9 @@ icons:
   "<":
     display:
       material: arrow
-      name: "&{#E0E0E0}上&{#B388FF}&l一页"
+      name: "&{#EFF5F4}&l上一页"
+      lore:
+        - "&{#9CAFAA}页码  &{#36E6B2}{kether:if menu-has pagination_currentPage then type int menu-get pagination_currentPage else 1} &{#64857F}/ &{#EFF5F4}{kether:if menu-has pagination_maxPage then type int menu-get pagination_maxPage else 1}"
     actions:
       left: |-
         menu-js """
@@ -67,7 +70,9 @@ icons:
   ">":
     display:
       material: arrow
-      name: "&{#E0E0E0}下&{#B388FF}&l一页"
+      name: "&{#EFF5F4}&l下一页"
+      lore:
+        - "&{#9CAFAA}页码  &{#36E6B2}{kether:if menu-has pagination_currentPage then type int menu-get pagination_currentPage else 1} &{#64857F}/ &{#EFF5F4}{kether:if menu-has pagination_maxPage then type int menu-get pagination_maxPage else 1}"
     actions:
       left: |-
         menu-js """

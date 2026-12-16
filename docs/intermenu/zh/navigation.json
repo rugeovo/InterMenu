@@ -98,10 +98,18 @@
       "markdownId": "scripting-configuration"
     },
     {
+      "id": "integrations",
+      "title": "生态整合与插件联动",
+      "parentId": null,
+      "order": 9,
+      "level": 0,
+      "markdownId": "integrations"
+    },
+    {
       "id": "10",
       "title": "常见问题",
       "parentId": null,
-      "order": 9,
+      "order": 10,
       "level": 0,
       "markdownId": "faq"
     },
@@ -109,7 +117,7 @@
       "id": "11",
       "title": "API",
       "parentId": null,
-      "order": 10,
+      "order": 11,
       "level": 0,
       "markdownId": "api"
     },
@@ -170,6 +178,10 @@
     "scripting-configuration": {
       "id": "scripting-configuration",
       "title": "ConfigurationJS (config)"
+    },
+    "integrations": {
+      "id": "integrations",
+      "title": "生态整合与插件联动"
     },
     "faq": {
       "id": "faq",

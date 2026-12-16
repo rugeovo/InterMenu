@@ -6,7 +6,7 @@ order: 10
 
 # InterMenu API v1
 
-Java and Kotlin plugins use the same Bukkit service. The supported contract lives in `github.rugeovo.intermenu.api` and its subpackages. The API major version is independent of the plugin version.
+Java and Kotlin plugins use the same Bukkit service. The supported contract lives in `github.rugeovo.intermenu.api` and its subpackages. The API major version is independent of the plugin version. For a production example, [BiliOneKeyReward](bilionekeyreward/en/menu-config.md) registers and updates its QR sign-in window via API v1 (see [Plugin Integrations](integrations.md)).
 
 Every open checks the target player's menu permission. Click callbacks apply only to the top inventory. A window change requested inside an event may run on the next tick. Use the returned future without blocking the server thread.
 

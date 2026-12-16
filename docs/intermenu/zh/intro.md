@@ -32,3 +32,11 @@ order: 0
 1.  **逻辑与显示分离**: 通过子图标系统，您不需要为同一个位置写复杂的判断逻辑来切换显示，只需定义不同的状态即可。
 2.  **开发者友好**: 提供了 `menu-js` 环境，让熟悉编程的服主/开发者可以直接写代码控制菜单，不再受限于简单的配置项。
 3.  **版本范围**　在 Paper 1.21.4 上支持组件化物品配置。资源包贴图和字体请在相同版本的图形客户端验证。
+
+## 配套生态插件
+
+InterMenu 可作为统一界面枢纽，与以下配套插件配合使用（完整衔接说明见[生态整合与插件联动](integrations.md)）：
+
+*   **[InterData](interdata/zh/intro.md)**：通过占位符、Kether 与 `menu-js` 持久化玩家积分、全服开关和防重复领取标记。
+*   **[OnlineTime](onlinetime/zh/intro.md)**：在菜单中展示玩家今日在线时长并判定领奖条件。
+*   **[BiliOneKeyReward](bilionekeyreward/zh/intro.md)**：底层扫码登录界面由 InterMenu API v1 驱动，同时支持在自定义菜单中接入三连领奖入口。

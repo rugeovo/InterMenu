@@ -38,6 +38,7 @@ functions: |-
 > **Notes:**
 > 1. You can create multiple files to categorize functions, e.g., `functions/math.yml`, `functions/shop.yml`.
 > 2. All files under the `functions` directory support **hot reload** — changes take effect immediately after saving, no server restart required!
+> 3. The companion plugin **InterData** provides an optional `InterData.yml` helper for this directory so `menu-js` can call `utils.idata()` directly; see [InterData · InterMenu & JavaScript](interdata/en/javascript.md).
 
 ## Calling Functions in Menus (utils Object)
 

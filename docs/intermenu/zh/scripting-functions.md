@@ -38,6 +38,7 @@ functions: |-
 > **注意：**
 > 1. 您可以创建多个文件对函数进行分类管理，如 `functions/math.yml`、`functions/shop.yml`。
 > 2. `functions` 目录下的所有文件支持**热重载**，修改保存后即刻生效，无需重启服务器！
+> 3. 配套插件 **InterData** 提供了可选函数文件 `InterData.yml`，放入此目录后可在 `menu-js` 中直接调用 `utils.idata()` 读写持久变量，详见 [InterData · InterMenu 与 JavaScript](interdata/zh/javascript.md)。
 
 ## 在菜单中调用 (utils 对象)
 

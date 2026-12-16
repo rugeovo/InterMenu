@@ -6,7 +6,7 @@ order: 10
 
 # InterMenu API v1
 
-公开契约位于 `github.rugeovo.intermenu.api` 及其子包。Java、Kotlin 插件通过 Bukkit ServicesManager 获取同一服务。API 主版本独立于插件版本。接入方只需要 Bukkit 和 API JAR。
+公开契约位于 `github.rugeovo.intermenu.api` 及其子包。Java、Kotlin 插件通过 Bukkit ServicesManager 获取同一服务。API 主版本独立于插件版本。接入方只需要 Bukkit 和 API JAR。例如配套插件 [BiliOneKeyReward](bilionekeyreward/zh/menu-config.md) 即通过 API v1 注册并动态刷新其扫码登录窗口（更多串联场景见[生态整合与插件联动](integrations.md)）。
 
 所有打开入口都会校验目标玩家的菜单权限。点击回调仅针对菜单顶栏。事件中请求打开窗口可能延至下一 tick，使用 Future 接收结果，避免在服务端主线程阻塞等待。
 

@@ -38,7 +38,7 @@ class DefaultDemoReleaseTest {
         DefaultDemoRelease.installMissing("defaults/en/menus", menus, byMenuId = true)
         assertFalse(menus.resolve("shop/shop.yml").exists())
         assertTrue(menus.resolve("shop/buy.yml").isFile)
-        assertEquals(9, menus.walkTopDown().count { it.extension == "yml" })
+        assertEquals(11, menus.walkTopDown().count { it.extension == "yml" })
     }
 
     @Test
@@ -50,6 +50,6 @@ class DefaultDemoReleaseTest {
         shop.writeText("local")
         DefaultDemoRelease.releaseDirectoryIfEmpty("defaults/en/menus", menus)
         assertEquals("local", shop.readText())
-        assertEquals(9, menus.walkTopDown().count { it.extension == "yml" })
+        assertEquals(11, menus.walkTopDown().count { it.extension == "yml" })
     }
 }

@@ -20,7 +20,7 @@ class BundledMenusTest {
     @ValueSource(strings = ["ch", "en"])
     fun `all bundled menus parse`(language: String) {
         val menus = loadDefaults(language, "menus").map(MenuParser(5)::parse)
-        assertEquals(9, menus.size)
+        assertEquals(11, menus.size)
         assertTrue(menus.any { "shop" in it.commands })
     }
 }
